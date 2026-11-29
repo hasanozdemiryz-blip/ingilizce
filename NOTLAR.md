@@ -2654,6 +2654,12 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Hasan derse girmedi; derse başlayan 5 cihaz (14–25 Kas), yeni üye 0 (toplam 8). 12 Kas üyesi 29 ders bitirip 17 Kas'tan beri yok.
   PLAN: gelecek hafta ~800 TL profil ziyareti reklamı (Hasan; kimlik doğrulama önce). Tahmin: ~655 ziyaret, 500–850 takip.
   100k simülasyonu (800 TL/ay): yavaş ~9,5 yıl, son 3 günün hızıyla ~3,5 yıl, organik ayda %5 büyürse ~2 yıl. Yeni üretim şimdilik yok.
+  **29 Kas düşüş kontrolü:** görüntüleme 22–25 Kas günde ~2.800–3.600 → 26–27 Kas ~690 → 28 Kas 276; takip 25 Kas 44 →
+  26 Kas 5, 27 Kas 7, 28 Kas 1. 26–27 Kas videoları normal taban (129–282), 28 Kas brake 77 / ball 68, 29 Kas tyre 33 (ilk saatler).
+  Hesap Durumu TEMİZ: kısıtlama yok, "takip etmeyenlere tavsiye edilebilir", kaldırılan içerik yok. Videolar teknik doğru
+  (720x1280, sesli). Kesin sebep yok; adaylar: (1) brake/tyre'ın tam videosu 24/25 Kas'ta Story olarak çıkmıştı, (2) yoğun
+  takipçi çıkarma (28 günde 1.000), (3) olağan dalga (22–25 Kas 4 tutan video; 26 Kas'tan beri hiç yok). 29 Kas 12:00'den sonra plan boş.
+  Öneri: 2–3 gün takipçi çıkarmaya ara, Story'de çıkmış videoyu Reels'e koyma, 1–2 Ara'da tekrar bak.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
