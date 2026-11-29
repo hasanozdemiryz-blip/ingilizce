@@ -2660,6 +2660,12 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   (720x1280, sesli). Kesin sebep yok; adaylar: (1) brake/tyre'ın tam videosu 24/25 Kas'ta Story olarak çıkmıştı, (2) yoğun
   takipçi çıkarma (28 günde 1.000), (3) olağan dalga (22–25 Kas 4 tutan video; 26 Kas'tan beri hiç yok). 29 Kas 12:00'den sonra plan boş.
   Öneri: 2–3 gün takipçi çıkarmaya ara, Story'de çıkmış videoyu Reels'e koyma, 1–2 Ara'da tekrar bak.
+  **30 Kas AYLIK PLAN (taslak, üretim yok): `instagram/AY-PLANI.md`.** 30 gün × (12:00 kalıp + 20:00 konuya bağlı 2 çağrışım),
+  60 kelime denetlendi. Kalıp çizimleri artık kalıp başına TEK görsel (5 çizim, 75 kredi, ücretsiz bölme) — eskiden her çizim
+  ayrı 75 krediydi ve videoda yalnız ~160 px görünüyor. Bozuklar birikince toplu yeniden. Ay ~6.500 kredi. Magnific 244.257.
+  Hasan 2 gün takipçi çıkarmıyor (30 Kas–1 Ara). Meta reklam bağlantısı (MCP) Facebook hesabı istiyor, Hasan'da yok → tarayıcıdan.
+  Hasan zayıf denen 6 kelimeyi (lever, pump, cure, leaf, shoot, brick) onayladı, liste ilk haliyle kaldı.
+  Sırada: 150 kalıp cümlesi + sahne cümleleri → onay → ilk gün denemesi. NOT: instagram/ ana depoda gitignore, AY-PLANI.md yalnız bu makinede.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
