@@ -2665,7 +2665,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   ayrı 75 krediydi ve videoda yalnız ~160 px görünüyor. Bozuklar birikince toplu yeniden. Ay ~6.500 kredi. Magnific 244.257.
   Hasan 2 gün takipçi çıkarmıyor (30 Kas–1 Ara). Meta reklam bağlantısı (MCP) Facebook hesabı istiyor, Hasan'da yok → tarayıcıdan.
   Hasan zayıf denen 6 kelimeyi (lever, pump, cure, leaf, shoot, brick) onayladı, liste ilk haliyle kaldı.
-  Sırada: 150 kalıp cümlesi + sahne cümleleri → onay → ilk gün denemesi. NOT: instagram/ ana depoda gitignore, AY-PLANI.md yalnız bu makinede.
+  150 kalıp cümlesi + çizim sahneleri yazıldı ve denetlendi: `instagram/KALIPLAR-AY.md`. Sırada: Hasan onayı → ilk gün denemesi. NOT: instagram/ ana depoda gitignore, AY-PLANI.md yalnız bu makinede.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
