@@ -2,6 +2,11 @@
 <html lang="__DIL__">
 <head>
 <meta charset="utf-8">
+<script>
+/* 11 Ara: Instagram biyografisindeki eski baglanti (hafizada.com/?utm_content=link_in_bio)
+   tanitim sayfasina degil dogrudan Genel'in ilk dersine (kisa adres /basla, bkz. site.mjs KISA). */
+try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_bio') location.replace('/basla/'); } catch (e) {}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__BASLIK__</title>
 <meta name="description" content="__ACIKLAMA__">
