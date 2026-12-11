@@ -2685,7 +2685,15 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Search Console 28 gün: 33 gösterim, 1 tıklama, ort. konum 48,7; 76 dizinde / 14 dışında. Aramadan gelen yok.
   Platform ilk kelimeleri (cards.json order 1–12): far, sell, door, salt, dust, sick, bad, car, eye, fish, dark, deep.
   Reels kelimelerinden kartı + görseli OLAN: dirt, stretch, tight, storm, dawn, tell, tape, tax, rent, carrot, kitchen, brake.
-  Kartı OLMAYAN: iron, dice, mash, chop, recipe, tyre (görsel = kredi, Hasan onayı).
+  (Düzeltme: iron, dice, mash, chop, recipe, genius, advice, trust, ancient LGS setinde görselli VAR ve Genel destesinde.)
+- **11 Ara YAPILDI:** (1) Kısa bağlantı `hafizada.com/basla` → Genel'in ilk dersi (utm instagram/bio/bio-genel;
+  site.mjs `KISA`). Biyografideki eski bağlantı (`?utm_content=link_in_bio`) de kabuk.html'de /basla'ya
+  yönleniyor — Instagram web'de bağlantı değiştirilemiyor (yalnız mobil); Hasan telefondan `hafizada.com/basla`
+  yazarsa daha kısa görünür. (2) Genel'in ilk 20 kelimesi = Instagram'da en çok izlenenler + reklamın 3'ü
+  (content.ts `INSTAGRAM_ONCELIK`): iron dirt stretch tight succeed / delicious pillow storm dawn dice /
+  mash tell tape chop recipe / tax rent carrot profit drill. Yeni ziyaretçide ilk kart iron = ayran, denendi.
+  Clarity: Instagram'dan gelenlerin çoğu tanıtım sayfasında 3–30 sn kalıp çıkıyordu. "java object is gone"
+  hatası Instagram'ın uygulama içi tarayıcısından, bizden değil.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
