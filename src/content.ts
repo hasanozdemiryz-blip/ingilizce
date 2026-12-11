@@ -172,15 +172,35 @@ const SEVIYE_SIRA = { baslangic: 0, orta: 1 } as const;
  */
 export function genelDestesi(basla: 'baslangic' | 'orta' = 'baslangic'): Card[] {
   const lgsden = LGS_KARTLARI.filter((c) => LGS_GENELE.has(c.id) && c.image);
-  const ilk = GENEL_ESKI.slice(0, BATCH);
-  const govde = [...GENEL_ESKI.slice(BATCH), ...lgsden];
+  const tumu = [...GENEL_ESKI, ...lgsden];
+  // Instagram'da tutan kelimeler en basta (11 Ara); destede (gorselli) olmayan atlanir.
+  const onde = INSTAGRAM_ONCELIK.map((id) => tumu.find((c) => c.id === id)).filter((c): c is Card => !!c);
+  const ondeIdler = new Set(onde.map((c) => c.id));
+  const geri = (liste: Card[]) => liste.filter((c) => !ondeIdler.has(c.id));
+  const ilk = geri(GENEL_ESKI).slice(0, BATCH);
+  const govde = [...geri(GENEL_ESKI).slice(BATCH), ...geri(lgsden)];
   const sira = (c: Card) => {
     const s = SEVIYE_SIRA[c.seviye ?? 'baslangic'];
     return basla === 'orta' ? 1 - s : s;
   };
   // Array.sort kararli: ayni seviyede gelis sirasi korunur.
-  return [...ilk, ...govde.sort((a, b) => sira(a) - sira(b))].map((c, i) => ({ ...c, order: i + 1 }));
+  return [...onde, ...ilk, ...govde.sort((a, b) => sira(a) - sira(b))].map((c, i) => ({ ...c, order: i + 1 }));
 }
+
+/**
+ * GENEL'in ilk 20 kelimesi = ilk 4 ders (11 Ara, Hasan). Instagram'da en cok
+ * izlenen cagrisim Reels'lerinin kelimeleri, izlenme sirasiyla (Business Suite,
+ * 90 gun) + reklamdaki 3 kelime (succeed, delicious, pillow). Reels'ten gelen
+ * kisi videoda gordugu kelimeyle karsilassin; eski ilk dersler (far, sell,
+ * door...) cok basit kaliyordu. Kanca ve cumleler Reels'tekiyle ayni.
+ * Seviye sirasinin (Baslangic/Orta) ONUNDE durur.
+ */
+export const INSTAGRAM_ONCELIK = [
+  'iron', 'dirt', 'stretch', 'tight', 'succeed', // ayran, dert, streç, tayt, saksı
+  'delicious', 'pillow', 'storm', 'dawn', 'dice', // deli, pilav, stor, don, dayı
+  'mash', 'tell', 'tape', 'chop', 'recipe', // meşe, tel, teyp, çöp, reçete
+  'tax', 'rent', 'carrot', 'profit', 'drill', // taksi, rant, karate, profiterol, dril
+];
 
 /**
  * LGS destesi: unite unite. Her unitede once yeni LGS kartlari, sonra o

@@ -1311,6 +1311,20 @@ ${yazilar
     yaz(hedef, `${eski}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Taşındı</title><link rel="canonical" href="${ALAN}${yeni}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${yeni}"></head><body><p><a href="${yeni}">Sayfa taşındı: ${yeni}</a></p></body></html>`);
   }
 
+  /*
+    Kisa baglantilar (11 Ara): Instagram biyografisi icin hafizada.com/basla.
+    Tiklayan dogrudan Genel'in ilk dersine girer (utm_source = "Hemen basla" izni,
+    bkz. karsilama.ts) ve kaynak "instagram / bio" diye kaydedilir. location.replace:
+    geri tusu yonlendirme sayfasina donmesin.
+  */
+  const KISA = {
+    basla: '/ingilizce/?basla=1&bolum=genel&utm_source=instagram&utm_medium=bio&utm_campaign=bio-genel',
+  };
+  for (const [ad, hedefAdres] of Object.entries(KISA)) {
+    const js = JSON.stringify(hedefAdres);
+    yaz(hedef, `${ad}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hafızada İngilizce</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${hedefAdres.replace(/&/g, '&amp;')}"><script>location.replace(${js})</script></head><body><p><a href="${hedefAdres.replace(/&/g, '&amp;')}">Derse başla</a></p></body></html>`);
+  }
+
   // --- Arama motorlari ---
   const bugun = new Date().toISOString().slice(0, 10);
   yaz(
