@@ -2666,6 +2666,26 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Hasan 2 gün takipçi çıkarmıyor (30 Kas–1 Ara). Meta reklam bağlantısı (MCP) Facebook hesabı istiyor, Hasan'da yok → tarayıcıdan.
   Hasan zayıf denen 6 kelimeyi (lever, pump, cure, leaf, shoot, brick) onayladı, liste ilk haliyle kaldı.
   150 kalıp cümlesi yazıldı (`instagram/KALIPLAR-AY.md`). **30 Kas: 60 VİDEO ÜRETİLDİ** (`instagram/cikti/8-donem-aralik-30-gun/`), 6.419 kredi; kalıp çizimi artık kalıp başına tek görsel (75 kredi). Planlama 30 Kas gece başladı: Gün 1 (30 Kas) tam, Gün 2–16 (1–15 Ara) tam (Reels + Story, iki takvimde kontrol edildi); sıradaki Gün 17 (16 Ara), kalan 14 gün (16–29 Ara) — devam adımları `instagram/NOTLAR.md` "00000". NOT: instagram/ ana depoda gitignore, AY-PLANI.md yalnız bu makinede.
+- **HASAN'IN İSTEDİKLERİ (11 Ara 2026, sırayla; unutma):**
+  1. Önce İŞLEM YAPMADAN bak ve konuş: site durumu (Supabase/Clarity/Search Console), Instagram durumu
+     (izlenme, takip), ilerleme iyi mi.
+  2. Sonra düzeltmeler: (a) Instagram biyografi bağlantısı Genel İngilizce'ye, tıklayan doğrudan derse girsin;
+     (b) sitede/platformda ilk dersin kelimeleri çok basit → Instagram'da 4.600+ izlenen Reels'lerin kelimeleri
+     başa (özellikle orijinal çağrışımlar); (c) "sitede uygulamada bazı düzeltmeler" (Hasan söyleyecek).
+  3. Aralık planlamasına devam: Gün 17 (16 Ara)'dan. DİKKAT 11 Ara'da yazıldı → 16 Ara'ya kadar planlı, sorun yok.
+- **11 Ara durum okuması (işlem yok):**
+  Instagram: takipçi 4.371 (30 Kas) → 5.145 (11 Ara), +774. Gelen takip 1–10 Ara 629 (günde ~63; 14–21 Kas ~12,
+  26–29 Kas 1–7). Görüntüleme 1–10 Ara 38,5 B (günde ~3.850; 26–30 Kas ~490). Profil ziyareti 1–10 Ara 449.
+  30 günün en iyileri hep 20:00 çağrışım: iron/dirt 6.138 izlenme 192 takip (1 Ara), stretch/tight 5.908 / 247 (10 Ara),
+  storm/dawn 2.884, dice/mash 2.608, tell/tape 2.293, Hava durumu kalıbı 2.163 (62 kaydetme), chop/recipe 2.140, tax/rent 2.030.
+  4.600+ yalnız 2 video (iron/dirt, stretch/tight). Story 17–40 izlenme.
+  Site: 1–11 Ara 7 cihaz açtı (6'sı Instagram), 5 hızlı başlangıç, 4 cihaz ders bitirdi; yeni üye 12 Kas'tan beri 0 (toplam 8).
+  Clarity 7 gün: 6 oturum, 5'i l.instagram.com, hepsi yeni, ort. etkin 13 sn. 449 profil ziyaretinden siteye ~6 (%1-2).
+  Biyografi bağlantısı `hafizada.com/?utm_source=ig...` = tanıtım ana sayfası (derse değil).
+  Search Console 28 gün: 33 gösterim, 1 tıklama, ort. konum 48,7; 76 dizinde / 14 dışında. Aramadan gelen yok.
+  Platform ilk kelimeleri (cards.json order 1–12): far, sell, door, salt, dust, sick, bad, car, eye, fish, dark, deep.
+  Reels kelimelerinden kartı + görseli OLAN: dirt, stretch, tight, storm, dawn, tell, tape, tax, rent, carrot, kitchen, brake.
+  Kartı OLMAYAN: iron, dice, mash, chop, recipe, tyre (görsel = kredi, Hasan onayı).
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
