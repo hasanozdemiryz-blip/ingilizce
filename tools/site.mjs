@@ -322,10 +322,11 @@ const SAYFA_KELIMELERI = [
  * sayfada donerse, sakladigimiz kancalari orada gostermis oluruz;
  * derleme bu durumda durur (bkz. `derle`).
  */
-const HAVUZ = ['sell', 'door', 'bad', 'car', 'dust', 'dark', 'salt', 'sick', 'fish'];
+// 11 Ara: basit kelimeler (sell, car, fish) yerine Instagram'da tutan / cagrisimi guclu olanlar.
+const HAVUZ = ['storm', 'pillow', 'thunder', 'torch', 'freeze', 'towel', 'branch', 'crack', 'sell'];
 
 /** Ana sayfadaki mini ders: uc kart, sonra ILKININ sorusu. Havuzdan. */
-const DENEME = ['sell', 'car', 'fish'];
+const DENEME = ['storm', 'pillow', 'thunder'];
 const DENEME_METIN = {
   tr: {
     etiket: 'Kendin dene',
