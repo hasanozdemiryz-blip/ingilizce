@@ -2690,8 +2690,13 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   site.mjs `KISA`). Biyografideki eski bağlantı (`?utm_content=link_in_bio`) de kabuk.html'de /basla'ya
   yönleniyor — Instagram web'de bağlantı değiştirilemiyor (yalnız mobil); Hasan telefondan `hafizada.com/basla`
   yazarsa daha kısa görünür. (2) Genel'in ilk 20 kelimesi = Instagram'da en çok izlenenler + reklamın 3'ü
-  (content.ts `INSTAGRAM_ONCELIK`): iron dirt stretch tight succeed / delicious pillow storm dawn dice /
-  mash tell tape chop recipe / tax rent carrot profit drill. Yeni ziyaretçide ilk kart iron = ayran, denendi.
+  (content.ts `INSTAGRAM_ONCELIK`). 12 Ara GÜNCEL: iron ÇIKTI (iron=demir bilen karışır, Hasan); ilk 30 = 6 ders:
+  dirt stretch tight succeed delicious / pillow storm dawn dice mash / tell tape chop recipe tax /
+  rent carrot profit drill rust / ancient shore torch thorn anchor / shell trust brilliant genius advice.
+  Sonrası her ders 3 güçlü (`INSTAGRAM_DIGER` = Reels'te çıkan diğer 68 kelime, sonra Orta) + 2 basit.
+  Ana sayfa "Kendin dene": storm, pillow, thunder (site.mjs DENEME/HAVUZ).
+  Gün 17–30 Reels açıklamalarına "📲 Ücretsiz dene: kelimeleri çağrışımla öğreten uygulama, link profilde 👆"
+  eklendi (aciklama.txt, acik-*.js, ig-son-*.js sayaç, icerik.json). Gün 1–16 zaten planlı, onlarda yok.
   Clarity: Instagram'dan gelenlerin çoğu tanıtım sayfasında 3–30 sn kalıp çıkıyordu. "java object is gone"
   hatası Instagram'ın uygulama içi tarayıcısından, bizden değil.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
