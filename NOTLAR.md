@@ -2699,6 +2699,13 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   eklendi (aciklama.txt, acik-*.js, ig-son-*.js sayaç, icerik.json). Gün 1–16 zaten planlı, onlarda yok.
   Clarity: Instagram'dan gelenlerin çoğu tanıtım sayfasında 3–30 sn kalıp çıkıyordu. "java object is gone"
   hatası Instagram'ın uygulama içi tarayıcısından, bizden değil.
+- **12 Ara REKLAM YAYINDA:** kampanya "Hafızada · Takipçi · Genel" içinde yeni set
+  "TR 18-34 · İngilizce ilgi · Profil - Kopya" (eski set kopyalandı; eski set/reklam Tamamlandı, kapalı).
+  Toplam bütçe 700 TL (+%20 KDV = 840; hesapta 864 TL), 12 Ara 01:21 → 20 Ara 00:00. TR, 18–34, İngilizce
+  ilgi alanları, hedef Instagram profil ziyareti. Tek reklam: mevcut gönderi stretch/tight (10 Ara Reels);
+  reklam adı ekranda hâlâ "Reels · 3 kelime seslendirmeli · 7 Kas" (yalnız isim). Çok reklamverenli kapalı.
+  Meta kimlik doğrulaması istedi (#3858385), Hasan yaptı, 12 Ara'da incelemeye gönderildi.
+  Kontrol: 3. ve 6. gün takip başına maliyet; 1,5 TL üstü → durdur. Hasan stretch Reels'ini profile sabitledi.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
