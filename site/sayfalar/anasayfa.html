@@ -57,6 +57,10 @@
   <div class="kap">
     <h2>Nasıl çalışıyor?</h2>
     <p class="ust">Üç adım. Arada ezber yok, liste yok, tekrar tekrar yazma yok.</p>
+    <div class="yontem-izgara">
+    <figure class="dongu">
+      <video id="nasil-dongu" muted loop playsinline preload="none" poster="/varliklar/nasil-dongu.webp" width="540" height="960" aria-label="Uygulamada bir ders: kart, eşleştirme, soru"></video>
+    </figure>
     <div class="adimlar">
       <div class="adim">
         <span class="no">Adım 1</span>
@@ -74,7 +78,20 @@
         <p>Platform ne zaman neyi soracağını biliyor. Tam unutacakken geri getiriyor. Kalıcılık böyle geliyor.</p>
       </div>
     </div>
+    </div>
   </div>
+  <script>
+    (function () {
+      var v = document.getElementById('nasil-dongu');
+      if (!v || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) { if (v.src) v.pause(); return; }
+        if (!v.src) v.src = '/varliklar/nasil-dongu.mp4';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }, { rootMargin: '200px' });
+      io.observe(v);
+    })();
+  </script>
 </section>
 
 <svg class="ayirac" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">

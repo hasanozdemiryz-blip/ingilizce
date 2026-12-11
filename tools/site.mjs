@@ -636,6 +636,8 @@ async function derle(hedef) {
   // Varliklar
   yaz(hedef, 'varliklar/site.css', oku('stil.css'));
   fs.copyFileSync(path.join(KOK, 'brand/logo-isaret.svg'), path.join(hedef, 'varliklar/logo.svg'));
+  // Ana sayfa "Nasil calisiyor?" sessiz dongu (instagram/varliklar/nasil-kullanilir/yap.mjs, 12 Ara)
+  for (const f of ['nasil-dongu.mp4', 'nasil-dongu.webp']) fs.copyFileSync(path.join(KOK, 'site/medya', f), path.join(hedef, 'varliklar', f));
   fs.copyFileSync(
     path.join(KOK, 'brand/logo-isaret-koyu.svg'),
     path.join(hedef, 'varliklar/logo-koyu.svg'),

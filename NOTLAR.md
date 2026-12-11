@@ -2706,6 +2706,11 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   reklam adı ekranda hâlâ "Reels · 3 kelime seslendirmeli · 7 Kas" (yalnız isim). Çok reklamverenli kapalı.
   Meta kimlik doğrulaması istedi (#3858385), Hasan yaptı, 12 Ara'da incelemeye gönderildi.
   Kontrol: 3. ve 6. gün takip başına maliyet; 1,5 TL üstü → durdur. Hasan stretch Reels'ini profile sabitledi.
+- **12 Ara "NASIL KULLANILIR" VİDEOSU HAZIR:** `instagram/varliklar/nasil-kullanilir/video.mp4` (55 sn, Serkan sesli,
+  altyazılı; ilk dersin gerçek kaydı, sonunda çağrışımsız 5/5 "Unutmadın!"). Hasan paylaşıp profile sabitleyecek.
+  Ana sayfa "Nasıl çalışıyor?" bölümüne sessiz 10 sn döngü eklendi (`site/medya/nasil-dongu.mp4` + .webp poster,
+  site.mjs kopyalıyor; video bölüm görününce yükleniyor, LCP'ye etkisi yok). Not: kayıt hafizada.com/basla'da
+  2 tam ders (+ keşif) yaptı → 12 Ara 01:30–02:10 arası Supabase/Clarity'de birkaç sahte "ders_bitti" olabilir.
 - **SIRADAKİ İŞ:** satış kararları (PLAN v2 I: ücretsiz sınır, fiyat, ödeme), Instagram
   reklamı (profil ziyareti; biyografi bağlantısı utm'li), Clarity verisi gelince UX analizi
   (birkaç gün sonra), Search Console'da yeni yazıların durumu. Magnific bakiyesi **22.499** (31 Ekim;
