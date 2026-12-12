@@ -2805,6 +2805,12 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 19. **Sade giriş (10 Kasım):** karşılama ekranları yok, herkese. "Hemen başla" = doğrudan ilk ders.
     LGS'de yıl sorusu YOK (2027 varsayılan; KARARLAR 7'deki yıl sorusu kalktı), yalnız ünite sorusu.
     Üyelik isteğe bağlı kalır (ders sonunda davet).
+20. **SEO (13 Aralık):** plan `seo/PLAN.md` (arkadaşın Shopify SEO şablonu bize uyarlandı).
+    **SEO önceliği Genel İngilizce** (ürün odağı KARARLAR 13 aynen). **KARARLAR 10 aynen**
+    (Genel'de en fazla 50 kelime sayfası; liste sayfası = liste + Türkçe + mini test, 2–3 çağrışım).
+    Google ve yapay zekâlarda arama serbest: kullanıcının Chrome'u, dakikada en çok 1,
+    liste önce onaylanır, captcha çıkınca dur. Yazı sayısı sınırı yok: boşluk kadar, ince ve kopya yok.
+    Aylık takip: her ayın 13'ü ("SEO aylık takip").
 
 #### PLAN (onaylı 19 Ekim) — neden / ne / bitti
 
