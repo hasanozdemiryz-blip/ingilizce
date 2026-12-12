@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { kelimeEk, konular, KONU_ADI, lgsKelimeleri, UNITELER } from './site-veri.mjs';
+import { KONU_SAYFALARI, konuSayfalari, konuYolu } from './site-konular.mjs';
 
 /** Microsoft Clarity proje kimligi — platformla ortak dosya (31 Ekim). */
 const CLARITY_ID = JSON.parse(fs.readFileSync(new URL('../clarity.config.json', import.meta.url), 'utf8')).id || '';
@@ -238,6 +239,10 @@ const SSS = [
     'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer; platform tekrarları tam unutacakken karşına getirir.',
   ],
   [
+    'Hangi seviyeler var?',
+    'Genel İngilizce iki seviyeli: Başlangıç (A1–A2) ve Orta (B1 ve üstü). Seviye, kelimenin Oxford 3000/5000 listesindeki CEFR düzeyine göre belirleniyor.',
+  ],
+  [
     'Hangi cihazlarda çalışıyor?',
     'Telefonun ve bilgisayarının tarayıcısında çalışır. Ana ekrana ekleyip uygulama gibi kullanabilirsin; internet yokken de açılır.',
   ],
@@ -269,6 +274,10 @@ const SSS_EN = [
   [
     'How much time should I spend a day?',
     'Choose 5, 10 or 15 new words a day. A lesson takes a few minutes, and the app brings each review back just before you’d forget it.',
+  ],
+  [
+    'Which levels are there?',
+    'General English has two levels: Beginner (A1–A2) and Intermediate (B1 and up). A word’s level follows its CEFR level in the Oxford 3000/5000 lists.',
   ],
   [
     'Which devices does it work on?',
@@ -883,6 +892,34 @@ async function derle(hedef) {
   }
   const ekler = kelimeEk();
   const konu = konular();
+  // SEO zenginlestirme (13 Ara): diger anlamlar, kaliplar, ek ornekler, sik karisan, SSS.
+  const zengin = JSON.parse(fs.readFileSync(path.join(KOK, 'tools/kelime-zengin.json'), 'utf8'));
+  const eksikZ = kelimeler.filter((k) => !zengin[k.id]).map((k) => k.id);
+  if (eksikZ.length) throw new Error(`tools/kelime-zengin.json eksik: ${eksikZ.join(', ')}`);
+  /** Kelime sayfasinin SSS'si: Search Console'daki uzun aramalar (okunus, yazilis, ters ceviri). */
+  const kelimeSss = (k, ek, z) => {
+    const Tr = buyukHarf(k.tr);
+    const harf = k.en.toUpperCase().split('').join('-');
+    return [
+      [`${Tr} İngilizce ne demek?`, `${Tr} İngilizcede <b>${k.en}</b> demek. Örnek: <i lang="en">${esc(ek.ornek)}</i> (${esc(ek.ornekTr)})`],
+      [`${enBuyuk(k.en)} nasıl okunur?`, `Türkçe harflerle yaklaşık <b>${esc(ek.okunus)}</b> diye okunur. Doğru sesi duymak için sayfadaki <b>Dinle</b> düğmesine bas.`],
+      [`${enBuyuk(k.en)} nasıl yazılır?`, `${k.en.length} harfle yazılır: <b>${harf}</b>.`],
+      [`${enBuyuk(k.en)} başka ne anlama gelir?`, `${buyukHarf(z.anlamlar.map(esc).join(', '))}. En sık anlamı <b>${esc(k.tr)}</b>.`],
+      ...(z.karisan ? [[`${enBuyuk(k.en)} ile ${z.karisan[0]} aynı mı?`, `Hayır. <b>${z.karisan[0]}</b> “${esc(z.karisan[1])}” demek; ${esc(z.karisan[2])}.`]] : []),
+    ];
+  };
+  const zenginHtml = (k, z) => {
+    const ornekler = z.ornekler.filter(([en]) => en !== ekler.get(k.id).ornek);
+    return `<div class="aciklama zengin">
+        <h2>${enBuyuk(k.en)} kelimesinin anlamları</h2>
+        <ul>${z.anlamlar.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+        <h2>${enBuyuk(k.en)} ile sık kullanılan kalıplar</h2>
+        <table><tbody>${z.kaliplar.map(([en, tr]) => `<tr><td lang="en"><b>${esc(en)}</b></td><td>${esc(tr)}</td></tr>`).join('')}</tbody></table>
+        <h2>Daha fazla örnek cümle</h2>
+        ${ornekler.map(([en, tr]) => `<p class="ornek-en" lang="en">${esc(en)}</p><p class="ornek-tr">${esc(tr)}</p>`).join('')}
+        ${z.karisan ? `<h2>Sık karıştırılan: ${z.karisan[0]}</h2><p><b>${z.karisan[0]}</b> “${esc(z.karisan[1])}” demek. ${esc(buyukHarf(z.karisan[2]))}.</p>` : ''}
+      </div>`;
+  };
   const eksikEk = kelimeler.filter((k) => !ekler.has(k.id)).map((k) => k.id);
   if (eksikEk.length) throw new Error(`tools/kelime-ek.txt eksik: ${eksikEk.join(', ')}`);
   /** LGS'de gecen kelime → unite (kelime sayfasinda rozet ve baglanti). */
@@ -925,13 +962,13 @@ async function derle(hedef) {
     const kn = konu.get(k.id);
     const unite = lgsUnite.get(k.en);
     const rozetler = [
-      kn ? `<span class="bilgi-rozet">Konu: ${KONU_ADI[kn]}</span>` : '',
+      kn ? (konuYolu(kn) ? `<a class="bilgi-rozet" href="${konuYolu(kn)}">Konu: ${KONU_ADI[kn]}</a>` : `<span class="bilgi-rozet">Konu: ${KONU_ADI[kn]}</span>`) : '',
       unite ? `<a class="bilgi-rozet lgs" href="${unite.yol}">LGS · 8. sınıf ${unite.no}. ünite</a>` : '',
     ].join('');
     return {
       yol,
-      baslik: `${En} ne demek? Türkçe anlamı, okunuşu ve örnek cümle — Hafızada`,
-      aciklama: `${En} Türkçede “${k.tr}” demek, okunuşu “${ek.okunus}”. Örnek: ${ek.ornek} Çağrışım: ${k.en} ≈ ${k.hook}, “${k.sentence}”`,
+      baslik: [`${En} ne demek? Türkçesi “${k.tr}”, okunuşu ve örnekler`, `${En} ne demek? Türkçe anlamı, okunuşu ve örnek cümle`].find((b) => b.length <= 60) || `${En} ne demek? Türkçesi ve okunuşu`,
+      aciklama: `${En} Türkçede “${k.tr}” demek, okunuşu “${ek.okunus}”. Diğer anlamları, kalıplar, örnek cümleler ve akılda kalan çağrışımı.`,
       ogTur: 'article',
       icerik:
         altBaslik(`${En} ne demek?`, `${En}, Türkçede <b>${esc(k.tr)}</b> demek. Okunuşu: <b>${esc(ek.okunus)}</b>`, [
@@ -955,6 +992,7 @@ async function derle(hedef) {
       </div>
       ${rozetler ? `<div class="rozetler">${rozetler}</div>` : ''}
       ${kelimeAciklama(k)}
+      ${zenginHtml(k, zengin[k.id])}
       <div class="test-bolum kucuk-test"><h2>Kendini dene</h2>
         <div class="mini-test" data-test="${esc(JSON.stringify(kelimeTesti(k, benzer)))}"><p>Mini test için JavaScript gerekiyor.</p></div>
       </div>
@@ -971,10 +1009,15 @@ async function derle(hedef) {
     <div class="kelime-izgara">${benzer.map(kelimeKart).join('')}</div>
     <p style="margin-top:16px"><a href="/kelimeler/"><b>Bütün kelimeler →</b></a></p>
   </div>
-</section>`,
+</section>${sssHtml(kelimeSss(k, ek, zengin[k.id]))}`,
       script: DINLE_JS + TEST_JS,
       ld: jsonld(
         kirinti([['Ana sayfa', '/'], ['Kelimeler', '/kelimeler/'], [k.en, yol]]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: kelimeSss(k, ek, zengin[k.id]).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
+        },
         {
           '@context': 'https://schema.org',
           '@type': 'DefinedTerm',
@@ -1004,7 +1047,7 @@ async function derle(hedef) {
   }
   const kelimeListesi = {
     yol: '/kelimeler/',
-    baslik: `Sık kullanılan ${kelimeler.length} İngilizce kelime: Türkçe anlamları, okunuşları ve hafıza teknikleri — Hafızada`,
+    baslik: `Sık Kullanılan ${kelimeler.length} İngilizce Kelime: Anlamları ve Okunuşları`,
     aciklama: `${kelimeler.length} İngilizce kelime: her birinin Türkçe anlamı, okunuşu, örnek cümlesi, Türkçe çağrışımı ve akılda kalan sahnesi.`,
     ogTur: 'website',
     icerik:
@@ -1015,6 +1058,10 @@ async function derle(hedef) {
       ) +
       `<section class="benzerler">
   <div class="kap">
+    <nav class="konu-gecis" aria-label="Konular"><h2>Konulara göre kelimeler</h2>
+      ${KONU_SAYFALARI.map((t) => `<a href="${t.yol}">${buyukHarf(t.ad)}</a>`).join('\n      ')}
+    </nav>
+    <h2 style="margin-top:28px">Sayfası olan ${kelimeler.length} kelime</h2>
     <nav class="harfler" aria-label="Harfler">${[...harfGruplari.keys()].map((h) => `<a href="#harf-${h}">${h}</a>`).join('')}</nav>
 ${[...harfGruplari]
   .map(
@@ -1089,7 +1136,7 @@ ${digerleri.map((d) => `  <a href="/blog/${d.kisa}/">${d.baslik}</a>`).join('\n'
   });
   const blogListesi = {
     yol: '/blog/',
-    baslik: 'Blog — İngilizce kelime öğrenme yazıları | Hafızada İngilizce',
+    baslik: 'Blog: İngilizce Kelime Öğrenme Yazıları | Hafızada',
     aciklama:
       'İngilizce kelimeyi ezberlemeden öğrenmek: ses kancası, aralıklı tekrar, telaffuz ve günlük çalışma üzerine yazılar.',
     ogTur: 'website',
@@ -1126,6 +1173,7 @@ ${yazilar
     ALAN, esc, jsonld, kirinti, altBaslik, baslaYol, TEST_JS,
     sssHtml, lgsResim,
     kartlar: new Map(kelimeler.map((k) => [k.en, k])),
+    tumKartlar: setKartlari, konu,
   };
 
   const sayfalar = [
@@ -1133,7 +1181,7 @@ ${yazilar
       yol: '/',
       baslik: 'Hafızada — Hafıza Teknikleriyle İngilizce Kelime Öğren',
       aciklama:
-        'Görselleştirilmiş hafıza teknikleriyle İngilizce kelime öğren: her kelime bir Türkçe çağrışıma ve tek bir resme bağlanıyor. Genel İngilizce, LGS ve çocuklar için. Ücretsiz, reklamsız.',
+        'Hafıza teknikleriyle İngilizce kelime öğren: her kelime bir Türkçe çağrışıma, tek bir resme ve doğru okunuşuna bağlı. Genel İngilizce ve LGS. Ücretsiz.',
       ogTur: 'website',
       icerik: anaGovde,
       script: anaJs + formJs,
@@ -1221,6 +1269,7 @@ ${yazilar
     })),
     kelimeListesi,
     ...kelimeSayfalari,
+    ...konuSayfalari(baglam),
     blogListesi,
     ...blogSayfalari,
     ...lgsSayfalari(baglam),

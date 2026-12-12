@@ -139,8 +139,8 @@ export function lgsSayfalari(c) {
     return {
       yol: u.yol,
       bolum: 'lgs',
-      baslik: `${baslik} — Türkçe Anlamları ve Hafıza Teknikleri | Hafızada`,
-      aciklama: `8. sınıf İngilizce ${u.no}. ünite (${u.ad}) kelimeleri: ${liste.length} kelime ve kalıp, Türkçe anlamları, hafıza teknikleri, LGS'de çıkanlar ve 10 soruluk mini test. Yazdırılabilir.`,
+      baslik: [`${baslik} ve Anlamları`, baslik].find((b) => b.length <= 60),
+      aciklama: `8. sınıf İngilizce ${u.no}. ünite (${u.ad}): ${liste.length} kelime ve kalıp, Türkçe anlamları, LGS'de çıkanlar, hafıza teknikleri ve mini test.`,
       ogTur: 'article',
       icerik:
         c.altBaslik(baslik, `${liste.length} kelime ve kalıp, Türkçe anlamları ve hafıza teknikleriyle. LGS'de çıkanlar işaretli.`, [
@@ -196,7 +196,7 @@ ${c.sssHtml(sss)}
   const cikanSayfa = {
     yol: '/lgs/cikmis-sorulardaki-kelimeler/',
     bolum: 'lgs',
-    baslik: "LGS'de Gerçekten Çıkmış İngilizce Kelimeler (Çıkmış Sorular 2018–2025) | Hafızada",
+    baslik: "LGS İngilizce Çıkmış Sorulardaki Kelimeler (2018–2025)",
     aciklama: `2018–2025 arasındaki 8 LGS'nin İngilizce sorularında 8. sınıf kelimelerinden ${cikanlar.length} tanesi geçti. Hangi kelime kaç sınavda çıktı, hangi ünitede?`,
     ogTur: 'article',
     icerik:
@@ -239,7 +239,7 @@ ${cikanlar
   const hub = {
     yol: '/lgs/',
     bolum: 'lgs',
-    baslik: 'LGS İngilizce Kelimeleri — Ünite Ünite, Hafıza Teknikleriyle | Hafızada',
+    baslik: 'LGS İngilizce Kelimeleri: Ünite Ünite, Hafıza Teknikleriyle',
     aciklama: `8. sınıf İngilizce ${toplam} kelime ve kalıp, 10 ünite: Türkçe anlamları, hafıza teknikleri, LGS'de en çok çıkanlar ve mini testler. Ücretsiz.`,
     ogTur: 'website',
     icerik: `<section class="bolum-kahraman">
@@ -336,7 +336,7 @@ ${DALGA_SARI}
   const ornekSayfa = {
     yol: '/lgs/ornek-kelimeler/',
     bolum: 'lgs',
-    baslik: 'LGS İngilizce Örnek Kelimeler: Hafıza Teknikleriyle 10 Ünite | Hafızada',
+    baslik: 'LGS İngilizce Örnek Kelimeler: 10 Ünite, Hafıza Teknikleri',
     aciklama: `8. sınıf İngilizce 10 ünitenin her birinden örnek kelimeler: Türkçe çağrışımı, görseli ve sahnesiyle. Platformda ${toplam} kelime ve kalıbın hepsi var.`,
     ogTur: 'article',
     icerik:
@@ -386,7 +386,7 @@ export function cocukSayfalari(c) {
     {
       yol: '/cocuk/',
       bolum: 'cocuk',
-      baslik: 'Çocuklar için İngilizce Kelimeler — Okul Müfredatına Uygun, Resimli | Hafızada',
+      baslik: 'Çocuklar için İngilizce Kelimeler: Resimli ve Sesli',
       aciklama: '2–6. sınıf için okul müfredatına uygun İngilizce kelimeler: resimli, sesli, görselleştirilmiş hafıza teknikleriyle. Reklamsız, ücretsiz, çocuğa uygun.',
       ogTur: 'website',
       icerik: `<section class="bolum-kahraman">

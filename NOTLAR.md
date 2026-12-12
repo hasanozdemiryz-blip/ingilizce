@@ -2542,6 +2542,22 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+### SEO AYLIK TAKİP: her ayın 13'ü (son: 13 Ara 2026, başlangıç + ilk tur)
+- Kullanıcı "SEO aylık takip" der → `seo/PLAN.md` adım 7. Kayıtlar `seo/` altında
+  (CHANGELOG, harita.md, plan-A-G.md, veri/, serp/).
+- **13 Ara gece yayında** (site 881b5d9): 11 konu sayfası (/kelimeler/mutfak-ve-yemek/ vb.),
+  5 yeni yazı (ezberleme teknikleri, kelime defteri, en çok kullanılan 100 kelime, günlük kalıplar,
+  ücretsiz ezberleme siteleri karşılaştırması), 50 kelime sayfası zenginleşti (anlamlar, kalıplar,
+  örnekler, sık karışan, SSS + FAQPage; veri `tools/kelime-zengin.json`), başlık ve açıklamalar
+  ≤60/≤155, ana sayfa SSS'ye "Hangi seviyeler var?".
+- Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
+  ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
+- **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
+- **Bekleyen:** PageSpeed (anahtarsız API kotası doluydu, yeniden dene); Lighthouse küçükleri
+  (kırıntı bağlantı kontrastı, logo aria-label: kullanıcıya sor); kullanıcı işleri
+  `seo/G-kullanici-isleri.md` (backlink önce; Perplexity/Gemini oturum açık değildi).
+- Sonraki ay adayları: `seo/plan-A-G.md` sonu (A1–A2 liste sayfası, duygular/meslekler, LGS zirvesi).
+
 ### >>> BAŞKA CİHAZDA BURADAN DEVAM (31 Ekim 2026) <<<
 
 - **Çalışma dalı `main`.** 31 Ekim'de `lgs-ek` birleşti ve PLAN v2 (A–G) bitti, yayında.
