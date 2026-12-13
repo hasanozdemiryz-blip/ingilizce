@@ -2875,8 +2875,8 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
       hep açık (aç/kapa düğmesi kalktı). "Bekleyen tekrarlar" grubu kalktı.
     - İlerleme "Neler yapabildin": dersin 7 aşamasının hepsi, açık adlarla (Resmiyle eşleştirdim ·
       İngilizcesini görüp anlamını seçtim · Türkçesini görüp İngilizcesini seçtim · Harflerini sıraya dizdim ·
-      Baştan kendim yazdım · Dinleyip yazdım · Cümlede doğru yere koydum). Sayı = o aşamayı yapılmış (bitirilmiş)
-      kelime; hata ya da ipucu sayılmayı engellemez, hata sayısı gösterilmez (Hasan, 14 Ara). "Sağlam" yerine
+      Baştan kendim yazdım · Dinleyip yazdım · Cümlede doğru yere koydum). Sayı = o aşamada en az bir kez
+      YARDIMSIZ ve HATASIZ yapılan kelime; hata sayısı gösterilmez (Hasan). "Sağlam" yerine
       "N kelimeyi baştan yazabildin".
     - Bilinçli bedel: merdiven/FSRS artık yalnızca dersteki ilk notla oynuyor (Egzersiz zamanlamayı
       değiştirmiyor). Site/SSS'deki "tekrarlar unutmadan önce gelir" cümlelerine şimdilik dokunulmadı.
