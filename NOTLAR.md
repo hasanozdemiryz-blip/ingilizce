@@ -2733,7 +2733,9 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Kontrol: 3. ve 6. gün takip başına maliyet; 1,5 TL üstü → durdur. Hasan stretch Reels'ini profile sabitledi.
   **13 Ara 11:30 ara kontrol (12–13 Ara, ~1,5 gün):** 137 profil ziyareti, erişim 2.444, sıklık 1,11,
   ziyaret başına 1,22 TL → harcanan ~167 TL (700'ün ~%24'ü). Takipçi 5.145 (11 Ara) → 5.505 (13 Ara) = +360;
-  reklamsız gidiş günde ~63 → reklama düşen ~230 → takip başına ~0,7 TL (kaba). 1,5 TL sınırının altında, devam.
+  **Meta'nın kendi sayımı (Sonuçlar hücresinin üstüne gelince): Instagram Takipleri 214** → takip başına
+  ~0,78 TL. Takip > ziyaret çünkü Reels reklamında 'Takip et' düğmesi var; profile girmeden takip edilebiliyor.
+  1,5 TL sınırının altında, devam.
 - **12 Ara "NASIL KULLANILIR" VİDEOSU HAZIR:** `instagram/varliklar/nasil-kullanilir/video.mp4` (55 sn, Serkan sesli,
   altyazılı; ilk dersin gerçek kaydı, sonunda çağrışımsız 5/5 "Unutmadın!"). 12 Ara 16:00 Reels planlandı (Story + sabitleme Hasan).
   Ana sayfa "Nasıl çalışıyor?" bölümüne sessiz 10 sn döngü eklendi (`site/medya/nasil-dongu.mp4` + .webp poster,
