@@ -2554,11 +2554,17 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   5 yeni yazı, /kelimeler/, mutfak-ve-yemek, hayvanlar, turkceye-benzeyen, kelime/boat.
   **14 Ara:** ev-esyalari, vucut, kiyafetler, doga-ve-hava büyük olasılıkla gitti; ulasim, okul, spor,
   sifatlar, fiiller **Kota aşıldı** (betik eski "istendi" kutusunu sonuç sandı; tekrar istemek zararsız).
+  **Kota ABD Pasifik gece yarısında sıfırlanıyor = Türkiye 11:00.** 14 Ara 01:19'da denendi → hâlâ kota.
+  Betik düzeltildi: `tools/seo/gsc-iste.js` (önce/sonra diyalog sayısını karşılaştırır).
   **Sıradaki istek günü:** ulasim, okul, spor, sifatlar, fiiller + dizinde olmayan 7 sayfa
   (kelime/brother, fish, freeze, season; lgs/ornek-kelimeler, lgs/2-unite-teen-life,
   blog/lgs-ingilizce-full-nasil-yapilir). Bu 7'si "Keşfedildi, hiç taranmadı" (14 Ara denetim);
   hata değil, Google sırası. Zenginleştirildiler; istekle sıra öne alınır.
   Dizin raporundaki öteki 7: www yönlendirmesi (3), yasal sayfalar noindex (3), platform robots (1): bilerek.
+- **Site 12–14 Ara (Supabase olaylar, platform açılışları):** 12 Ara ~14 gerçek cihaz (01:39–02:02 arası 4'ü
+  Claude'un video kaydı, sahte), 13 Ara 8, 14 Ara gece 1. Hepsi Instagram biyografi bağlantısından (bio-genel);
+  1 kişi Google'dan da girdi (13 Ara 21:00, giriş yaptı, 3 ders). Ders bitiren: 12 Ara 1, 13 Ara 3 (3+1+3 ders),
+  14 Ara 1. Önceki hafta günde 1–2 cihazdı. Blog trafiği Supabase'de yok (Clarity/GSC'den bakılır; GSC 2–3 gün geriden).
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
