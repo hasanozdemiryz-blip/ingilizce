@@ -246,6 +246,47 @@ button {
 .bob {
   animation: bob 2.6s ease-in-out infinite;
 }
+/*
+  SES CALIYOR (14 Ara, Clarity): ses dugmesine basinca ekranda hicbir sey
+  degismiyordu; kullanici calisip calismadigini anlamiyor, tekrar tekrar basiyordu.
+  Calarken dugme halka halka "nabiz" atar.
+*/
+@keyframes ses-nabiz {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand) 45%, transparent);
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  100% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-brand) 0%, transparent);
+    transform: scale(1);
+  }
+}
+.ses-nabiz {
+  animation: ses-nabiz 700ms ease-out 2;
+}
+/*
+  YERLESMIS HARFE DOKUNMA (14 Ara, Clarity): harf dizmede yesil harflere
+  "silerim" diye dokunuluyordu; yanlis harf zaten yerlesmedigi icin geri alma
+  yok. Kisa sallanma + ipucu: "dokunuşun goruldu, siradaki harfi asagidan sec".
+*/
+@keyframes sallan {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+.sallan {
+  animation: sallan 260ms ease-in-out;
+}
 .delay-1 {
   animation-delay: 80ms;
 }
@@ -259,7 +300,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .rise,
   .pop,
-  .bob {
+  .bob,
+  .ses-nabiz,
+  .sallan {
     animation: none;
   }
 }

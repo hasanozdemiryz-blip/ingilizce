@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { seslendir, useTelaffuz } from '../speech';
 import { ikonUrl, type IkonAd } from '../icons';
 import kilit from '../assets/brand/kilit.webp';
@@ -288,6 +288,8 @@ export function SpeakButton({
   size?: 'normal' | 'small' | 'mini';
 }) {
   const sesVar = useTelaffuz();
+  // Her basista artar; key degisince animasyon bastan oynar (art arda basista da).
+  const [nabiz, setNabiz] = useState(0);
   if (!sesVar) return null;
   const kucuk = size === 'small';
   const mini = size === 'mini';
@@ -298,8 +300,10 @@ export function SpeakButton({
       onClick={(e) => {
         e.stopPropagation(); // kart yuzunde "cevabi goster"i tetiklemesin
         seslendir(word);
+        setNabiz((n) => n + 1);
       }}
-      className={`shrink-0 inline-flex items-center justify-center rounded-full bg-sunken transition-all active:scale-90 hover:bg-brand-soft ${
+      key={nabiz}
+      className={`${nabiz ? 'ses-nabiz ' : ''}shrink-0 inline-flex items-center justify-center rounded-full bg-sunken transition-all active:scale-90 hover:bg-brand-soft ${
         mini ? 'h-8 w-8' : kucuk ? 'h-11 w-11' : 'h-14 w-14'
       }`}
     >

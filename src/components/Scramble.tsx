@@ -34,11 +34,16 @@ export function Scramble({
   const [secili, setSecili] = useState<number[]>([]);
   const [hata, setHata] = useState<number | null>(null);
   const [hataSayisi, setHataSayisi] = useState(0);
+  // Yerlesmis harfe / bos kutuya dokunuldu: kisa sallanma + ipucu (14 Ara, Clarity)
+  const [sallanan, setSallanan] = useState<{ i: number; n: number } | null>(null);
+  const [ipucu, setIpucu] = useState(false);
 
   useEffect(() => {
     setSecili([]);
     setHata(null);
     setHataSayisi(0);
+    setSallanan(null);
+    setIpucu(false);
   }, [card.id]);
 
   /*
@@ -57,6 +62,18 @@ export function Scramble({
           : 'h-14 w-10 text-2xl';
   const kullanildi = new Set(secili);
   const siradakiHarf = card.en[secili.length];
+
+  /*
+    YERLESMIS HARFE DOKUNMA. Yanlis harf hic yerlesmedigi icin silme/geri alma
+    yok; ama kullanicilar yesil harfe "duzelteyim" diye dokunup tepki alamiyordu
+    (Clarity: kullanim disi ve ofkeli dokunmalarin hepsi burada). Artik kutu
+    sallanir ve "siradaki harfi asagidan sec" ipucu cikar.
+  */
+  function kutuyaDokun(i: number) {
+    if (secili.length >= karolar.length) return;
+    setSallanan((o) => ({ i, n: (o?.n ?? 0) + 1 }));
+    setIpucu(true);
+  }
 
   function karoyaDokun(i: number) {
     if (kullanildi.has(i) || secili.length >= karolar.length) return;
@@ -108,8 +125,11 @@ export function Scramble({
             <span key={i} className="w-2 shrink-0" aria-hidden />
           ) : (
             <span
-              key={i}
+              key={sallanan?.i === i ? `${i}-${sallanan.n}` : i}
+              onClick={() => kutuyaDokun(i)}
               className={`word grid ${boyut} place-items-center rounded-xl font-extrabold transition-all ${
+                sallanan?.i === i ? 'sallan ' : ''
+              }${
                 i < secili.length
                   ? 'bg-grow-soft text-[#128a5f] shadow-[var(--shadow-soft)]'
                   : 'bg-white/45 text-transparent'
@@ -120,6 +140,12 @@ export function Scramble({
           ),
         )}
       </div>
+
+      {ipucu && secili.length < karolar.length && (
+        <p className="pop text-center text-sm font-bold text-ink-soft">
+          {t('Yerleşen harfler doğru. Sıradaki harfi aşağıdan seç.')}
+        </p>
+      )}
 
       <div className="flex flex-wrap justify-center gap-2">
         {karolar.map((h, i) =>

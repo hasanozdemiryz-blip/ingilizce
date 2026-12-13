@@ -98,6 +98,7 @@ export const EN: Record<string, string> = {
   "Çağrışımı göster": "Show the association",
   "çağrışım": "memory hook",
   "Harfleri sıraya diz": "Put the letters in order",
+  "Yerleşen harfler doğru. Sıradaki harfi aşağıdan seç.": "The placed letters are correct. Pick the next letter below.",
   "Setteki {n} kelimenin hepsini tanıdın.": "You've met all {n} words in the set.",
   "Hazırlanıyor…": "Preparing…",
   "Çağrışım panosunu paylaş": "Share your association board",
