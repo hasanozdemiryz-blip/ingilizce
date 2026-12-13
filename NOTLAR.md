@@ -2578,7 +2578,8 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   (2) ~15'i HARF DİZME (Scramble.tsx): yerleşmiş yeşil harflere ve boş kutulara dokunuyorlar; ÖFKELİ dokunmaların
   (rage) hepsi burada (3). Tasarım gereği yanlış harf yerleşmiyor, geri alma yok; kullanıcı "silmek/düzeltmek"
   istiyor gibi. Öneri: yerleşmiş harfe dokununca kısa sallanma + "Sıradaki harfi seç" ipucu, ya da son harfi geri alma.
-  Kodda değişiklik yapılmadı; Hasan'a soruldu.
+  **14 Ara YAPILDI (a57b70c):** ses düğmesi çalınca nabız atıyor; yerleşmiş harfe/boş kutuya dokununca sallanma +
+  "Yerleşen harfler doğru. Sıradaki harfi aşağıdan seç." Bir hafta sonra Clarity'de aynı ısı haritasıyla karşılaştır.
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
@@ -2861,6 +2862,25 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
     Google ve yapay zekâlarda arama serbest: kullanıcının Chrome'u, dakikada en çok 1,
     liste önce onaylanır, captcha çıkınca dur. Yazı sayısı sınırı yok: boşluk kadar, ince ve kopya yok.
     Aylık takip: her ayın 13'ü ("SEO aylık takip").
+21. **TEKRAR İSTEĞE BAĞLI, ANA OLAY ÇAĞRIŞIM (14 Aralık, Hasan):**
+    - Ana ekran yalnızca dersi gösterir: "N yeni kelime – Başla". "N tekrar", "Önce tekrarı yap",
+      "Hızlı tekrar" kartı, "Sıradaki tekrar … sonra" KALDIRILDI. Hedef dolunca: "Bugünlük yeni kelimeler
+      bitti · Yarın yeni kelimeler açılacak." + "Egzersiz yap". Tekrar sözü kullanıcıya söylenmez.
+    - Ders = yalnızca yeni kelimeler (tanışma + 7 aşamalı test). Vadesi gelenler derse eklenmez,
+      "N kelime tekrar bekliyor" sorusu çıkmaz (App `dersiAc` → `tekrar: []`).
+    - Ders bitti ekranı: hedef dolmadıysa büyük "Sonraki 5 kelime" (+ küçük "Ana ekran"); dolduysa
+      "Bugünlük yeni kelimeler bitti / Yarın yeni kelimeler açılacak." Hesap açma daveti HER ders sonunda
+      (üye değilse); "Sonra" yalnızca o ekranda kapatır.
+    - Egzersiz: ayrı "tekrar" girişi YOK (Hızlı pratik vadesi gelenleri zaten öne alıyor). "Kendin seç"
+      hep açık (aç/kapa düğmesi kalktı). "Bekleyen tekrarlar" grubu kalktı.
+    - İlerleme "Neler yapabildin": dersin 7 aşamasının hepsi, açık adlarla (Resmiyle eşleştirdim ·
+      İngilizcesini görüp anlamını seçtim · Türkçesini görüp İngilizcesini seçtim · Harflerini sıraya dizdim ·
+      Baştan kendim yazdım · Dinleyip yazdım · Cümlede doğru yere koydum). Sayı = o aşamada en az bir kez
+      YARDIMSIZ ve HATASIZ yapılan kelime; hata sayısı gösterilmez (Hasan). "Sağlam" yerine
+      "N kelimeyi baştan yazabildin".
+    - Bilinçli bedel: merdiven/FSRS artık yalnızca dersteki ilk notla oynuyor (Egzersiz zamanlamayı
+      değiştirmiyor). Site/SSS'deki "tekrarlar unutmadan önce gelir" cümlelerine şimdilik dokunulmadı.
+    - Sırada konuşulacak: hafizada.com tanıtım ana sayfası "çok karışık" (Hasan) — sonra.
 
 #### PLAN (onaylı 19 Ekim) — neden / ne / bitti
 

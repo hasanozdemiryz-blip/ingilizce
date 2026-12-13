@@ -5,7 +5,6 @@ import { SetFinale } from '../components/SetFinale';
 import { TAB_SPACE } from '../components/TabBar';
 import { uyelikVarMi, type Uye } from '../uyelik';
 import { CARD_BY_ID, CARDS, ogrenilenKancalar, setBittiMi } from '../content';
-import { relativeDue } from '../dates';
 import type { AppState, Card as CardType, Progress } from '../types';
 import { BolumRozeti } from '../components/BolumRozeti';
 import { t } from '../dil';
@@ -17,23 +16,13 @@ type Props = {
   state: AppState;
   /** Bugunun anahtari — gun donunce ekran da doner (bkz. today.ts) */
   bugun: string;
-  /** Vadesi gelmis TUM kartlar — ham sayi ekranda ASLA gosterilmez */
-  due: Progress[];
   newCards: CardType[];
   /** Bugun tanisilan kelime sayisi */
   todayCount: number;
   /** Bugun kac yeni kelime hakki kaldi */
   remaining: number;
-  /** Gunluk hedef dolduysa tekrarlanacak, o gunun kartlari */
-  todaysCount: number;
-  /** Ayni kartlarin kendisi — hizli tekrar onizlemesi icin */
-  todaysIds: string[];
-  aheadCount: number;
-  /** Tekrar yuku bunu gecince "Önce tekrar et" satiri gorunur */
-  agirTekrar: number;
   onStart: () => void;
-  onReviewFirst: () => void;
-  onQuickReview: () => void;
+  /** Egzersiz sekmesine gecer — tekrar artik orada ve istege bagli (14 Ara) */
   onPractice: () => void;
   /** Ustteki "Giris yap" giris penceresini aciyor (bkz. App). */
   onUyelik: () => void;
@@ -65,17 +54,10 @@ export function Home({
   progress,
   state,
   bugun,
-  due,
   newCards,
   todayCount,
   remaining,
-  todaysCount,
-  todaysIds,
-  aheadCount,
-  agirTekrar,
   onStart,
-  onReviewFirst,
-  onQuickReview,
   onPractice,
   onUyelik,
   onHesap,
@@ -85,9 +67,13 @@ export function Home({
   dersGizli = false,
 }: Props) {
   const ogrenilen = progress.filter((p) => p.introduced).length;
-  const tekrar = due.length;
   const limitDoldu = remaining === 0;
-  const bosGun = tekrar === 0 && newCards.length === 0;
+  /*
+    14 Ara: tekrar ana ekrandan kalkti (Egzersiz'de, istege bagli). Gun
+    yalnizca yeni kelimeyle olculuyor; "N tekrar", "Hizli tekrar", "Siradaki
+    tekrar 2 saat sonra" gibi sozler kafa karistiriyordu.
+  */
+  const bosGun = newCards.length === 0;
   const setBitti = setBittiMi(progress);
 
   /*
@@ -105,18 +91,7 @@ export function Home({
   const yeniGun = !ilkDers && state.lastSessionDate !== bugun;
 
   /** Gunun paketi: tek satirda ne bekliyor. */
-  const paket = [
-    newCards.length > 0 && t('{n} yeni kelime', { n: newCards.length }),
-    tekrar > 0 && t('{n} tekrar', { n: tekrar }),
-  ]
-    .filter(Boolean)
-    .join(', ');
-
-  const siradaki = progress
-    .filter((p) => p.introduced)
-    .map((p) => p.due)
-    .sort((a, b) => a.getTime() - b.getTime())
-    .find((d) => d.getTime() > Date.now());
+  const paket = t('{n} yeni kelime', { n: newCards.length });
 
   const sonKancalar = progress
     .filter((p) => p.introduced && p.introducedAt)
@@ -127,10 +102,6 @@ export function Home({
 
   const gunlukPct = Math.min(100, Math.round((todayCount / state.dailyLimit) * 100));
 
-  /** Hizli tekrarda gelecek kelimeler — onizleme icin. */
-  const bugununKelimeleri = todaysIds
-    .map((id) => CARD_BY_ID.get(id))
-    .filter((c): c is CardType => Boolean(c));
 
   /*
     Genis ekranda panelin alti bos kaliyordu — telefon icin tasarlanmis
@@ -250,50 +221,18 @@ export function Home({
           </div>
         </Card>
 
-        {limitDoldu ? (
+        {limitDoldu && !setBitti ? (
           /*
-            Gunluk hedef doldu: gun boyunca ekran BU kalir.
-            Once `bosGun` once kontrol ediliyordu; hizli tekrar bitince
-            vadesi gelen kart kalmadigi icin ekran "Bugunluk tamam ·
-            Siradaki tekrar 1 dakika sonra"ya duserdi. Oysa hedef dolmus
-            bir gunde soylenecek tek sey var: istedigin kadar pekistir.
+            Gunluk hedef doldu: gun boyunca ekran BU kalir. Tek soylenen sey
+            yarin yeni kelimelerin acilacagi; calismak isteyen Egzersiz'e gider.
+            (14 Ara: "Hizli tekrar" karti ve tekrar sozleri kaldirildi.)
           */
           <div className="rise rounded-card p-6 bg-gradient-to-br from-grow to-[#5fe0ad] text-white shadow-[0_16px_34px_-16px_rgba(43,196,138,0.95)]">
             <p className="text-sm font-medium text-white/85">{t('Günlük hedef tamam ✓')}</p>
-            <p className="word text-3xl font-extrabold mt-0.5 mb-1">{t('Hızlı tekrar')}</p>
-            <p className="text-sm text-white/80 mb-4">
-              {todaysCount > 0
-                ? t('Bugünün {todaysCount} kelimesini istediğin kadar çalış.', { todaysCount })
-                : t('Bekleyen tekrarlarını çalışabilirsin.')}{' '}
-              {t('Yeni kelimeler yarın gelir.')}
-            </p>
-            {/*
-              Onizleme burada da var: "Bugunun 10 kelimesi" demek neyin
-              gelecegini soylemiyor. Yeni kelime kartindakiyle ayni mantik
-              — fark su ki bunlar zaten TANISILMIS kelimeler, yani kanca
-              saklanacak bir sir degil; yine de gosterilmiyor, tekrarin
-              isi hatirlamak.
-            */}
-            {bugununKelimeleri.length > 0 && (
-              <ul className="mb-4 flex flex-wrap gap-1.5">
-                {bugununKelimeleri.slice(0, 8).map((c) => (
-                  <li
-                    key={c.id}
-                    className="word rounded-full bg-white/25 px-3 py-1.5 text-sm font-bold text-white"
-                  >
-                    {c.en}
-                  </li>
-                ))}
-                {bugununKelimeleri.length > 8 && (
-                  <li className="rounded-full px-2 py-1.5 text-sm font-bold text-white/70">
-                    +{bugununKelimeleri.length - 8}
-                  </li>
-                )}
-              </ul>
-            )}
-
-            <Button variant="soft" onClick={todaysCount > 0 ? onQuickReview : onStart}>
-              {t('Hızlı tekrar')}
+            <p className="word text-2xl font-extrabold mt-0.5 mb-1">{t('Bugünlük yeni kelimeler bitti')}</p>
+            <p className="text-sm text-white/85 mb-4">{t('Yarın yeni kelimeler açılacak.')}</p>
+            <Button variant="soft" onClick={onPractice}>
+              {t('Egzersiz yap')}
             </Button>
           </div>
         ) : bosGun && setBitti ? (
@@ -304,29 +243,20 @@ export function Home({
           */
           <div className="flex flex-col gap-3">
             <SetFinale kancalar={ogrenilenKancalar(progress)} variant="kart" />
-            {aheadCount > 0 && (
-              <Button variant="soft" onClick={onPractice}>
-                {t('Yine de tekrar et')}
-              </Button>
-            )}
+            <Button variant="soft" onClick={onPractice}>
+              {t('Egzersiz yap')}
+            </Button>
           </div>
         ) : bosGun ? (
           <Card className="rise text-center py-10">
             <Ikon ad="ogren" className="h-14 w-14 mx-auto mb-3" />
             <p className="word text-2xl font-extrabold">{t('Bugünlük tamam')}</p>
-            <p className="text-ink-soft mt-2 text-sm">
-              {siradaki ? t('Sıradaki tekrar {p0}.', { p0: relativeDue(siradaki) }) : t('Yarın görüşürüz.')}
-            </p>
-            {aheadCount > 0 && (
-              <div className="mt-5">
-                <Button variant="soft" onClick={onPractice}>
-                  {t('Yine de tekrar et')}
-                </Button>
-                <p className="text-xs text-ink-faint mt-2">
-                  {t('Sırada bekleyen {n} kartı öne alır.', { n: aheadCount })}
-                </p>
-              </div>
-            )}
+            <p className="text-ink-soft mt-2 text-sm">{t('Yarın yeni kelimeler açılacak.')}</p>
+            <div className="mt-5">
+              <Button variant="soft" onClick={onPractice}>
+                {t('Egzersiz yap')}
+              </Button>
+            </div>
           </Card>
         ) : (
           <div className="rise rounded-card p-6 bg-spark text-ink shadow-[0_14px_30px_-16px_rgba(240,184,0,0.9)]">
@@ -360,19 +290,6 @@ export function Home({
 
             <Button onClick={onStart}>{t('Başla')}</Button>
 
-            {/*
-              Ikinci bir HEDEF degil, ayni dersin sirasi. Yalnizca tekrar
-              yuku agirken cikiyor: uzun bir derse girmeden once "sunlari
-              halledeyim" demek mesru, ama tekrari atlamak degil.
-            */}
-            {newCards.length > 0 && tekrar >= agirTekrar && (
-              <button
-                onClick={onReviewFirst}
-                className="mt-3 w-full text-center text-sm font-semibold text-ink/70 underline decoration-ink/30 underline-offset-4 transition-opacity active:opacity-60"
-              >
-                {t('Önce {n} tekrarı yap', { n: tekrar })}
-              </button>
-            )}
           </div>
         )}
           </>

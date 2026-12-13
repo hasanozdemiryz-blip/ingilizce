@@ -4,19 +4,28 @@ import { Card, Ikon, Screen, Streak } from '../components/ui';
 import { getAnswers } from '../db';
 import { TAB_SPACE } from '../components/TabBar';
 import { FREEZE_MAX } from '../dates';
-import { CARDS } from '../content';
-import { PENCERELER, abilities, activeDays, successRate, type Pencere } from '../score';
-import type { AppState, Cevap, Progress as ProgressRow } from '../types';
+import { CARD_BY_ID, CARDS } from '../content';
+import { PENCERELER, activeDays, asamaSayilari, successRate, type Pencere } from '../score';
+import type { AppState, Cevap, Progress as ProgressRow, Step } from '../types';
 import { BolumRozeti } from '../components/BolumRozeti';
 import { LgsHarita } from '../components/LgsHarita';
 import { AKTIF_BOLUM } from '../bolum';
 import { t } from '../dil';
 
 /**
- * Saglam sayilan basamak: 5 ve ustu, yani kelimeyi BASTAN YAZABILIYOR
- * (bkz. exercise.ts, uretim bolgesi).
+ * DERSIN YEDI ASAMASI — Ilerleme'deki satirlar (14 Ara). Adlar gecmis
+ * zaman ve ACIK: kullanici derste tam olarak ne yaptigini okusun.
+ * Renkler merdivenin uc bolgesi (tanima mavi, hatirlama sari, uretim nane).
  */
-const SAGLAM_ADIM = 5;
+const ASAMALAR: { step: Step; ad: string; renk: string }[] = [
+  { step: 1, ad: t('Resmiyle eşleştirdim'), renk: 'bg-brand' },
+  { step: 2, ad: t('İngilizcesini görüp anlamını seçtim'), renk: 'bg-brand' },
+  { step: 3, ad: t('Türkçesini görüp İngilizcesini seçtim'), renk: 'bg-spark' },
+  { step: 4, ad: t('Harflerini sıraya dizdim'), renk: 'bg-spark' },
+  { step: 5, ad: t('Baştan kendim yazdım'), renk: 'bg-grow' },
+  { step: 6, ad: t('Dinleyip yazdım'), renk: 'bg-grow' },
+  { step: 7, ad: t('Cümlede doğru yere koydum'), renk: 'bg-grow' },
+];
 
 /**
  * ILERLEME — profil.
@@ -54,12 +63,20 @@ export function ProgressScreen({
   const cevaplar = useLiveQuery(getAnswers, [], [] as Cevap[]);
 
   const ogrenilen = progress.filter((p) => p.introduced).length;
-  const saglam = progress.filter((p) => p.introduced && p.step >= SAGLAM_ADIM).length;
+
   const setPct = CARDS.length > 0 ? Math.round((ogrenilen / CARDS.length) * 100) : 0;
 
   const basari = successRate(cevaplar, pencere);
   const duzen = activeDays(state.days, pencere);
-  const yetenek = abilities(progress, cevaplar);
+  const asama = asamaSayilari(progress, cevaplar);
+  /*
+    "Saglam" once merdiven konumuydu (step >= 5). Tekrar istege bagli
+    olunca (14 Ara) merdiven nadiren oynuyor; yerine yaptigi olculuyor:
+    en az bir kez bastan yazdigi kelime.
+  */
+  const yazabildigi = asama[5];
+  /* Cumle asamasi yalnizca ornek cumlesi olan kelimede var */
+  const cumleliToplam = progress.filter((p) => p.introduced && CARD_BY_ID.get(p.cardId)?.ornek).length;
 
   return (
     <Screen>
@@ -84,8 +101,8 @@ export function ProgressScreen({
                 {t('{a} / {b} kelime', { a: ogrenilen, b: CARDS.length })}
               </span>
               <span className="block text-sm text-white/70 mt-0.5">
-                {saglam > 0
-                  ? t('{n} kelimeyi sağlam biliyorsun', { n: saglam })
+                {yazabildigi > 0
+                  ? t('{n} kelimeyi baştan yazabildin', { n: yazabildigi })
                   : t('Öğrendiğin kelimeler ve çağrışımları')}
               </span>
             </span>
@@ -148,22 +165,23 @@ export function ProgressScreen({
         </Card>
 
         {/* --- Neler yapabiliyorsun: BIRIKIMLI --- */}
-        {yetenek.toplam > 0 && (
+        {ogrenilen > 0 && (
           <Card className="rise delay-2">
             <h2 className="text-sm font-bold text-ink-soft mb-3">{t('Neler yapabildin')}</h2>
             {/*
-              Panel MERDIVEN konumunu degil YAPILANI sayiyor (bkz. score.ts
-              `abilities`); kancaya bakmadan yapilanlar.
+              Dersteki yedi asamanin hepsi, sirayla. Sayi: o asamada en az
+              bir kez yardimsiz dogru yapilan kelime (bkz. score.ts asamaSayilari).
             */}
             <div className="flex flex-col gap-3">
-              <Yetenek ad={t('Tanıştım')} sayi={yetenek.taniyor} toplam={yetenek.toplam} renk="bg-brand" />
-              <Yetenek
-                ad={t('Türkçesinden seçtim')}
-                sayi={yetenek.seciyor}
-                toplam={yetenek.toplam}
-                renk="bg-spark"
-              />
-              <Yetenek ad={t('Baştan yazdım')} sayi={yetenek.yaziyor} toplam={yetenek.toplam} renk="bg-grow" />
+              {ASAMALAR.map((a) => (
+                <Yetenek
+                  key={a.step}
+                  ad={a.ad}
+                  sayi={asama[a.step]}
+                  toplam={a.step === 7 ? cumleliToplam : ogrenilen}
+                  renk={a.renk}
+                />
+              ))}
             </div>
           </Card>
         )}

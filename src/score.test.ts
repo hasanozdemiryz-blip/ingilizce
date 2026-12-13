@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS } from './content';
 import { introduceCard } from './scheduler';
-import { abilities, activeDays, masteryRate, successRate } from './score';
+import { abilities, activeDays, asamaSayilari, masteryRate, successRate } from './score';
 import type { AppState, Cevap, Progress, Step } from './types';
 
 const NOW = new Date('2026-03-10T09:00:00');
@@ -266,5 +266,30 @@ describe('yetenekler', () => {
 
   it('bos girdide hepsi sifir', () => {
     expect(abilities([], [])).toEqual({ taniyor: 0, seciyor: 0, yaziyor: 0, toplam: 0 });
+  });
+});
+
+describe('asamaSayilari — dersin yedi asamasi ayri ayri', () => {
+  const dogru = (cardId: string, step: Step, ipucu = false) => cevap(cardId, true, 0, step, ipucu);
+
+  it('her asama kendi sayisini tutar, birikimli degil', () => {
+    const ps = [kart(0, 1), kart(1, 1)];
+    const a = asamaSayilari(ps, [
+      dogru(CARDS[0].id, 1),
+      dogru(CARDS[1].id, 1),
+      dogru(CARDS[0].id, 5),
+      dogru(CARDS[0].id, 5), // ayni kelime iki kez: bir sayilir
+    ]);
+    expect(a[1]).toBe(2);
+    expect(a[5]).toBe(1);
+    expect(a[3]).toBe(0); // 5'i yapmak 3'u yapmis saymaz
+  });
+
+  it('yanlis, ipuclu ve havuz disi cevap sayilmaz', () => {
+    const a = asamaSayilari(
+      [kart(0, 1)],
+      [cevap(CARDS[0].id, false, 0, 4), dogru(CARDS[0].id, 4, true), dogru(CARDS[1].id, 4)],
+    );
+    expect(a[4]).toBe(0);
   });
 });

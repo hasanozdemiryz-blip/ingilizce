@@ -68,6 +68,7 @@ export type Olay =
   | 'ders_bitti'
   | 'tekrara_gecildi'
   | 'tekrar_atlandi'
+  | 'sonraki_ders'
   | 'biliyorum_dendi'
   | 'bilinen_geri_alindi'
   | 'egzersiz_basladi'

@@ -3,10 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { olay } from './analitik';
 import { TabBar, type Tab } from './components/TabBar';
 import {
-  AGIR_TEKRAR,
-  AHEAD_BATCH,
   BATCH,
-  DAILY_REVIEW_CAP,
   genelDestesi,
   lgsDestesi,
   ogrenilenKancalar,
@@ -24,13 +21,10 @@ import { Tarama } from './screens/Tarama';
 import { TaramaDaveti } from './components/TaramaDaveti';
 import { db, getState, setState, tercihKaydet } from './db';
 import {
-  aheadQueue,
-  dueQueue,
   introducedToday,
   nextBatch,
   spareCards,
   remainingToday,
-  todaysCards,
 } from './scheduler';
 import { Home } from './screens/Home';
 import { Lesson } from './screens/Lesson';
@@ -513,6 +507,18 @@ export default function App() {
   }
   if (flow?.name === 'done') {
     if (flow.yeni > 0 && setBittiMi(progress)) olay('set_bitti', { kelime: progress.length });
+    /*
+      DERS SONU -> SIRADAKI DERS (14 Ara). Ders bitti ekraninda tek dugme
+      "Ana ekran"di; Instagram'dan gelen kisi oraya basip cikiyordu. Gunluk
+      hedef dolmadiysa siradaki 5 kelime dogrudan buradan aciliyor.
+    */
+    const dLgs = AKTIF_BOLUM === 'lgs';
+    const dDeste = dLgs
+      ? lgsDestesi(state.lgsUnite)
+      : genelDestesi(uye?.bilgi?.seviye === 'orta' ? 'orta' : 'baslangic');
+    const dHazir = !dLgs || Boolean(state.lgsUnite);
+    const sonrakiKartlar = dHazir ? nextBatch(progress, state.dailyLimit, new Date(), dDeste) : [];
+    const gunlukDoldu = remainingToday(progress, state.dailyLimit) === 0;
     return (
       <SessionDone
         count={flow.count}
@@ -536,6 +542,17 @@ export default function App() {
           })
         }
         onHome={kapat}
+        sonrakiSayi={sonrakiKartlar.length}
+        gunlukDoldu={gunlukDoldu}
+        onSonraki={() => {
+          olay('sonraki_ders', { yeni: sonrakiKartlar.length });
+          setFlow({
+            name: 'ders',
+            yeni: sonrakiKartlar,
+            yedek: spareCards(progress, sonrakiKartlar, BATCH, dDeste),
+            tekrar: [],
+          });
+        }}
       />
     );
   }
@@ -558,16 +575,19 @@ export default function App() {
   const taramaSorulur =
     !lgs && !state.taramaGoruldu && (uye?.bilgi?.seviye === 'biraz' || uye?.bilgi?.seviye === 'orta');
 
-  const due = dueQueue(progress);
   const newCards = lgsHazir ? nextBatch(progress, state.dailyLimit, new Date(), deste) : [];
   /* "Bunu biliyorum" denince yerine kayacak kartlar (bkz. Lesson) */
   const yedekKartlar = spareCards(progress, newCards, BATCH, deste);
-  const bugununKartlari = todaysCards(progress);
-  const ahead = aheadQueue(progress, AHEAD_BATCH);
 
+  /*
+    TEKRAR ISTEGE BAGLI (14 Ara, Hasan). Ders yalnizca YENI kelimeler:
+    tanisma + yedi asamali ogrenme testi. Vadesi gelen kelimeler derse
+    eklenmiyor, "tekrar bekliyor" sorusu da yok; isteyen Egzersiz'de
+    calisiyor (Hizli pratik vadesi gelenleri zaten one aliyor).
+  */
   const dersiAc = () => {
     setIlkDersBekliyor(false);
-    setFlow({ name: 'ders', yeni: newCards, yedek: yedekKartlar, tekrar: due.slice(0, DAILY_REVIEW_CAP) });
+    setFlow({ name: 'ders', yeni: newCards, yedek: yedekKartlar, tekrar: [] });
   };
 
   return (
@@ -578,14 +598,9 @@ export default function App() {
           progress={progress}
           state={state}
           bugun={bugun}
-          due={due}
           newCards={newCards}
           todayCount={introducedToday(progress)}
           remaining={remainingToday(progress, state.dailyLimit)}
-          todaysCount={bugununKartlari.length}
-          todaysIds={bugununKartlari.map((p) => p.cardId)}
-          aheadCount={ahead.length}
-          agirTekrar={AGIR_TEKRAR}
           ustPanel={
             lgs ? (
               <LgsPanel
@@ -610,24 +625,11 @@ export default function App() {
           }
           dersGizli={!lgsHazir}
           onStart={dersiAc}
-          /* Ayni ders, yalnizca tekrar bolumu basta — bkz. AGIR_TEKRAR */
-          onReviewFirst={() =>
-            setFlow({
-              name: 'ders',
-              yeni: newCards,
-              yedek: yedekKartlar,
-              tekrar: due.slice(0, DAILY_REVIEW_CAP),
-              tekrarOnce: true,
-            })
-          }
-          onQuickReview={() =>
-            setFlow({ name: 'ders', yeni: [], yedek: [], tekrar: bugununKartlari, eslestirmesiz: true })
-          }
           onUyelik={() => setGirisKip('giris')}
           onHesap={() => (uye ? setHesapMenusu(true) : setTab('ayarlar'))}
           uye={uye}
           uyelikHazir={uyelikHazir}
-          onPractice={() => setFlow({ name: 'ders', yeni: [], yedek: [], tekrar: ahead })}
+          onPractice={() => setTab('egzersiz')}
         />
       )}
       {tab === 'egzersiz' && (

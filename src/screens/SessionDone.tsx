@@ -34,6 +34,9 @@ export function SessionDone({
   davetGorulen,
   onDavetKapandi,
   onHome,
+  sonrakiSayi = 0,
+  gunlukDoldu = false,
+  onSonraki,
 }: {
   count: number;
   streak: number;
@@ -52,6 +55,11 @@ export function SessionDone({
   /** "Sonra" denince o ESIK susuyor — seans degil. */
   onDavetKapandi: (id: string) => void;
   onHome: () => void;
+  /** Bugun acilabilecek siradaki dersin kelime sayisi (0: gunluk hedef doldu) */
+  sonrakiSayi?: number;
+  /** Gunluk yeni kelime hedefi doldu mu — "yarin acilacak" mesaji icin */
+  gunlukDoldu?: boolean;
+  onSonraki?: () => void;
 }) {
   const yeniKelimeler = yeniIdler.map((id) => CARD_BY_ID.get(id)).filter((c) => c !== undefined);
 
@@ -67,11 +75,16 @@ export function SessionDone({
   const { uye, hazir } = useUyelik();
   const [girisAcik, setGirisAcik] = useState(false);
   const [kapatildi, setKapatildi] = useState(false);
+  /*
+    14 Ara (Hasan): davet artik HER ders sonunda. Esikler yalnizca basligi
+    seciyor (en taze kilometre tasi); "Sonra" bu ekranda kapatir, bir
+    sonraki ders sonunda yine cikar. `davetGorulen` burada artik okunmuyor.
+  */
+  void davetGorulen;
   const davet =
     // `hazir` olmadan girisli kullaniciya da "uye ol" gorunup kayboluyordu
-    uyelikVarMi() && hazir && !uye && !kapatildi
-      ? siradakiDavet(kazanim, davetGorulen)
-      : null;
+    uyelikVarMi() && hazir && !uye && !kapatildi ? siradakiDavet(kazanim, []) : null;
+  const sonrakiVar = sonrakiSayi > 0 && Boolean(onSonraki) && !setBitti;
 
   return (
     <Screen yanMenusuz>
@@ -173,7 +186,29 @@ export function SessionDone({
             </div>
           </div>
         )}
-        <Button onClick={onHome}>{t('Ana ekran')}</Button>
+        {/*
+          SIRADAKI ADIM (14 Ara). Tek dugme "Ana ekran"di ve ekran siradaki
+          dersten de, yarindan da soz etmiyordu.
+        */}
+        {gunlukDoldu && !setBitti && (
+          <div className="rounded-card bg-grow-soft px-5 py-4 text-center">
+            <p className="font-extrabold text-[#128a5f]">{t('Bugünlük yeni kelimeler bitti')}</p>
+            <p className="mt-0.5 text-sm text-ink-soft">{t('Yarın yeni kelimeler açılacak.')}</p>
+          </div>
+        )}
+        {sonrakiVar ? (
+          <>
+            <Button onClick={onSonraki}>{t('Sonraki {n} kelime', { n: sonrakiSayi })}</Button>
+            <button
+              onClick={onHome}
+              className="py-1 text-center text-sm font-semibold text-ink-soft underline decoration-ink/25 underline-offset-4 active:opacity-60"
+            >
+              {t('Ana ekran')}
+            </button>
+          </>
+        ) : (
+          <Button onClick={onHome}>{t('Ana ekran')}</Button>
+        )}
       </div>
 
       {girisAcik && (

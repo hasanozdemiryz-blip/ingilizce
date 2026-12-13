@@ -13,7 +13,7 @@
  */
 import { SON_ADIM, ILK_ADIM } from './exercise';
 import { lastNDays } from './dates';
-import type { AppState, Cevap, Progress } from './types';
+import type { AppState, Cevap, Progress, Step } from './types';
 import { t } from './dil';
 
 export type Pencere = 'gun' | 'hafta' | 'ay' | 'toplam';
@@ -205,4 +205,26 @@ export function abilities(all: Progress[], cevaplar: readonly Cevap[] = []): Yet
     yaziyor: basardi(YAZMA_ESIK),
     toplam: ogrenilen.length,
   };
+}
+
+/**
+ * DERSTEKI YEDI ASAMA, AYRI AYRI (14 Ara, Hasan).
+ *
+ * "Neler yapabildin" uc kaba satirdi ("Tanıştım / Türkçesinden seçtim /
+ * Baştan yazdım"); "Tanıştım" bir sey anlatmiyordu ve kullanicinin derste
+ * gectigi, hata yapabildigi asamalarin cogu gorunmuyordu. Artik her asama
+ * kendi satiri: o asamada EN AZ BIR KEZ yardimsiz dogru yapilan kelime sayisi.
+ * Birikimli DEGIL — asama tam esitlikle sayiliyor (bkz. `abilities`).
+ * Hata sayisi bilincli olarak gosterilmiyor (Hasan: "sadece kaç kelime").
+ */
+export function asamaSayilari(all: Progress[], cevaplar: readonly Cevap[] = []): Record<Step, number> {
+  const havuz = new Set(all.filter((p) => p.introduced).map((p) => p.cardId));
+  const setler: Record<number, Set<string>> = {};
+  for (const c of cevaplar) {
+    if (!c.ok || c.ipucu || c.step === null || !havuz.has(c.cardId)) continue;
+    (setler[c.step] ??= new Set()).add(c.cardId);
+  }
+  const sonuc = {} as Record<Step, number>;
+  for (let s = 1; s <= 7; s++) sonuc[s as Step] = setler[s]?.size ?? 0;
+  return sonuc;
 }

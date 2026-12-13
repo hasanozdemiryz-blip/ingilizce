@@ -58,14 +58,6 @@ const KAPSAMLAR = [
     zemin: 'bg-sunken',
   },
   {
-    id: 'bekleyen',
-    ad: t('Bekleyen tekrarlar'),
-    ikon: 'bekleyen',
-    alt: t('tekrar zamanı gelenler'),
-    secili: 'bg-grow text-white shadow-[0_8px_18px_-8px_rgba(43,196,138,0.85)]',
-    zemin: 'bg-grow-soft',
-  },
-  {
     id: 'zor',
     ad: t('Zorlandıklarım'),
     ikon: 'zor',
@@ -118,7 +110,6 @@ export function Practice({
 }) {
   const [kapsam, setKapsam] = useState<Kapsam>('son');
   /** "Kendin sec" bolumu acik mi — varsayilan kapali, ekran tek karar. */
-  const [ayrinti, setAyrinti] = useState(false);
   const [adim, setAdim] = useState<Step | 'kart' | 'karisik' | 'ders'>('karisik');
   /** Ders tekrari iki fazli: once kartlar, sonra alti basamak sirayla. */
   const [dersFazi, setDersFazi] = useState<'kart' | 'gorev'>('kart');
@@ -240,8 +231,6 @@ export function Practice({
         return latestLessonCards(ogrenilenler);
       case 'onceki':
         return previousLessonCards(ogrenilenler);
-      case 'bekleyen':
-        return dueQueue(ogrenilenler).slice(0, PARTI);
       case 'zor':
         return hardest(ogrenilenler, PARTI);
       case 'eski':
@@ -459,7 +448,6 @@ export function Practice({
     hizli: hizliSecim.length,
     son: latestLessonCards(ogrenilenler).length,
     onceki: previousLessonCards(ogrenilenler).length,
-    bekleyen: Math.min(PARTI, dueQueue(ogrenilenler).length),
     zor: hardest(ogrenilenler, PARTI).length,
     eski: randomOld(ogrenilenler, PARTI).length,
     sec: secilenIdler.size,
@@ -565,25 +553,13 @@ export function Practice({
               />
             </div>
 
-            <button
-              onClick={() => setAyrinti(!ayrinti)}
-              aria-expanded={ayrinti}
-              /*
-                7 Ekim: kucuk gri yazi + "›" acilir menu oldugunu belli
-                etmiyordu. Simdi tam genislikte beyaz kart, belirgin ok.
-              */
-              className="mt-1 flex w-full items-center justify-between rounded-2xl bg-white px-4 py-4 text-base font-extrabold text-ink shadow-[var(--shadow-soft)] transition-all active:scale-[0.99]"
-            >
-              <span>{t('Kendin seç')}</span>
-              <span
-                aria-hidden
-                className={`grid h-8 w-8 place-items-center rounded-full bg-sunken text-lg leading-none transition-transform ${ayrinti ? 'rotate-180' : ''}`}
-              >
-                ▾
-              </span>
-            </button>
-
-            {ayrinti && (
+            {/*
+              14 Ara (Hasan): "Kendin seç" artik acilir menu degil, hep acik.
+              Kapali durmasi bir dokunus ve bir zorluk daha ekliyordu.
+              "Bekleyen tekrarlar" grubu da kalkti: tekrar istege bagli ve
+              Hizli pratik vadesi gelenleri zaten one aliyor.
+            */}
+            <h2 className="mt-2 word text-lg font-extrabold">{t('Kendin seç')}</h2>
               <>
                 <section>
                   <h2 className="text-sm font-semibold text-ink-soft mb-2">{t('Hangi kelimeler')}</h2>
@@ -613,7 +589,7 @@ export function Practice({
                     </div>
                   </button>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {KAPSAMLAR.map((k) => {
                       const secili = kapsam === k.id;
                       const bos = sayilar[k.id] === 0;
@@ -733,7 +709,6 @@ export function Practice({
                         : t('Bu seçimde kelime yok')}
                 </Button>
               </>
-            )}
           </>
         )}
       </div>
