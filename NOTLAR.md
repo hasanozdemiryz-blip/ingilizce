@@ -2552,7 +2552,13 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   ≤60/≤155, ana sayfa SSS'ye "Hangi seviyeler var?".
 - **Search Console (13 Ara):** site haritası yeniden gönderildi; dizine ekleme istendi (10):
   5 yeni yazı, /kelimeler/, mutfak-ve-yemek, hayvanlar, turkceye-benzeyen, kelime/boat.
-  Kalan 9 konu sayfası ve öteki kelime sayfaları için sonraki günlerde iste (günlük kota ~10).
+  **14 Ara:** ev-esyalari, vucut, kiyafetler, doga-ve-hava büyük olasılıkla gitti; ulasim, okul, spor,
+  sifatlar, fiiller **Kota aşıldı** (betik eski "istendi" kutusunu sonuç sandı; tekrar istemek zararsız).
+  **Sıradaki istek günü:** ulasim, okul, spor, sifatlar, fiiller + dizinde olmayan 7 sayfa
+  (kelime/brother, fish, freeze, season; lgs/ornek-kelimeler, lgs/2-unite-teen-life,
+  blog/lgs-ingilizce-full-nasil-yapilir). Bu 7'si "Keşfedildi, hiç taranmadı" (14 Ara denetim);
+  hata değil, Google sırası. Zenginleştirildiler; istekle sıra öne alınır.
+  Dizin raporundaki öteki 7: www yönlendirmesi (3), yasal sayfalar noindex (3), platform robots (1): bilerek.
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
