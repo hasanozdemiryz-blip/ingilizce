@@ -2565,6 +2565,13 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Claude'un video kaydı, sahte), 13 Ara 8, 14 Ara gece 1. Hepsi Instagram biyografi bağlantısından (bio-genel);
   1 kişi Google'dan da girdi (13 Ara 21:00, giriş yaptı, 3 ders). Ders bitiren: 12 Ara 1, 13 Ara 3 (3+1+3 ders),
   14 Ara 1. Önceki hafta günde 1–2 cihazdı. Blog trafiği Supabase'de yok (Clarity/GSC'den bakılır; GSC 2–3 gün geriden).
+- **14 Ara 01:30: /basla + yeni ilk kelimeler SONRASI (11 Ara 23:50 → 14 Ara), önce/sonra:**
+  Supabase (Claude'un 4 sahte cihazı hariç): Kasım reklamı 346 cihaz → 147 ders başladı → 9 ders bitirdi (%2,6);
+  14 Kas–11 Ara 8 → 7 → 4; SONRA 22 cihaz → 21 ders başladı (%95) → 5 bitirdi (%23), 3'ü 2+ ders, toplam 10 ders, 1 üye.
+  Clarity son 3 gün: 30 oturum, ort. etkin süre 2,2 dk (1–11 Ara: 6 oturum, 13 sn; Kasım: 66 oturumun 65'inde dokunma yok),
+  kaydırma %80. Instagram uygulamasından gelen 14 oturumun 6'sı 2 dk+ (5:27, 5:37, 9:23, 20 dk, 43 dk), 8'i ~1 dk altı.
+  Masaüstü Chrome oturumları (12 Ara gece/öğlen) büyük olasılıkla Hasan/Claude testi.
+  Bakılacak: Clarity "geçersiz tıklama" %33 (10 oturum): derste nereye boşuna dokunuluyor (ısı haritası).
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
