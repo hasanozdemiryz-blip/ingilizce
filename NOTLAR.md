@@ -2550,6 +2550,9 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   ücretsiz ezberleme siteleri karşılaştırması), 50 kelime sayfası zenginleşti (anlamlar, kalıplar,
   örnekler, sık karışan, SSS + FAQPage; veri `tools/kelime-zengin.json`), başlık ve açıklamalar
   ≤60/≤155, ana sayfa SSS'ye "Hangi seviyeler var?".
+- **Search Console (13 Ara):** site haritası yeniden gönderildi; dizine ekleme istendi (10):
+  5 yeni yazı, /kelimeler/, mutfak-ve-yemek, hayvanlar, turkceye-benzeyen, kelime/boat.
+  Kalan 9 konu sayfası ve öteki kelime sayfaları için sonraki günlerde iste (günlük kota ~10).
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
