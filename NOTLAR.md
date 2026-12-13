@@ -2571,7 +2571,14 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Clarity son 3 gün: 30 oturum, ort. etkin süre 2,2 dk (1–11 Ara: 6 oturum, 13 sn; Kasım: 66 oturumun 65'inde dokunma yok),
   kaydırma %80. Instagram uygulamasından gelen 14 oturumun 6'sı 2 dk+ (5:27, 5:37, 9:23, 20 dk, 43 dk), 8'i ~1 dk altı.
   Masaüstü Chrome oturumları (12 Ara gece/öğlen) büyük olasılıkla Hasan/Claude testi.
-  Bakılacak: Clarity "geçersiz tıklama" %33 (10 oturum): derste nereye boşuna dokunuluyor (ısı haritası).
+  **Geçersiz dokunma bulundu (14 Ara, ısı haritası /ingilizce/, son 3 gün, 67 kullanım dışı dokunma):**
+  (1) ~14'ü SES DÜĞMESİ (ui.tsx SesButon, içindeki ikon IMG). Ses çalınca ekranda hiçbir şey değişmiyor →
+  Clarity "etkisiz" sayıyor; Instagram tarayıcısında ses gerçekten çalıyor mu bilinmiyor (telefon sessizde olabilir).
+  Öneri: çalarken düğme nabız/dalga animasyonu (geri bildirim + Clarity yanlış alarmı biter).
+  (2) ~15'i HARF DİZME (Scramble.tsx): yerleşmiş yeşil harflere ve boş kutulara dokunuyorlar; ÖFKELİ dokunmaların
+  (rage) hepsi burada (3). Tasarım gereği yanlış harf yerleşmiyor, geri alma yok; kullanıcı "silmek/düzeltmek"
+  istiyor gibi. Öneri: yerleşmiş harfe dokununca kısa sallanma + "Sıradaki harfi seç" ipucu, ya da son harfi geri alma.
+  Kodda değişiklik yapılmadı; Hasan'a soruldu.
 - Google turu (50 arama): ilk 10'da hiçbir aramada yokuz; TR'de AI Overview çıkmıyor; AI Modu ve
   ChatGPT bizi göstermiyor. Ayrıntı `seo/harita.md`.
 - **Ölçüm:** ~27 Ara (+2 hafta), ~10 Oca (+4), ~7 Şub (+8): GSC dışa aktar → `tools/seo/karsilastir.mjs`.
