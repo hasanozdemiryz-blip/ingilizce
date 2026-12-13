@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS } from './content';
 import { introduceCard } from './scheduler';
-import { abilities, activeDays, asamaSayilari, masteryRate, successRate } from './score';
+import { abilities, activeDays, asamaSayilari, hataliAsamalar, masteryRate, successRate } from './score';
 import type { AppState, Cevap, Progress, Step } from './types';
 
 const NOW = new Date('2026-03-10T09:00:00');
@@ -291,5 +291,27 @@ describe('asamaSayilari — dersin yedi asamasi ayri ayri', () => {
       [cevap(CARDS[0].id, false, 0, 4), dogru(CARDS[0].id, 4, true), dogru(CARDS[1].id, 4)],
     );
     expect(a[4]).toBe(0);
+  });
+});
+
+describe('hataliAsamalar — Hatalarını düzelt listesi', () => {
+  it('hata yapilip hatasiz yapilamayan asama listede, duzelince duser', () => {
+    const ps = [kart(0, 1), kart(1, 1)];
+    const a = CARDS[0].id, b = CARDS[1].id;
+    const once = hataliAsamalar(ps, [
+      cevap(a, false, 1, 4),
+      cevap(b, true, 1, 5, true), // ipucuyla dogru: hala hatali
+      cevap(b, true, 1, 3), // hatasiz: listede yok
+    ]);
+    expect(once).toEqual([
+      { cardId: a, step: 4 },
+      { cardId: b, step: 5 },
+    ]);
+    const sonra = hataliAsamalar(ps, [cevap(a, false, 1, 4), cevap(a, true, 0, 4)]);
+    expect(sonra).toEqual([]);
+  });
+
+  it('ogrenilmemis kelime listeye girmez', () => {
+    expect(hataliAsamalar([kart(0, 1)], [cevap(CARDS[5].id, false, 0, 4)])).toEqual([]);
   });
 });

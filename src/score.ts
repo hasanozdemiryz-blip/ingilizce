@@ -228,3 +228,26 @@ export function asamaSayilari(all: Progress[], cevaplar: readonly Cevap[] = []):
   for (let s = 1; s <= 7; s++) sonuc[s as Step] = setler[s]?.size ?? 0;
   return sonuc;
 }
+
+/**
+ * HATALARINI DUZELT (14 Ara, Hasan). Ogrenilen kelimelerde, bir asamada
+ * denenmis ama o asamada HIC hatasiz/ipucusuz yapilamamis (kelime, asama)
+ * ciftleri. Ilerleme'deki asama satirlari ayni kurali kullaniyor
+ * (`asamaSayilari`): buradaki is hatasiz yapilinca satir kendiliginden dolar
+ * ve cift listeden duser. Asama sirasiyla doner (merdiven sirasi).
+ */
+export function hataliAsamalar(all: Progress[], cevaplar: readonly Cevap[] = []): { cardId: string; step: Step }[] {
+  const havuz = new Set(all.filter((p) => p.introduced).map((p) => p.cardId));
+  const denendi = new Map<string, { cardId: string; step: Step }>();
+  const temiz = new Set<string>();
+  for (const c of cevaplar) {
+    if (c.step === null || !havuz.has(c.cardId)) continue;
+    const k = c.cardId + '|' + c.step;
+    denendi.set(k, { cardId: c.cardId, step: c.step });
+    if (c.ok && !c.ipucu) temiz.add(k);
+  }
+  return [...denendi.entries()]
+    .filter(([k]) => !temiz.has(k))
+    .map(([, v]) => v)
+    .sort((a, b) => a.step - b.step);
+}

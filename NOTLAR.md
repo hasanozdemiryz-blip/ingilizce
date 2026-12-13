@@ -2873,6 +2873,11 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
       (üye değilse); "Sonra" yalnızca o ekranda kapatır.
     - Egzersiz: ayrı "tekrar" girişi YOK (Hızlı pratik vadesi gelenleri zaten öne alıyor). "Kendin seç"
       hep açık (aç/kapa düğmesi kalktı). "Bekleyen tekrarlar" grubu kalktı.
+    - Egzersiz "HATALARINI DÜZELT (n)" kutusu, hızlı seçeneklerdeki "Zorlandıklarım"ın yerinde (14 Ara).
+      Liste = öğrenilen kelimede, denenmiş ama hiç hatasız/ipucusuz yapılamamış (kelime, aşama) çiftleri
+      (score.ts `hataliAsamalar`); her kelime TAM hata yaptığı aşamada sorulur. Hatasız yapınca İlerleme
+      satırı dolar, kelime listeden düşer; liste boşsa kutu soluk. Eşleştirme hatası 5'e tamamlanır.
+      "Kendin seç"teki "Zorlandıklarım" grubu duruyor.
     - İlerleme "Neler yapabildin": dersin 7 aşamasının hepsi, açık adlarla (Resmiyle eşleştirdim ·
       İngilizcesini görüp anlamını seçtim · Türkçesini görüp İngilizcesini seçtim · Harflerini sıraya dizdim ·
       Baştan kendim yazdım · Dinleyip yazdım · Cümlede doğru yere koydum). Sayı = o aşamada en az bir kez

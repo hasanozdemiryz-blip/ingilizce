@@ -98,6 +98,8 @@ export const EN: Record<string, string> = {
   "Çağrışımı göster": "Show the association",
   "çağrışım": "memory hook",
   "Harfleri sıraya diz": "Put the letters in order",
+  "Hatalarını düzelt": "Fix your mistakes",
+  "Hatalarını düzelt ({n})": "Fix your mistakes ({n})",
   "Bugünlük yeni kelimeler bitti": "No more new words today",
   "Yarın yeni kelimeler açılacak.": "New words unlock tomorrow.",
   "Egzersiz yap": "Practice",

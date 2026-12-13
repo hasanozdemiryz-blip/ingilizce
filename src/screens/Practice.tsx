@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useGeri } from '../geri';
 import { olay } from '../analitik';
 import { LearnFace } from '../components/CardFace';
@@ -9,7 +10,8 @@ import type { IkonAd } from '../icons';
 import { CARD_BY_ID, ESKI_GUN } from '../content';
 import { ADIM, ADIMLAR, adimVarMi, sorulacakAdim, type Gorev } from '../exercise';
 import { hardest } from '../quality';
-import { logAnswer, logSession } from '../db';
+import { getAnswers, logAnswer, logSession } from '../db';
+import { hataliAsamalar } from '../score';
 import { todayKey } from '../dates';
 import {
   dueQueue,
@@ -19,7 +21,7 @@ import {
   randomOld,
   todaysCards,
 } from '../scheduler';
-import type { Progress, Step } from '../types';
+import type { Cevap, Progress, Step } from '../types';
 import { BolumRozeti } from '../components/BolumRozeti';
 import { t } from '../dil';
 import { kancaYazisi } from '../components/Cagrisim';
@@ -110,7 +112,13 @@ export function Practice({
 }) {
   const [kapsam, setKapsam] = useState<Kapsam>('son');
   /** "Kendin sec" bolumu acik mi — varsayilan kapali, ekran tek karar. */
-  const [adim, setAdim] = useState<Step | 'kart' | 'karisik' | 'ders'>('karisik');
+  const [adim, setAdim] = useState<Step | 'kart' | 'karisik' | 'ders' | 'duzelt'>('karisik');
+  /**
+   * "Hatalarını düzelt" baslarken DONDURULAN liste. Cevaplar kaydedildikce
+   * canli liste kisaliyor; Runner'a canli liste verilse soru dizisi kosu
+   * ortasinda bastan kurulurdu.
+   */
+  const [duzeltListe, setDuzeltListe] = useState<Gorev[]>([]);
   /** Ders tekrari iki fazli: once kartlar, sonra alti basamak sirayla. */
   const [dersFazi, setDersFazi] = useState<'kart' | 'gorev'>('kart');
   const [calisiyor, setCalisiyorState] = useState(false);
@@ -160,7 +168,7 @@ export function Practice({
    */
   const durdur = () => {
     setCalisiyor(false);
-    if (adim === 'ders') setAdim('karisik');
+    if (adim === 'ders' || adim === 'duzelt') setAdim('karisik');
     // Hizli pratik de secimde iz birakmasin: "Kendin sec" son dersle acilsin
     if (kapsam === 'hizli') setKapsam('son');
   };
@@ -176,6 +184,24 @@ export function Practice({
   };
 
   const ogrenilenler = useMemo(() => progress.filter((p) => p.introduced), [progress]);
+
+  /*
+    HATALARINI DUZELT (14 Ara, "Zorlandıklarım" kutusunun yerine). Derste ya
+    da egzersizde hata yapilan, henuz hatasiz yapilamamis kelime + asama.
+    Hatasiz yapilinca Ilerleme'deki satir dolar ve kelime buradan duser.
+  */
+  const cevaplar = useLiveQuery(getAnswers, [], [] as Cevap[]);
+  const hatalilar = useMemo<Gorev[]>(
+    () =>
+      hataliAsamalar(progress, cevaplar)
+        .map(({ cardId, step }) => {
+          const card = CARD_BY_ID.get(cardId);
+          return card && adimVarMi(card, step) ? ({ card, step } as Gorev) : null;
+        })
+        .filter((g): g is Gorev => g !== null),
+    [progress, cevaplar],
+  );
+  const hataliKelime = new Set(hatalilar.map((g) => g.card.id)).size;
 
   /** Bugun yeni kelime geldi mi — hero kutunun basligini bu belirliyor. */
   const bugunDers = lessonDays(ogrenilenler)[0] === todayKey();
@@ -250,6 +276,7 @@ export function Practice({
 
   const gorevler = useMemo<Gorev[]>(() => {
     if (adim === 'kart') return [];
+    if (adim === 'duzelt') return duzeltListe;
     /*
       Ders tekrari dersin ogrenme testiyle AYNI gorev listesini kuruyor:
       her kelime alti basamagin hepsinden bir kez geciyor (bkz. Lesson).
@@ -266,7 +293,7 @@ export function Practice({
         return card ? { card, step: sorulacakAdim(card, adim === 'karisik' ? p.step : adim) } : null;
       })
       .filter((g): g is Gorev => g !== null);
-  }, [secilenler, kartlar, adim]);
+  }, [secilenler, kartlar, adim, duzeltListe]);
 
   /** Dugmede KELIME sayisi yazar; ders tekrarinda gorev sayisi bunun alti kati. */
   const partiSayisi = adim === 'kart' || adim === 'ders' ? kartlar.length : gorevler.length;
@@ -417,14 +444,14 @@ export function Practice({
       <Screen yanMenusuz>
         <TopBar left={<BackButton onClick={() => durdur()} />} />
         <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-ink-faint">
-          {adim === 'ders' ? t('Ders tekrarı') : t('Egzersiz')}
+          {adim === 'ders' ? t('Ders tekrarı') : adim === 'duzelt' ? t('Hatalarını düzelt') : t('Egzersiz')}
         </p>
         <Runner
           /*
             Ders tekrarinda gorevler VERILDIGI sirada kosuyor: merdiven
             eslestirmeden dinlemeye tirmaniyor, karistirmak o sirayi bozar.
           */
-          sirali={adim === 'ders'}
+          sirali={adim === 'ders' || adim === 'duzelt'}
           gorevler={gorevler}
           sound={sound}
           onResult={(id, ok, ipucu, step) => {
@@ -460,6 +487,29 @@ export function Practice({
     setKartIndex(0);
     setDersFazi('kart');
     olay('egzersiz_basladi', { tip: String(a), kapsam: k, kelime: sayilar[k] });
+    setCalisiyor(true);
+  };
+
+  const hatalariDuzelt = () => {
+    /*
+      Eslestirme tek kelimeyle sorulamaz (bkz. exercise.ts bloklaraBol: tek
+      kalan coktan secmeliye kayar ve eslestirme hatasi hic duzelmezdi).
+      Eslestirmede hatali kelime 5'ten azsa grup, ogrenilen baska kelimelerle
+      5'e tamamlanir.
+    */
+    const eslesme = hatalilar.filter((g) => g.step === 1);
+    const dolgu: Gorev[] = [];
+    if (eslesme.length > 0 && eslesme.length < 5) {
+      const var_ = new Set(eslesme.map((g) => g.card.id));
+      for (const p of ogrenilenler) {
+        if (eslesme.length + dolgu.length >= 5) break;
+        const card = CARD_BY_ID.get(p.cardId);
+        if (card && !var_.has(card.id)) dolgu.push({ card, step: 1 });
+      }
+    }
+    setDuzeltListe([...eslesme, ...dolgu, ...hatalilar.filter((g) => g.step !== 1)]);
+    setAdim('duzelt');
+    olay('egzersiz_basladi', { tip: 'duzelt', kelime: hataliKelime, gorev: hatalilar.length });
     setCalisiyor(true);
   };
 
@@ -541,9 +591,9 @@ export function Practice({
               />
               <HazirSecenek
                 ikon="zor"
-                ad={t('Zorlandıklarım')}
-                bos={sayilar.zor === 0}
-                onClick={() => basla('zor', 'karisik')}
+                ad={hataliKelime > 0 ? t('Hatalarını düzelt ({n})', { n: hataliKelime }) : t('Hatalarını düzelt')}
+                bos={hatalilar.length === 0}
+                onClick={hatalariDuzelt}
               />
               <HazirSecenek
                 ikon="kartlar"
