@@ -285,11 +285,11 @@ describe('asamaSayilari — dersin yedi asamasi ayri ayri', () => {
     expect(a[3]).toBe(0); // 5'i yapmak 3'u yapmis saymaz
   });
 
-  it('yanlis, ipuclu ve havuz disi cevap sayilmaz', () => {
+  it('hatali ya da ipuclu yapilan da sayilir, havuz disi sayilmaz', () => {
     const a = asamaSayilari(
-      [kart(0, 1)],
-      [cevap(CARDS[0].id, false, 0, 4), dogru(CARDS[0].id, 4, true), dogru(CARDS[1].id, 4)],
+      [kart(0, 1), kart(2, 1)],
+      [cevap(CARDS[0].id, false, 0, 4), dogru(CARDS[2].id, 4, true), dogru(CARDS[1].id, 4)],
     );
-    expect(a[4]).toBe(0);
+    expect(a[4]).toBe(2);
   });
 });

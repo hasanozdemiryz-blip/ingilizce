@@ -213,15 +213,16 @@ export function abilities(all: Progress[], cevaplar: readonly Cevap[] = []): Yet
  * "Neler yapabildin" uc kaba satirdi ("Tanıştım / Türkçesinden seçtim /
  * Baştan yazdım"); "Tanıştım" bir sey anlatmiyordu ve kullanicinin derste
  * gectigi, hata yapabildigi asamalarin cogu gorunmuyordu. Artik her asama
- * kendi satiri: o asamada EN AZ BIR KEZ yardimsiz dogru yapilan kelime sayisi.
- * Birikimli DEGIL — asama tam esitlikle sayiliyor (bkz. `abilities`).
- * Hata sayisi bilincli olarak gosterilmiyor (Hasan: "sadece kaç kelime").
+ * kendi satiri: o asamayi YAPILMIS (bitirilmis) kelime sayisi. Hata yapmak
+ * ya da cagrisima bakmak sayilmayi engellemez (Hasan, 14 Ara: "bitirilen her
+ * kelime sayılsın") — ilk surum yalnizca hatasizlari sayiyordu ve dersi bitiren
+ * kullanici "8/10" goruyordu. Birikimli DEGIL; hata sayisi gosterilmiyor.
  */
 export function asamaSayilari(all: Progress[], cevaplar: readonly Cevap[] = []): Record<Step, number> {
   const havuz = new Set(all.filter((p) => p.introduced).map((p) => p.cardId));
   const setler: Record<number, Set<string>> = {};
   for (const c of cevaplar) {
-    if (!c.ok || c.ipucu || c.step === null || !havuz.has(c.cardId)) continue;
+    if (c.step === null || !havuz.has(c.cardId)) continue;
     (setler[c.step] ??= new Set()).add(c.cardId);
   }
   const sonuc = {} as Record<Step, number>;
