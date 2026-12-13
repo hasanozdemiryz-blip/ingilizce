@@ -2542,6 +2542,21 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+### SIRADAKİ İŞ: Tanıtım ana sayfası (hafizada.com) sadeleşecek — 15 Ara'da devam
+- **İlk adım (Hasan istedi):** Clarity'de ana sayfanın (`https://hafizada.com/`) KAYDIRMA verisine bak
+  (ısı haritası → kaydırma; telefon). İnsanlar hangi bölüme kadar iniyor? Sonra kararı birlikte ver.
+- Durum (14 Ara, telefon 390 px): sayfa ~9.600 px ≈ 11 ekran, 10 bölüm: kahraman + Kendin dene ·
+  LGS girişi · Nasıl çalışıyor (3 adım) · Çağrışım nasıl bir şey · Günün boşluklarında · Neden işe yarıyor ·
+  Kimin için · SSS · kapanış · Bize yaz formu (~800 px) + alt bilgi (~840 px). Hasan: "çok karışık".
+- Sorunlar: aynı fikir 3 kez (Nasıl/Çağrışım/Neden); Genel–LGS seçimi 3 yerde (sekme, LGS girişi, Kimin için);
+  **"ADIM 3 Aralıklarla tekrar" KARARLAR 21 ile çelişiyor** (tekrar artık isteğe bağlı).
+- Claude'un önerisi (onay bekliyor): 5 bölüm ≈ 5 ekran — (1) kahraman + Kendin dene aynen, (2) Nasıl
+  çalışıyor: çağrışımı gör → 7 aşamada kendin yap → her gün 10 yeni kelime, (3) çağrışım örnekleri
+  (kahramandakiyle aynı örnek olmasın), (4) Genel mi LGS mi tek kutu, (5) SSS + kapanış. Bize yaz ayrı
+  sayfaya, "Neden işe yarıyor" uzun metni blog yazısına (SEO kaybı olmasın), "Günün boşluklarında" tek cümle/kalkar.
+- Hasan'a sorulan: en çok ne rahatsız ediyor (uzunluk / tekrarlar / üstteki iki sıra menü)? 5 bölüm olur mu?
+- Kod: `tools/site.mjs` (ana sayfa), yayın = site üret + site deposu commit/push + h_i push.
+
 ### SEO AYLIK TAKİP: her ayın 13'ü (son: 13 Ara 2026, başlangıç + ilk tur)
 - Kullanıcı "SEO aylık takip" der → `seo/PLAN.md` adım 7. Kayıtlar `seo/` altında
   (CHANGELOG, harita.md, plan-A-G.md, veri/, serp/).
