@@ -2542,20 +2542,39 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
-### SIRADAKİ İŞ: Tanıtım ana sayfası (hafizada.com) sadeleşecek — 15 Ara'da devam
-- **İlk adım (Hasan istedi):** Clarity'de ana sayfanın (`https://hafizada.com/`) KAYDIRMA verisine bak
-  (ısı haritası → kaydırma; telefon). İnsanlar hangi bölüme kadar iniyor? Sonra kararı birlikte ver.
-- Durum (14 Ara, telefon 390 px): sayfa ~9.600 px ≈ 11 ekran, 10 bölüm: kahraman + Kendin dene ·
-  LGS girişi · Nasıl çalışıyor (3 adım) · Çağrışım nasıl bir şey · Günün boşluklarında · Neden işe yarıyor ·
-  Kimin için · SSS · kapanış · Bize yaz formu (~800 px) + alt bilgi (~840 px). Hasan: "çok karışık".
-- Sorunlar: aynı fikir 3 kez (Nasıl/Çağrışım/Neden); Genel–LGS seçimi 3 yerde (sekme, LGS girişi, Kimin için);
-  **"ADIM 3 Aralıklarla tekrar" KARARLAR 21 ile çelişiyor** (tekrar artık isteğe bağlı).
-- Claude'un önerisi (onay bekliyor): 5 bölüm ≈ 5 ekran — (1) kahraman + Kendin dene aynen, (2) Nasıl
-  çalışıyor: çağrışımı gör → 7 aşamada kendin yap → her gün 10 yeni kelime, (3) çağrışım örnekleri
-  (kahramandakiyle aynı örnek olmasın), (4) Genel mi LGS mi tek kutu, (5) SSS + kapanış. Bize yaz ayrı
-  sayfaya, "Neden işe yarıyor" uzun metni blog yazısına (SEO kaybı olmasın), "Günün boşluklarında" tek cümle/kalkar.
-- Hasan'a sorulan: en çok ne rahatsız ediyor (uzunluk / tekrarlar / üstteki iki sıra menü)? 5 bölüm olur mu?
-- Kod: `tools/site.mjs` (ana sayfa), yayın = site üret + site deposu commit/push + h_i push.
+### SIRADAKİ İŞ: Tanıtım ana sayfası (hafizada.com) — LİSTE HAZIR, HASAN'IN ONAYI BEKLENİYOR
+Onay gelince hepsi birlikte yapılır (`tools/site.mjs`; yayın = site üret + site deposu push + h_i push).
+- **Veri (Clarity, son 30 gün, ana sayfa):** 28 görüntüleme; %54'ü ilk ekranı geçmiyor, %50'den aşağısını
+  28'den 2 kişi görüyor. Dokunma: Hemen başla 6, çerez kutusu 10 (!), Menü 4, Kendin dene "Sonraki" 1.
+- **1. İlk ekran = kayan afiş (slider), 4 slayt**, "Hemen başla" slaytların DIŞINDA sabit; 5–6 sn'de bir
+  geçer, parmakla kaydırılır, dokununca durur, altta noktalar. Görseller ELDEKİLER (kart resimleri, ikonlar),
+  kredi yok. Snake/sinek ana sayfadan tamamen çıkıyor.
+  1) Çağrışım (genel anlatım, tek örnek yok): "İngilizce kelimeyi bildiğin bir Türkçe kelimeye bağla." —
+     görsel: 3–4 kart resmi yelpaze  2) "Bir kelime, 8 farklı yoldan" (tanış·eşleştir·seç·bul·diz·yaz·dinle·
+     cümlede) — 8 aşama ikonu  3) "Hata yaptığın yer, tekrar önüne gelir" (Hatalarını düzelt)
+  4) "Günde 10 kelime, birkaç dakika. Ücretsiz, reklamsız, üye olmadan."
+- **2. "Nasıl çalışıyor" KALIYOR** (Hasan görünümünü beğeniyor), 3 adım yeniden: (1) Çağrışımı gör —
+  mevcut metin, daha açıklayıcı (2) "Kendin dene" yerine AŞAMALAR (8 aşama) (3) "Aralıklarla tekrar" yerine
+  HATALAR (hata yaptığın aşama önüne gelir). KARARLAR 21 ile çelişki biter.
+- **3. Çağrışım örnekleri** (değişen kartlar) kalıyor; snake yok.
+- **4. SSS** (LGS soruları çıkar) → **5. kapanış** + Hemen başla.
+- **Çıkanlar:** LGS tanıtımı ve "Kimin için" (Genel ana sayfada LGS yok), "Günün boşluklarında",
+  "Neden işe yarıyor" (metni blog yazısına), "Bize yaz" formu (ayrı sayfaya, alt bilgide bağlantı),
+  "Kendin dene" kartı.
+- **Çerez kutusu:** iyice küçük ince şerit, sayfaya girdikten EN AZ 30 sn sonra çıkar.
+  DİKKAT: ölçüm (Clarity/Meta) onaydan sonra açılıyorsa ilk 30 sn kaydı gecikir — uygularken kontrol et.
+- **Açık soru:** en üstteki "HAFIZADA Genel | LGS" sekmeleri ana sayfada kalsın mı? (Claude: kalsın.)
+
+### 14 Ara SES HATASI (çözüldü)
+- Canlıda kelime seslerinin ~%38'i BOŞ geliyordu (200, 0 bayt; `ses/k/`). Paket (Actions artifact)
+  sağlamdı → GitHub Pages sunum hatası. Aynı sürüm yeniden yayınlandı (Run workflow) → 1.416 kelime +
+  tüm diyalog sesi tek tek denendi, 0 boş. Görseller (site 99 dosya, uygulama tüm assets) sağlam.
+- Boş dosya çalınamayınca uygulama cihaz sesine (Android'de Google sesi) düşüyordu; Clarity'deki ses
+  düğmesi "etkisiz dokunma"larının bir kısmı da muhtemelen bu.
+- Önlem: ses önbelleği 'sesler-2' (eski 'sesler' açılışta siliniyor), boş yanıt önbelleğe yazılmıyor;
+  deploy.yml'e "Canlida dosya denetimi" adımı (10 kelime sesi; boşsa iş kırmızı → Run workflow).
+- Hasan'ın gizli sekmede görmediği görseller: sunucuda hepsi sağlam çıktı; tekrar olursa hangi ekran/
+  kelime olduğu not edilsin.
 
 ### SEO AYLIK TAKİP: her ayın 13'ü (son: 13 Ara 2026, başlangıç + ilk tur)
 - Kullanıcı "SEO aylık takip" der → `seo/PLAN.md` adım 7. Kayıtlar `seo/` altında

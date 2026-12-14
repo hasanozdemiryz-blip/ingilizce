@@ -104,7 +104,26 @@ export default defineConfig({
             // Kelime ve diyalog sesleri (public/ses): calindikca onbellege
             urlPattern: /\/ses\/[kd]\/.+\.mp3$/,
             handler: 'CacheFirst',
-            options: { cacheName: 'sesler', expiration: { maxEntries: 1200 } },
+            /*
+              14 Ara: GitHub Pages bir yayinda kelime seslerinin ~%40'ini BOS
+              (200, 0 bayt) sundu. CacheFirst bos dosyayi kalici sakliyordu;
+              yeniden yayin duzeltse de o kullanici sessiz kaliyordu.
+              Ad degisti (eski 'sesler' main.tsx'te siliniyor) ve bos yanit
+              artik onbellege yazilmiyor.
+            */
+            options: {
+              cacheName: 'sesler-2',
+              expiration: { maxEntries: 1200 },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || response.status !== 200) return null;
+                    const boyut = (await response.clone().arrayBuffer()).byteLength;
+                    return boyut > 0 ? response : null;
+                  },
+                },
+              ],
+            },
           },
           {
             urlPattern: /\/assets\/lgs\//,

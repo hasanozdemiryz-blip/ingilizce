@@ -66,3 +66,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # 14 Ara: Pages bir yayinda ses dosyalarinin bir kismini 0 bayt sundu,
+      # paket saglamdi. Yayindan sonra 10 kelime sesi canlida denenir;
+      # bos gelen varsa is kirmizi yanar (yeniden
+      # calistirmak duzeltiyor: Actions > Yayinla > Run workflow).
+      - name: Canlida dosya denetimi
+        run: |
+          sleep 60
+          url="${{ steps.deployment.outputs.page_url }}"
+          bos=0
+          for f in dirt snake pillow apple accept absolutely storm dawn mash dice; do
+            s=$(curl -sL -o /dev/null -w "%{size_download}" "${url}ses/k/${f}.mp3?d=$RANDOM")
+            [ "$s" = "0" ] && { echo "BOS: ses/k/${f}.mp3"; bos=$((bos+1)); }
+          done
+          echo "bos dosya: $bos"
+          [ "$bos" = "0" ]

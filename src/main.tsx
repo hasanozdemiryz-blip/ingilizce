@@ -95,6 +95,12 @@ void geriHazirla();
  * sifirdan kuruldugu icin olay yine atar ve sayfa gereksiz yere
  * yenilenirdi.
  */
+/*
+  Eski ses onbellegi: 14 Ara'daki bozuk yayindan BOS mp3'ler kalmis olabilir
+  (bkz. vite.config.ts 'sesler-2'). Bir kez silinir; yoksa sessizce gecer.
+*/
+if (typeof caches !== 'undefined') void caches.delete('sesler').catch(() => {});
+
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   let yenilendi = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
