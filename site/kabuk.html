@@ -85,7 +85,7 @@ __ICERIK__
       <a href="__BASLA_YOL__" data-basla>__K_BASLA__</a>
       <a href="/ingilizce/?giris=1&amp;bolum=__BOLUM__" data-giris>__K_GIRIS__</a>
       <a href="__K_ANA__#yontem">__K_NASIL__</a>
-      <a href="__K_ANA__#neden">__K_NEDEN__</a>
+      <a href="__K_NEDEN_YOL__">__K_NEDEN__</a>
     </nav>
     <nav aria-label="__K_OGREN__">
       <h3>__K_OGREN__</h3>
@@ -276,7 +276,9 @@ __OGREN_MENU__
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 __SCRIPT__

@@ -1,18 +1,22 @@
-<section class="kahraman">
+<!--
+  14 Ara (Hasan): ana sayfa sadelesti. Clarity: gelenlerin yarisi ilk ekrani
+  gecmiyor, %50'nin altini 28 kisiden 2'si goruyor. Ilk ekran = baslik + kayan
+  afis (4 slayt, site.mjs afis()) + Hemen basla (slaytlarin DISINDA, sabit).
+  Genel ana sayfasinda LGS yok (ust sekme yeter). Snake ornegi kaldirildi.
+-->
+<section class="kahraman kahraman-afis">
   <div class="kap">
-    <div>
-      <h1>
-        Hafıza teknikleriyle<br>
-        <span class="vurgu-kalem">İngilizce kelime öğren.
-          <svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M3 12 C 50 4, 120 16, 197 6" stroke="#ffd23f" stroke-width="9" fill="none" stroke-linecap="round"/>
-          </svg>
-        </span>
-      </h1>
-      <p class="giris">
-        Her kelime bir Türkçe çağrışıma ve tek bir resme bağlanıyor: <b>snake</b> → <b>sinek</b>.
-        Ezber yok, akılda kalıyor.
-      </p>
+    <h1 class="afis-baslik">
+      Hafıza teknikleriyle<br>
+      <span class="vurgu-kalem">İngilizce kelime öğren.
+        <svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 12 C 50 4, 120 16, 197 6" stroke="#ffd23f" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </h1>
+    __AFIS__
+    <div class="afis-eylem">
+      <p class="giris">Her kelime, bildiğin bir Türkçe kelimeye ve tek bir resme bağlanıyor. Ezber yok, akılda kalıyor.</p>
       <div class="dugmeler">
         <a class="btn btn-sari btn-buyuk" href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
         <a class="btn btn-beyaz btn-buyuk" href="#yontem">Nasıl çalışıyor?</a>
@@ -24,27 +28,6 @@
         <span><b>Reklamsız</b></span>
         <span><b>15 sn</b> içinde ilk kelime</span>
       </div>
-    </div>
-
-
-    __DENEME__
-  </div>
-</section>
-
-<!-- LGS girisi (31 Ekim, PLAN v2 F): satis bu yil LGS 2027'den; ana sayfada buyuk kapi. -->
-<section class="lgs-giris">
-  <div class="kap">
-    <div class="lgs-giris-kutu" data-lgs="__LGS_TARIH__">
-      <div>
-        <span class="ust-etiket">LGS 2027 · 8. sınıf</span>
-        <h2>LGS İngilizce: 10 ünite, __LGS_SAYI__ kelime ve kalıp</h2>
-        <p>Ünite ünite çağrışımlı kelimeler, kalıplar, sesli diyaloglar ve ünite testleri. Okulda hangi ünitedeysen oradan başla.</p>
-        <div class="dugmeler">
-          <a class="btn btn-sari" href="/ingilizce/?basla=1&amp;bolum=lgs" data-basla>LGS'ye başla</a>
-          <a class="btn btn-beyaz" href="/lgs/">Ünitelere bak</a>
-        </div>
-      </div>
-      <p class="lgs-giris-sayac"><b data-gun>—</b><span>gün kaldı</span></p>
     </div>
   </div>
 </section>
@@ -65,18 +48,19 @@
       <div class="adim">
         <span class="no">Adım 1</span>
         <h3>Çağrışımı gör</h3>
-        <p><b>snake</b> ile <b>sinek</b> benzer sesleniyor; <b>delicious</b>'un içinde <b>deli</b> yazıyor. Çağrışım bir sahneye dönüşüyor, sahne akılda kalıyor, kelime de onunla.</p>
+        <p>Her İngilizce kelimenin sesinden ya da yazılışından gelen bir Türkçe çağrışımı var: <b>storm</b> (fırtına) <b>stor</b>’a benziyor; <b>delicious</b>’un (lezzetli) içinde <b>deli</b> yazıyor. Çağrışım bir sahneye dönüşüyor, sahne akılda kalıyor, kelime de onunla.</p>
       </div>
       <div class="adim">
         <span class="no">Adım 2</span>
-        <h3>Kendin dene</h3>
-        <p>Kart kayboluyor, kelime soruluyor. Ezberlemediğin hâlde hatırladığını ilk 15 saniyede görüyorsun.</p>
+        <h3>8 aşamada kendin yap</h3>
+        <p>Tanıştığın kelimeyi eşleştiriyor, anlamını seçiyor, İngilizcesini buluyor, harflerini diziyor, baştan yazıyor, dinleyip yazıyor ve cümlede kullanıyorsun. Çağrışım her adımda ipucu olarak yanında.</p>
       </div>
       <div class="adim">
         <span class="no">Adım 3</span>
-        <h3>Aralıklarla tekrar</h3>
-        <p>Platform ne zaman neyi soracağını biliyor. Tam unutacakken geri getiriyor. Kalıcılık böyle geliyor.</p>
+        <h3>Hatanı düzelt</h3>
+        <p>Hangi kelimede, hangi aşamada zorlandığın kaydediliyor. “Hatalarını düzelt” o kelimeyi tam o aşamada yeniden soruyor; doğru yaptığında ilerlemene işleniyor.</p>
       </div>
+      <p class="yontem-bag"><a href="/blog/ses-kancasi-yontemi/">Çağrışım yöntemi neden işe yarıyor? →</a></p>
     </div>
     </div>
   </div>
@@ -101,62 +85,11 @@
 <section class="kancalar" id="kancalar">
   <div class="kap">
     <h2>Çağrışım nasıl bir şey?</h2>
-    <p class="ust">
-      Her kelimenin sesinden ya da yazılışından gelen bir Türkçe çağrışımı ve onu anlatan bir sahnesi var.
-      Üç örnek, kendiliğinden değişiyor.
-    </p>
+    <p class="ust">Her kelimenin bir Türkçe çağrışımı ve onu anlatan bir sahnesi var. Örnekler kendiliğinden değişiyor.</p>
     <div class="kanca-izgara" id="kanca-izgara">__KANCA_KARTLARI__</div>
   </div>
 </section>
 
-<section class="anlar" id="anlar">
-  <div class="kap">
-    <h2>Günün boşluklarında</h2>
-    <p class="ust">Bir ders birkaç dakika sürüyor. Otobüste, sırada, kahve molasında.</p>
-    <div class="gosteri">
-      <div class="cerceve">
-        <div class="ray" id="ray">__KISILER__</div>
-      </div>
-      <div class="oklar">
-        <button type="button" id="geri" aria-label="Önceki">‹</button>
-        <button type="button" id="ileri" aria-label="Sonraki">›</button>
-      </div>
-      <div class="noktalar" id="noktalar"></div>
-    </div>
-  </div>
-</section>
-
-<section class="neden" id="neden">
-  <div class="kap">
-    <h2>Neden işe yarıyor?</h2>
-    <p class="ust">Ezberlenen kelime bir süre sonra siliniyor, çünkü hiçbir şeye tutunmuyor. Çağrışım ona tutunacak yer veriyor.</p>
-    <div class="fayda">
-      <div>
-        <span class="ikon ikon-kart" style="background: __ZEMIN_KANCA__"><img src="__IK_KANCA__" alt="Yılan sineği yutuyor: snake ≈ sinek" loading="lazy"></span>
-        <div class="govde">
-          <h3>Bağlantı ezberden güçlü</h3>
-          <p>Beyin tek başına duran bilgiyi kolay bırakır, zaten bildiği bir şeye bağlananı tutar. <b>snake</b>, yıllardır bildiğin <b>sinek</b>’e takılıyor; yeni kelime eski bir kelimenin üstüne kuruluyor.</p>
-        </div>
-      </div>
-      <div>
-        <span class="ikon ikon-telaffuz"><img src="__IK_TELAFFUZ__" alt="Kulaklık ve konuşma balonu" loading="lazy"></span>
-        <div class="govde">
-          <h3>Ses ve sahne: iki ayrı iz</h3>
-          <p>Kelime hem kulağında (sinek) hem gözünün önünde (yılan sineği yutuyor) duruyor. Biri silikleşirse öteki geri getiriyor.</p>
-        </div>
-      </div>
-      <div>
-        <span class="ikon ikon-merdiven"><img src="__IK_MERDIVEN__" alt="Basamaklı merdiven ve bayrak" loading="lazy"></span>
-        <div class="govde">
-          <h3>Hatırlamak, okumaktan güçlü</h3>
-          <p>Kelimeyi tekrar tekrar okumak tanıdık hissettirir ama aklında tutmaz. Kart kapanıp kelimeyi kendin getirdiğinde iz derinleşiyor; basamaklar bu yüzden seçmekten yazmaya, yazmaktan dinlemeye çıkıyor.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-__BOLUM_KARTLARI__
 
 __SSS__
 
@@ -173,4 +106,3 @@ __SSS__
   </div>
 </section>
 
-__ILETISIM__

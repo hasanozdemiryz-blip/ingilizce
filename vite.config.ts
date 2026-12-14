@@ -128,7 +128,20 @@ export default defineConfig({
           {
             urlPattern: /\/assets\/lgs\//,
             handler: 'CacheFirst',
-            options: { cacheName: 'lgs-gorseller', expiration: { maxEntries: 500 } },
+            options: {
+              cacheName: 'lgs-gorseller',
+              expiration: { maxEntries: 500 },
+              // 14 Ara: seslerdeki gibi bos (0 bayt) gorsel onbellege yazilmaz.
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || response.status !== 200) return null;
+                    const boyut = (await response.clone().arrayBuffer()).byteLength;
+                    return boyut > 0 ? response : null;
+                  },
+                },
+              ],
+            },
           },
         ],
         // Alt dizinde de dogru giris noktasina dus

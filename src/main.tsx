@@ -101,6 +101,38 @@ void geriHazirla();
 */
 if (typeof caches !== 'undefined') void caches.delete('sesler').catch(() => {});
 
+/*
+  14 Ara: gorsel gelmeme. Kart gorselleri service worker'in on onbelleginde
+  (precache); workbox gelen yaniti icerigine bakmadan saklar. Pages bos dosya
+  sundugu bir anda kurulan cihazda gorsel, yeni yayina kadar bos kaliyordu.
+  Acilista (bosta) onbellekteki 0 baytlik kayitlar silinir; workbox eksik
+  kaydi agdan yeniden ceker. Cihaz basina gunde bir kez.
+*/
+if (typeof caches !== 'undefined') {
+  const bosTemizle = async () => {
+    const A = 'hafizada-bos-tarama';
+    const bugun = new Date().toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem(A) === bugun) return;
+      localStorage.setItem(A, bugun);
+    } catch {
+      return;
+    }
+    for (const ad of await caches.keys()) {
+      const onbellek = await caches.open(ad);
+      for (const istek of await onbellek.keys()) {
+        if (!/\.(webp|png|svg|mp3|js|css)(\?|$)/.test(istek.url)) continue;
+        const yanit = await onbellek.match(istek);
+        if (yanit && yanit.type !== 'opaque' && (await yanit.blob()).size === 0) await onbellek.delete(istek);
+      }
+    }
+  };
+  const bekle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback;
+  const calistir = () => void bosTemizle().catch(() => {});
+  if (bekle) bekle(calistir);
+  else setTimeout(calistir, 3000);
+}
+
 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   let yenilendi = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {

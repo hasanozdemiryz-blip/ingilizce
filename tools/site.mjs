@@ -144,6 +144,7 @@ const KABUK = {
     UYGULAMA: 'Platform',
     NASIL: 'Nasıl çalışıyor?',
     NEDEN: 'Neden işe yarıyor?',
+    NEDEN_YOL: '/blog/ses-kancasi-yontemi/',
     OGREN: 'Öğren',
     YARDIM: 'Yardım',
     ILETISIM_YOL: '/iletisim/',
@@ -170,6 +171,7 @@ const KABUK = {
     UYGULAMA: 'Platform',
     NASIL: 'How it works',
     NEDEN: 'Why it works',
+    NEDEN_YOL: '/en/#neden',
     OGREN: 'Learn',
     YARDIM: 'Help',
     ILETISIM_YOL: '/en/#iletisim',
@@ -236,7 +238,7 @@ const SSS = [
   ],
   [
     'Günde ne kadar zaman ayırmalıyım?',
-    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer; platform tekrarları tam unutacakken karşına getirir.',
+    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer. Günlük hedef dolunca yeni kelimeler ertesi gün açılır; istersen Egzersiz’de dilediğin kadar çalışırsın.',
   ],
   [
     'Hangi seviyeler var?',
@@ -246,10 +248,7 @@ const SSS = [
     'Hangi cihazlarda çalışıyor?',
     'Telefonun ve bilgisayarının tarayıcısında çalışır. Ana ekrana ekleyip uygulama gibi kullanabilirsin; internet yokken de açılır.',
   ],
-  [
-    COCUK_YAYINDA ? 'LGS ve çocuklar için de var mı?' : 'LGS için de var mı?',
-    'Evet. LGS sekmesinde 8. sınıfın 10 ünitesinin kelimeleri, LGS’de en çok çıkanlar ve mini testler var; platformda her ünitenin kelimeleri çağrışım ve görselleriyle, kalıpları, sesli diyalogları ve ünite testi.' + (COCUK_YAYINDA ? ' Çocuk sekmesi 2–6. sınıf için okul müfredatına uygun olarak hazırlanıyor.' : ''),
-  ],
+  /* 14 Ara: "LGS için de var mı?" cikti — Genel ana sayfasinda LGS yok (ust sekme yeter). */
 ];
 
 /** SSS'nin Ingilizcesi — sira ve kapsam ayni. */
@@ -814,6 +813,55 @@ async function derle(hedef) {
     </div>`;
   };
 
+  /**
+   * AFIS — ana sayfanin ilk ekrani (14 Ara, Hasan). Dort slayt; "Hemen basla"
+   * slaytlarin DISINDA. Kaydirma #ray/#noktalar/#ileri/#geri ile
+   * anasayfa.js.html'deki slider kodunu kullaniyor (EN sayfadaki "anlar" ile ayni).
+   * Gorseller eldekiler: kanca kartlari, uygulama ikonlari, kisi sahnesi.
+   */
+  const AFIS_IKON = [
+    ['ogren', 'Tanış'], ['eslestirme', 'Eşleştir'], ['secmeli', 'Anlamını seç'], ['ters', 'İngilizcesini bul'],
+    ['harf', 'Harflerini diz'], ['yazma', 'Baştan yaz'], ['ses', 'Dinle, yaz'], ['kartlar', 'Cümlede kullan'],
+  ];
+  const afisIkon = {};
+  for (const [ad] of AFIS_IKON) {
+    afisIkon[ad] = await webpYaz(hedef, `varliklar/ikonlar/${ad}.webp`, path.join(KOK, 'src/assets/ikonlar', `${ad}.png`), 96, 96, 'contain');
+  }
+  const yelpaze = havuz.filter((k) => ['towel', 'branch', 'crack'].includes(k.en));
+  const afis = () => {
+    const slayt = (sinif, gorsel, baslik, metin, ilk = false) => `
+          <article class="slayt afis-slayt ${sinif}">
+            <div class="afis-gorsel">${gorsel}</div>
+            <div class="afis-metin"><h2>${baslik}</h2><p>${metin}</p></div>
+          </article>`;
+    const kartlar = yelpaze
+      .map((k, i) => `<figure class="yelpaze-kart y${i}"><img src="${k.img}" alt="${esc(k.sentence)}" width="520" height="390"${i ? ' loading="lazy"' : ''}><figcaption><b>${k.en}</b> ≈ ${esc(k.hook)}</figcaption></figure>`)
+      .join('');
+    const asamalar = AFIS_IKON.map(([ad, yazi], i) => `<li><img src="${afisIkon[ad]}" alt="" width="48" height="48" loading="lazy"><span><i>${i + 1}</i>${yazi}</span></li>`).join('');
+    const harf = (dizi, cls) => dizi.split('').map((h) => `<span class="${cls}">${h}</span>`).join('');
+    const hata = `<div class="hata-kutu"><p class="hata-etiket">Hatalarını düzelt · 2</p>
+              <p class="hata-satir">${harf('dwan', 'karo yanlis')}<em>✕</em></p>
+              <p class="hata-satir">${harf('dawn', 'karo dogru')}<em class="ok">✓</em></p>
+              <p class="hata-alt">şafak · harf dizme</p></div>`;
+    const kolay = `<div class="kolay"><img src="${kisiResimleri[0]}" alt="Otobüste telefondan ders" width="960" height="540" loading="lazy"><p class="kolay-sayi"><b>10</b><span>kelime<br>günde</span></p></div>`;
+    return `<div class="gosteri afis" aria-roledescription="slayt gösterisi">
+      <div class="cerceve">
+        <div class="ray" id="ray">${[
+          slayt('s-cagrisim', `<div class="yelpaze">${kartlar}</div>`, 'İngilizce kelimeyi bildiğin bir Türkçe kelimeye bağla.', 'Her kelimenin sesinden ya da yazılışından gelen bir Türkçe çağrışımı ve onu anlatan bir resmi var. Ezber yok, bağ kuruyorsun.', true),
+          slayt('s-asama', `<ol class="asamalar">${asamalar}</ol>`, 'Bir kelime, 8 farklı yoldan.', 'Tanış, eşleştir, seç, bul, diz, yaz, dinle, cümlede kullan. Çağrışım her adımda yanında; kelime aklına yerleşiyor.'),
+          slayt('s-hata', hata, 'Hata yaptığın yer, tekrar önüne gelir.', 'Hangi kelimede, hangi aşamada zorlandığını biliyoruz. Hatalarını düzeltirken kelime pekişiyor.'),
+          slayt('s-kolay', kolay, 'Günde 10 kelime, birkaç dakika.', 'Ücretsiz, reklamsız. Telefondan, üye olmadan hemen başla.'),
+        ].join('')}
+        </div>
+      </div>
+      <div class="oklar">
+        <button type="button" id="geri" aria-label="Önceki">‹</button>
+        <button type="button" id="ileri" aria-label="Sonraki">›</button>
+      </div>
+      <div class="noktalar" id="noktalar"></div>
+    </div>`;
+  };
+
   /** Ana sayfadaki "Kimin icin?" — uc sekmenin kapisi (ic baglanti da). */
   const lgsSayi = lgsKelimeleri().length;
   /** Genel destesi (platform content.ts genelDestesi ile ayni kural): gorselli eski kartlar + Genel'e uygun gorselli LGS kartlari. */
@@ -844,6 +892,7 @@ async function derle(hedef) {
     const en = dil === 'en';
     const yerine = {
       DENEME: deneme(dil),
+      AFIS: en ? '' : afis(),
       KISILER: kisiler(dil).join(''),
       KANCA_KARTLARI: havuz
         .slice(0, GORUNEN)
@@ -858,7 +907,7 @@ async function derle(hedef) {
       ...cizimler,
     };
     // Kaynaktaki bas yorum (bakim notu) ciktiya gitmesin.
-    let govde = oku(en ? 'sayfalar/anasayfa.en.html' : 'sayfalar/anasayfa.html').replace(/^<!--[\s\S]*?-->\n/, '');
+    let govde = oku(en ? 'sayfalar/anasayfa.en.html' : 'sayfalar/anasayfa.html').replace(/^<!--[\s\S]*?-->\r?\n/, '');
     for (const [k, d] of Object.entries(yerine)) govde = govde.split(`__${k}__`).join(d);
     return govde;
   };
