@@ -2806,6 +2806,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   kelimeleri özeti, mini test vb.). Sebep: Story görüntülemesi 45–71 (5.788 takipçinin ~%1'i) → takipçiler soğuk;
   karusel kaydetme + takipçiye ikinci gösterim. Ölçüt: 2–3 hafta sonra Story görüntülemesi %3–5'e çıkıyor mu, kaydetmeler.
   (12 Ekim "her şey Reels" kuralı Ocak'tan itibaren karusel için güncellenir.)
+- **Kısa tanıtım Reels YAYINDA (14 Ara 19:00):** "Uygulamamız nasıl kullanılır?" 21 sn, instagram.com/reel/Dg70_VcCcNk. Çağrışım → 8 aşama → davet (indirme yok, üye olmadan); tekrar sözü yok. Story sürümü alt şeridi link çıkartmasına boş (`instagram/varliklar/nasil-kullanilir/kisa/`). Hasan: eski 55 sn videonun sabitlemesini kaldırıp yenisini sabitler (web'de seçenek yok). 2-saat karusel durumu: 377 görüntüleme, 135 hesap (%98 takipçi), 4 kaydetme, 1 paylaşım.
   **Deneme karuseli YAYINDA (14 Ara akşam, Business Suite'ten, müziksiz):** "Türklerin en sık yaptığı 12 hata"
   (instagram.com/p/Dg7f0v-q1A0, `instagram/cikti/1-hafta-12-18-ekim/3-cars-14-ekim/14-car-12-hata-kaydir/` 01–06,
   Ekim'de üretilmiş ama karusel olarak hiç paylaşılmamıştı; son sayfadaki "1.400 kelime" doğru: Genel 1.403).
