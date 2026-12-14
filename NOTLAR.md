@@ -2591,6 +2591,14 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   blog/lgs-ingilizce-full-nasil-yapilir). Bu 7'si "Keşfedildi, hiç taranmadı" (14 Ara denetim);
   hata değil, Google sırası. Zenginleştirildiler; istekle sıra öne alınır.
   Dizin raporundaki öteki 7: www yönlendirmesi (3), yasal sayfalar noindex (3), platform robots (1): bilerek.
+  **14 Ara 13:15 istendi (10, kota doldu):** ana sayfa (yenilendi), blog/ses-kancasi-yontemi, kelimeler/ulasim,
+  okul, spor, sifatlar, fiiller, kelime/brother, fish, freeze. **15 Ara 11:00 sonrası istenecek (4):**
+  kelime/season, lgs/ornek-kelimeler, lgs/2-unite-teen-life, blog/lgs-ingilizce-full-nasil-yapilir.
+  Dizin raporu (14 Ara): 77 dizinde, 15 değil. "Tarandı, dizine eklenmedi" 3: kelime-defteri yazısı ve
+  mutfak-ve-yemek (13 Ara tarandı, yeni, bekle) + **lgs/2-unite-teen-life (son tarama 22 Eki, eski hali)**:
+  yapı ötekilerle aynı (≈2.400 kelime, 11 iç bağlantı) → yeniden istek yeter. lgs/ornek-kelimeler artık
+  listede yok (dizine girmiş). İletiler eski; 19 Kas "doğrulama başarısız" = www yönlendirmesi, bilerek.
+  Betik: istek tek tek `tools/seo/gsc-iste.js`; Chrome sekmesi ÖNDE olmalı (arkadayken zaman aşımı).
 - **Site 12–14 Ara (Supabase olaylar, platform açılışları):** 12 Ara ~14 gerçek cihaz (01:39–02:02 arası 4'ü
   Claude'un video kaydı, sahte), 13 Ara 8, 14 Ara gece 1. Hepsi Instagram biyografi bağlantısından (bio-genel);
   1 kişi Google'dan da girdi (13 Ara 21:00, giriş yaptı, 3 ders). Ders bitiren: 12 Ara 1, 13 Ara 3 (3+1+3 ders),
