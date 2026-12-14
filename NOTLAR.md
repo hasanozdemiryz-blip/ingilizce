@@ -2806,6 +2806,12 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   kelimeleri özeti, mini test vb.). Sebep: Story görüntülemesi 45–71 (5.788 takipçinin ~%1'i) → takipçiler soğuk;
   karusel kaydetme + takipçiye ikinci gösterim. Ölçüt: 2–3 hafta sonra Story görüntülemesi %3–5'e çıkıyor mu, kaydetmeler.
   (12 Ekim "her şey Reels" kuralı Ocak'tan itibaren karusel için güncellenir.)
+  **Deneme karuseli YAYINDA (14 Ara akşam, Business Suite'ten, müziksiz):** "Türklerin en sık yaptığı 12 hata"
+  (instagram.com/p/Dg7f0v-q1A0, `instagram/cikti/1-hafta-12-18-ekim/3-cars-14-ekim/14-car-12-hata-kaydir/` 01–06,
+  Ekim'de üretilmiş ama karusel olarak hiç paylaşılmamıştı; son sayfadaki "1.400 kelime" doğru: Genel 1.403).
+  Reklam yok. 16–17 Ara'da bak: kaydetme/paylaşım/erişim; kıyas kalıp Reels'i ~1.500 görüntüleme, 10–20 kaydetme.
+  Ekim'deki diğer 8 karusel (Normal→doğal, meslek, kedi, ill, yurt dışı, doktor, duygular, do/does/did) 3–10 Kas'ta
+  paylaşılmış (2–10 beğeni, hesap o zaman küçüktü) → bugünkü takipçiler görmedi, yeniden paylaşılabilir.
 - **12 Ara "NASIL KULLANILIR" VİDEOSU HAZIR:** `instagram/varliklar/nasil-kullanilir/video.mp4` (55 sn, Serkan sesli,
   altyazılı; ilk dersin gerçek kaydı, sonunda çağrışımsız 5/5 "Unutmadın!"). 12 Ara 16:00 Reels planlandı (Story + sabitleme Hasan).
   Ana sayfa "Nasıl çalışıyor?" bölümüne sessiz 10 sn döngü eklendi (`site/medya/nasil-dongu.mp4` + .webp poster,
