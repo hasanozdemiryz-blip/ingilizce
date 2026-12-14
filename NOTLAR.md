@@ -2795,6 +2795,13 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   **Meta'nın kendi sayımı (Sonuçlar hücresinin üstüne gelince): Instagram Takipleri 214** → takip başına
   ~0,78 TL. Takip > ziyaret çünkü Reels reklamında 'Takip et' düğmesi var; profile girmeden takip edilebiliyor.
   1,5 TL sınırının altında, devam.
+  **14 Ara ara kontrol (11–14 Ara, bugün dahil):** 222 profil ziyareti, erişim 4.327, 246,48 TL harcandı (700'ün %35'i),
+  Meta sayımı Instagram takibi 356 → takip başına ~0,69 TL. Günlük: 12 Ara 95 ziyaret/122 TL, 13 Ara 111/108 TL,
+  14 Ara (öğleden sonra) yalnız 16/16 TL → 15 Ara'da yayın hızına bak (kalan 454 TL / ~5 gün ≈ 85 TL/gün olmalı).
+  Takipçi 5.145 (11 Ara) → 5.788 (14 Ara) = net +643. Gönderi bazında reklamsız takip (Business Suite, 13 Ara'ya kadar):
+  stretch 262 (+435 reklamdan), genius/advice 118, device/switch 58, Ders çalışırken kalıbı 27, wrap/stick 19,
+  Postane 4, Eczane 3, Spor salonu 3, Bilgisayarda 0, Nasıl kullanılır 0. Takibi getiren yine 2'li ÇAĞRIŞIM.
+  YouTube (14 Ara): 48 saatte 3.393 görüntüleme, 12 abone (+10); kitchen 1,1 B, Kafede ilk 3 saatte 985 (%71 izlenme), carrot 785.
 - **12 Ara "NASIL KULLANILIR" VİDEOSU HAZIR:** `instagram/varliklar/nasil-kullanilir/video.mp4` (55 sn, Serkan sesli,
   altyazılı; ilk dersin gerçek kaydı, sonunda çağrışımsız 5/5 "Unutmadın!"). 12 Ara 16:00 Reels planlandı (Story + sabitleme Hasan).
   Ana sayfa "Nasıl çalışıyor?" bölümüne sessiz 10 sn döngü eklendi (`site/medya/nasil-dongu.mp4` + .webp poster,
