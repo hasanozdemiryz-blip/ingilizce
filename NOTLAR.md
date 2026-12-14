@@ -2802,6 +2802,10 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   stretch 262 (+435 reklamdan), genius/advice 118, device/switch 58, Ders çalışırken kalıbı 27, wrap/stick 19,
   Postane 4, Eczane 3, Spor salonu 3, Bilgisayarda 0, Nasıl kullanılır 0. Takibi getiren yine 2'li ÇAĞRIŞIM.
   YouTube (14 Ara): 48 saatte 3.393 görüntüleme, 12 abone (+10); kitchen 1,1 B, Kafede ilk 3 saatte 985 (%71 izlenme), carrot 785.
+- **KARAR (Hasan 14 Ara): OCAK'TA KARUSEL EKLENECEK** (Reels günde 2 aynen kalır; haftada 2–3 karusel: haftanın
+  kelimeleri özeti, mini test vb.). Sebep: Story görüntülemesi 45–71 (5.788 takipçinin ~%1'i) → takipçiler soğuk;
+  karusel kaydetme + takipçiye ikinci gösterim. Ölçüt: 2–3 hafta sonra Story görüntülemesi %3–5'e çıkıyor mu, kaydetmeler.
+  (12 Ekim "her şey Reels" kuralı Ocak'tan itibaren karusel için güncellenir.)
 - **12 Ara "NASIL KULLANILIR" VİDEOSU HAZIR:** `instagram/varliklar/nasil-kullanilir/video.mp4` (55 sn, Serkan sesli,
   altyazılı; ilk dersin gerçek kaydı, sonunda çağrışımsız 5/5 "Unutmadın!"). 12 Ara 16:00 Reels planlandı (Story + sabitleme Hasan).
   Ana sayfa "Nasıl çalışıyor?" bölümüne sessiz 10 sn döngü eklendi (`site/medya/nasil-dongu.mp4` + .webp poster,
