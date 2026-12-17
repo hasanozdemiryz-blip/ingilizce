@@ -2806,6 +2806,21 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   kelimeleri özeti, mini test vb.). Sebep: Story görüntülemesi 45–71 (5.788 takipçinin ~%1'i) → takipçiler soğuk;
   karusel kaydetme + takipçiye ikinci gösterim. Ölçüt: 2–3 hafta sonra Story görüntülemesi %3–5'e çıkıyor mu, kaydetmeler.
   (12 Ekim "her şey Reels" kuralı Ocak'tan itibaren karusel için güncellenir.)
+
+- **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
+- **DURUM KONTROLÜ 17 Ara 22:30 (yalnız okundu, hiçbir şey değiştirilmedi):**
+  - **Uygulama 15–17 Ara:** 16 cihaz, 16'sı derse başladı, 6'sı bitirdi (%38; 11–14 Ara 22→5, Kasım reklamı 147→9). 2 cihaz 2. dersi de bitirdi.
+    12–16 Ara'da gelen 44 cihazdan başka bir gün dönen 2 (biri büyük ihtimal Hasan) → asıl açık GERİ DÖNÜŞ.
+  - **Üyelik:** 13 Ara'dan beri 5 kayıt (4 e-posta, 1 Google), 4'ü onaylı. 17 Ara 18:58 kaydı onay postasında kaldı (22:30'da onaysız).
+    Onay bağlantısı Instagram tarayıcısından Chrome'a çıkıyor; orada ders baştan başlıyor (2 örnek, 15 ve 16 Ara). İncelenecek.
+  - **Google: 30 Ekim'de kırılma.** Gösterim 9–29 Eki günde 17–119 → 30 Eki'den beri 0–4 (28 gün: 546 → 55). Manuel işlem yok, 90 sayfa dizinde;
+    31 Eki yayınından ÖNCE başladı. Kaybolanlar "X ne demek" kelime sayfaları (sıra ~12). Kesin neden bilinmiyor; tahmin: yeni site denemesinin bitmesi.
+    15 Ara 18 gösterim (30 Eki'den beri en yüksek); /kelime/brother/ 12–15 Ara 21 gösterim, sıra 9.
+  - **Instagram:** 6.335 takipçi (14 Ara 5.788). 7 gün: 48.555 görüntüleme, %85 takipçi dışı, 927 profil ziyareti, yalnız 29 link dokunuşu (%3).
+    20:00 çağrışım Reels 425–2.107 erişim / 2–59 takip; 12:00–16:00 kalıp 231–434 / 1–2 takip.
+  - **Karusel (12 hata):** 1.386 görüntüleme, 17 kaydetme, 1 takip, takipçi dışı %9,7 → takipçiyi sıcak tutuyor, yeni kişi getirmiyor.
+  - **Reklam 11–17 Ara:** 565 / 700 TL, 613 profil ziyareti, ziyaret başı 0,92 TL, erişim 8.801; bitiş 20 Ara. Takip sayısı bu kez okunamadı.
+    Reklam Yöneticisi "Doğrulama yakında gerekli olacak" uyarısı veriyor.
 - **Kısa tanıtım videosu HAZIR (14 Ara), PAYLAŞILMADI:** "Uygulamamız nasıl kullanılır?" 21 sn. (Claude onaysız Reels attı, Hasan sildi; yeni kapak: büyük "Uygulamamız nasıl kullanılır?" + "Kelimeleri nasıl daha iyi öğrenirsin?" + alt buton "Link biyografide"/Story'de "Linke dokun". Hasan onayıyla PLANLANDI: 15 Ara 12:00 Reels (Instagram web); Story'yi Hasan telefondan atar. O günün Doğum günü kalıbı 12:00→16:00, Story'si 13:00→17:00 taşındı.) Çağrışım → 8 aşama → davet (indirme yok, üye olmadan); tekrar sözü yok. Story sürümü alt şeridi link çıkartmasına boş (`instagram/varliklar/nasil-kullanilir/kisa/`). Hasan: eski 55 sn videonun sabitlemesini kaldırıp yenisini sabitler (web'de seçenek yok). 2-saat karusel durumu: 377 görüntüleme, 135 hesap (%98 takipçi), 4 kaydetme, 1 paylaşım.
   **Deneme karuseli YAYINDA (14 Ara akşam, Business Suite'ten, müziksiz):** "Türklerin en sık yaptığı 12 hata"
   (instagram.com/p/Dg7f0v-q1A0, `instagram/cikti/1-hafta-12-18-ekim/3-cars-14-ekim/14-car-12-hata-kaydir/` 01–06,
