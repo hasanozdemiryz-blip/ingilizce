@@ -62,12 +62,23 @@ const MENU = [
  * uretilmiyor, eski /cocuk/ adresleri ana sayfaya yonleniyor. Acmak icin true.
  */
 const COCUK_YAYINDA = false;
+/**
+ * LGS YAYINDA DEGIL (21 Ara, Hasan: "LGS kismi simdilik kalkacak"). Kitap sitesinde
+ * (SITE_KITAP acik) /lgs/ sayfalari ve LGS blog yazilari uretilmiyor, eski adresleri
+ * yonleniyor (sayfalar -> /, yazilar -> /blog/), ust sekme seridi yok. Kaynaklar duruyor;
+ * LGS kitabi gelince LGS_YAYINDA = true. SITE_KITAP=0 (eski site) LGS'yi acik birakir.
+ */
+const LGS_YAYINDA = process.env.SITE_KITAP === '0';
 const TUM_BOLUMLER = {
   genel: { ad: 'Genel', en: 'General', marka: 'İngilizce', ana: '/' },
   lgs: { ad: 'LGS', en: 'LGS', marka: 'LGS İngilizce', ana: '/lgs/' },
   cocuk: { ad: 'Çocuk', en: 'Kids', marka: 'Çocuklar için', ana: '/cocuk/' },
 };
-const BOLUMLER = COCUK_YAYINDA ? TUM_BOLUMLER : { genel: TUM_BOLUMLER.genel, lgs: TUM_BOLUMLER.lgs };
+const BOLUMLER = {
+  genel: TUM_BOLUMLER.genel,
+  ...(LGS_YAYINDA ? { lgs: TUM_BOLUMLER.lgs } : {}),
+  ...(COCUK_YAYINDA ? { cocuk: TUM_BOLUMLER.cocuk } : {}),
+};
 /** Uygulamaya gecis: bolum parametresi uygulama sekmeleri gelince (Faz 3) okunacak. */
 // Bolum her zaman adreste: platformda bolum gecisi yok, hangi sekmeden girildiyse o acilir (31 Ekim).
 const baslaYol = (bolum) => `/ingilizce/?basla=1&amp;bolum=${bolum || 'genel'}`;
@@ -89,6 +100,8 @@ const MENU_COCUK = [
 
 function bolumSeridi(aktif, dil) {
   const en = dil === 'en';
+  // Tek bolum kaldiysa (LGS kapali) sekme seridi anlamsiz.
+  if (Object.keys(BOLUMLER).length < 2) return '';
   return `<nav class="bolum-serit" aria-label="${en ? 'Sections' : 'Bölümler'}">
   <div class="kap">
 ${Object.entries(BOLUMLER)
@@ -104,7 +117,7 @@ ${Object.entries(BOLUMLER)
 /** Footer'daki "Ogren" sutunu. */
 const OGREN = [
   ['/kelimeler/', 'Kelime listesi'],
-  ['/lgs/', 'LGS kelimeleri'],
+  ...(LGS_YAYINDA ? [['/lgs/', 'LGS kelimeleri']] : []),
   ...(COCUK_YAYINDA ? [['/cocuk/', 'Çocuklar için']] : []),
   ['/blog/turkceye-benzeyen-ingilizce-kelimeler/', 'Türkçeye benzeyen kelimeler'],
   ['/blog/ses-kancasi-yontemi/', 'Çağrışım yöntemi'],
@@ -554,6 +567,17 @@ const menuHtml = (liste, girinti) =>
 const buyukHarf = (s) => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
 const enBuyuk = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** LGS kapaliyken /lgs/ ve gizli yazilara giden baglantilar duz metin olur (bos adres birakmasin). */
+function lgsBagSok(html, gizliYazilar) {
+  if (LGS_YAYINDA) return html;
+  const hedef = `(?:/lgs/[^"]*|/blog/(?:${gizliYazilar.join('|') || '-'})/)`;
+  return html
+    // "Ay ay plan: <a>...</a>" gibi yalniz baglanti icin kurulmus cumle tumden gider
+    .replace(new RegExp(`\\s*(?:\\d+\\.\\s)?[^.!?>"]*:\\s*<a href="${hedef}">[^<]*</a>\\.?`, 'g'), '')
+    .replace(/<a href="\/lgs\/[^"]*">(.*?)<\/a>/g, '$1')
+    .replace(/<a href="\/blog\/([^/"]+)\/">(.*?)<\/a>/g, (tam, k, ic) => (gizliYazilar.includes(k) ? ic : tam));
+}
+
 /**
  * Blog yazilari: site/blog/<kisa-ad>.html. Ilk satirdaki HTML yorumu
  * yazinin kunyesi (JSON): baslik, aciklama, tarih, ozet. Istege bagli (31 Ekim, SEO):
@@ -924,6 +948,7 @@ async function derle(hedef) {
   const binlik = (n) => n.toLocaleString('tr-TR');
   const bolumKartlari = (dil) => {
     const en = dil === 'en';
+    if (!LGS_YAYINDA) return ''; // tek bolum kaldi: "Kimin icin" kartlari anlamsiz
     const kart = (b, baslik, metin, alt) =>
       `<a class="bolum-kart bolum-kart-${b}" href="${BOLUMLER[b].ana}"><span class="ust">HAFIZADA</span><span class="ad">${en ? BOLUMLER[b].en : BOLUMLER[b].ad}</span><h3>${baslik}</h3><p>${metin}</p><span class="devam">${alt} →</span></a>`;
     return `<section class="kimin-icin" id="kimin-icin">
@@ -1062,7 +1087,7 @@ async function derle(hedef) {
     const yol = `/kelime/${k.id}/`;
     const ek = ekler.get(k.id);
     const kn = konu.get(k.id);
-    const unite = lgsUnite.get(k.en);
+    const unite = LGS_YAYINDA ? lgsUnite.get(k.en) : undefined;
     const rozetler = [
       kn ? (konuYolu(kn) ? `<a class="bilgi-rozet" href="${konuYolu(kn)}">Konu: ${KONU_ADI[kn]}</a>` : `<span class="bilgi-rozet">Konu: ${KONU_ADI[kn]}</span>`) : '',
       unite ? `<a class="bilgi-rozet lgs" href="${unite.yol}">LGS · 8. sınıf ${unite.no}. ünite</a>` : '',
@@ -1155,7 +1180,7 @@ async function derle(hedef) {
     icerik:
       altBaslik(
         'Kelimeler',
-        `Sık kullanılan ${kelimeler.length} İngilizce kelime; Türkçe anlamı, okunuşu, örnek cümlesi ve çağrışımıyla. Platformda ${setKartlari.length} kelimenin hepsi var. LGS kelimeleri için <a href="/lgs/" style="color:#fff;text-decoration:underline">LGS sekmesine</a> bak.`,
+        `Sık kullanılan ${kelimeler.length} İngilizce kelime; Türkçe anlamı, okunuşu, örnek cümlesi ve çağrışımıyla. ${KITAP_SITE ? `Kitapta 1.400 kelime var.` : `Platformda ${setKartlari.length} kelimenin hepsi var. LGS kelimeleri için <a href="/lgs/" style="color:#fff;text-decoration:underline">LGS sekmesine</a> bak.`}`,
         [['Kelimeler', '/kelimeler/']],
       ) +
       `<section class="benzerler">
@@ -1185,10 +1210,14 @@ ${[...harfGruplari]
     baglanti duz yaziya donuyor. Elle takip edilseydi vitrin degistikce
     kirik baglanti birikirdi.
   */
-  const yazilar = blogYazilari().map((y) => ({
+  const tumYazilar = blogYazilari();
+  // LGS kapaliyken LGS yazilari uretilmez; adresleri /blog/'a yonlenir (asagida TASINAN).
+  const gizliYazilar = LGS_YAYINDA ? [] : tumYazilar.filter((y) => y.bolum === 'lgs').map((y) => y.kisa);
+  const yazilar = tumYazilar.filter((y) => !gizliYazilar.includes(y.kisa)).map((y) => ({
     ...y,
-    govde: y.govde.replace(/<a href="\/kelime\/([^/"]+)\/">(.*?)<\/a>/g, (tam, id, ic) =>
-      yayinda.has(id) ? tam : ic,
+    govde: lgsBagSok(
+      y.govde.replace(/<a href="\/kelime\/([^/"]+)\/">(.*?)<\/a>/g, (tam, id, ic) => (yayinda.has(id) ? tam : ic)),
+      gizliYazilar,
     ),
   }));
   const blogSayfalari = yazilar.map((y) => {
@@ -1209,8 +1238,9 @@ ${[...harfGruplari]
 <p class="ustbilgi">${new Date(y.guncelleme || y.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}${y.guncelleme ? ' (güncellendi)' : ''} · Hafızada İngilizce</p>
 ${y.govde}
 <div class="cagri yazi-alt">
-  <p>${lgs ? "LGS'nin bütün kelimeleri ünite ünite, çağrışım, görsel ve sesle. Ücretsiz." : 'Çağrışımları ve görselleriyle ilk kelimelerini şimdi öğren. Ücretsiz.'}</p>
-  <a class="btn btn-lacivert" href="${baslaYol(lgs ? 'lgs' : 'genel')}" data-basla>${lgs ? "LGS'ye başla" : 'Hemen başla'}</a>
+  ${KITAP_SITE ? `<p>Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime: resimli, çağrışımlı kelime kitabı. Bölüm 1'i ücretsiz dene.</p>
+  <a class="btn btn-lacivert" href="/">Kitabı incele</a>` : `<p>${lgs ? "LGS'nin bütün kelimeleri ünite ünite, çağrışım, görsel ve sesle. Ücretsiz." : 'Çağrışımları ve görselleriyle ilk kelimelerini şimdi öğren. Ücretsiz.'}</p>
+  <a class="btn btn-lacivert" href="${baslaYol(lgs ? 'lgs' : 'genel')}" data-basla>${lgs ? "LGS'ye başla" : 'Hemen başla'}</a>`}
 </div>
 <nav class="ilgili" aria-label="Diğer yazılar">
 ${digerleri.map((d) => `  <a href="/blog/${d.kisa}/">${d.baslik}</a>`).join('\n')}
@@ -1375,7 +1405,7 @@ ${yazilar
     ...konuSayfalari(baglam),
     blogListesi,
     ...blogSayfalari,
-    ...lgsSayfalari(baglam),
+    ...(LGS_YAYINDA ? lgsSayfalari(baglam) : []),
     ...(COCUK_YAYINDA ? cocukSayfalari(baglam) : []),
   ];
 
@@ -1462,6 +1492,18 @@ ${yazilar
   const TASINAN = { 'lgs/en-onemli-25-kelime': '/lgs/ornek-kelimeler/' };
   // Cocuk kapaliyken eski /cocuk/ adresleri bos kalmasin (4 Kasim).
   if (!COCUK_YAYINDA) TASINAN.cocuk = '/';
+  /*
+    LGS kapali (21 Ara): /lgs/ ve alt sayfalari ana sayfaya, LGS yazilari /blog/'a.
+    Adres listesi LGS uretecinden aliniyor (sayfalar yazilmadan); kopyaladigi
+    gorseller siliniyor.
+  */
+  if (!LGS_YAYINDA) {
+    for (const s of lgsSayfalari(baglam)) TASINAN[s.yol.replace(/^\/|\/$/g, '')] = '/';
+    fs.rmSync(path.join(hedef, 'varliklar/lgs'), { recursive: true, force: true });
+    for (const k of gizliYazilar) TASINAN[`blog/${k}`] = '/blog/';
+    delete TASINAN['lgs/en-onemli-25-kelime'];
+    TASINAN['lgs/en-onemli-25-kelime'] = '/';
+  }
   for (const [eski, yeni] of Object.entries(TASINAN)) {
     yaz(hedef, `${eski}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Taşındı</title><link rel="canonical" href="${ALAN}${yeni}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${yeni}"></head><body><p><a href="${yeni}">Sayfa taşındı: ${yeni}</a></p></body></html>`);
   }
