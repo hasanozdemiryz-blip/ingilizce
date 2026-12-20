@@ -2583,6 +2583,18 @@ PDF `content/kitap.json`'a geçince ikisi aynı fonksiyondan seçmeli. (c) Okunu
 (d) Alıştırma ekranı eski Runner (renkleri kitaba çevrildi, düzeni eski). (e) Kelime sırası geçici.
 **Sonra:** büyük ekran/yazdırma PDF'i EN SON; sesli kart anlatımı (kredi onayı bekliyor).
 
+**HASAN'IN NOTLARI (21 Ara, kapanışta; ayrıntılı bakacak, YAPILMADI):**
+1. Satış sayfasında "Bir sayfa böyle görünüyor" (4 örnek sayfa) yerine **tanıtım videosu** konacak (önerisi).
+2. **PDF nereden indiriliyor?** Teslim akışı belli değil: ödeme (Shopier) → isme özel PDF (`cikar.sh "Ad"`, şu an elle)
+   + erişim kodu kişiye nasıl ulaşacak (e-posta eki / indirme bağlantısı / uygulamada "Kitabım" indirme düğmesi?). Karar verilecek.
+3. **Tasarımda ufak değişiklikler olabilir** (uygulama + satış sayfası); Hasan yarın ayrıntılı bakacak.
+4. **Kullanıcı hesabı ayarları yine görünsün:** kitap uygulamasında "Hesabım" şu an yalnız kod durumu + Çıkış.
+   Eski uygulamadaki profil/ayarlar (ad, şifre, ses, hesap silme vb.) kitap görünümünde gelmeli.
+5. **Sitenin üst menüsü kitaba göre değişecek:** "Hemen başla" (eski uygulamaya `?basla=1` gidiyor), "Giriş yap",
+   menü bağlantıları (Nasıl çalışıyor?, Kelimeler, Blog, SSS, İletişim) ve alt bilgi. Hemen başla → "Kitabı al" ya da
+   "Bölüm 1'i dene"? Kısa bağlantı `hafizada.com/basla` (bio) da kitaba göre. Önce bakılacak, sonra yapılacak.
+6. Ana sayfada kaydırmalı örnek sayfalar: içine sinmedi, sonra.
+
 
 ### 14 Ara: Tanıtım ana sayfası YENİLENDİ (Hasan onayı; YAYINDA)
 - **İlk ekran:** başlık + kayan afiş (4 slayt: çağrışım/yelpaze kartlar towel·branch·crack, 8 aşama ikonu,
