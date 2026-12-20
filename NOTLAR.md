@@ -2542,6 +2542,45 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
+**Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
+Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
+- **Uygulama = kitap modu** (`src/kitap/`, `KITAP_MODU`; varsayılan AÇIK, `VITE_KITAP=0` eski uygulama — derlemede
+  kitap kodu hiç girmiyor). Görünüm PDF'teki gibi: Poppins, lacivert/sarı/kırmızı, beyaz zemin (`kitap.css`).
+  Ekranlar: Ana (Bugün kutusu + "Önce hatırla", Bilemediklerim, 117 bölüm listesi; 3 bölümde bir Hatırla satırı),
+  Bölüm (12 kart PDF düzeninde + okunuş, "Bölümün seslerini dinle" hepsini sırayla çalar, 4 alıştırma, n/4 sayaç,
+  Çalıştım/Geri al, önceki/sonraki), Alıştırma (eski Runner, sabit adım 1/3/5/6, sonuç + bilemediklerin),
+  Hatırla (9 kart, "Anlamını gör", Bildim/Bilemedim, isteğe bağlı "Bilemediklerini çalış"), Bilemediklerim, Kod.
+  Bilgisayarda 2 sütun. Durum `AppState.kitap` → mevcut senkronla sunucuya gidiyor (test hesabında doğrulandı).
+- **Adres:** `hafizada.com/ingilizce/?k=<n>` (bölüm), `?h=<n>` (hatırla), `?s=kod`. Yol (/kitap/3) DEĞİL: Pages'te
+  yönlendirme yok, ilk ziyarette 404 olurdu. PDF bağlantıları bu adresle yapılacak.
+- **Kod sistemi (Supabase'e UYGULANDI, 21 Ara, Hasan onayı):** `kitap_kod` (istemci okuyamaz), `kitap_erisim`
+  (kendi satırı), `kod_kullan(girilen)` RPC. Kod üret: `node tools/kod-uret.mjs 50` → `kodlar/<tarih>-genel.csv/.sql`
+  (gitignore'da); SQL'i Supabase SQL editöründe çalıştır, CSV'den Shopier siparişine elle gönder.
+  Kodsuz kişi yalnız Bölüm 1. Eski üyeler de kod alır.
+- **Test hesabı:** kitap-test@hafizada.com (e-postası onaylı, SQL ile açıldı; şifre depoda yok, Hasan'a söylendi).
+  Test kodları HFZTEST2026 (kullanıldı, test hesabına bağlı), HFZTEST2027 (boş). Yayından önce SİLİNECEK:
+  `delete from kitap_erisim where kod like 'HFZTEST%'; delete from kitap_kod where kod like 'HFZTEST%';` + kullanıcı.
+- **Site ana sayfası = kitap satış sayfası** (`site/sayfalar/kitap.html`, `SITE_KITAP=0` eski). Kapak, 4 örnek sayfa
+  (Bölüm 1 PDF'inden kesildi, isim şeridi YOK, `site/medya/kitap/`), 5 adım, online + takip, fiyat kartı (199 TL ilk 100),
+  "LGS ayrı hazırlanıyor", yeni SSS. Shopier bağlantısı: `KITAP_AL="https://..." npm run site -- ...`; boşsa "#satin-al".
+  Önizleme yalnız geçici klasöre üretildi; site deposuna dokunulmadı.
+- **Testler:** 318 + kitap testleri geçiyor (`npx vitest run` PowerShell'den; Git Bash'te "reading 'config'" hatası
+  verir — sebep yol harfi C:/ vs c:\, kod değil). `tsc` temiz.
+
+**ÇIKIŞ GÜNÜ LİSTESİ (sırayla):**
+1. Test kodları/hesabı sil (yukarıda). 2. Gerçek kodlar: `tools/kod-uret.mjs`. 3. Shopier ürünü + bağlantı.
+4. PDF bağlantıları `?k=<n>` ile, `content/kitap.json` sırasıyla üret (şu an PDF `C` sabitinden okuyor — çevrilecek).
+5. `kitap` → `main` birleştir (uygulama otomatik yayın). 6. Site: `KITAP_AL=... npm run site -- ../hasanozdemiryz-blip.github.io`, commit+push.
+7. Bio, sabit video, öne çıkanlar kitaba. 8. Depoyu gizli yap.
+**Çıkıştan önce karar bekleyenler:** (a) Blog ve /lgs/ sayfalarında "ücretsiz/reklamsız" ve LGS uygulaması vaadi
+var (blog 18 yazı, /lgs/ SSS "Ücretli mi? Hayır", İngilizce ana sayfa /en/ eski) — kitap modunda LGS yok; bu sayfalar
+ne olacak? (b) Hatırla kelimeleri: uygulama Bölüm 1'den pillow, carrot, advice seçiyor; PDF örneği dirt, pillow, carrot.
+PDF `content/kitap.json`'a geçince ikisi aynı fonksiyondan seçmeli. (c) Okunuş ~400 kelimede var, eksikte satır gizli.
+(d) Alıştırma ekranı eski Runner (renkleri kitaba çevrildi, düzeni eski). (e) Kelime sırası geçici.
+**Sonra:** büyük ekran/yazdırma PDF'i EN SON; sesli kart anlatımı (kredi onayı bekliyor).
+
+
 ### 14 Ara: Tanıtım ana sayfası YENİLENDİ (Hasan onayı; YAYINDA)
 - **İlk ekran:** başlık + kayan afiş (4 slayt: çağrışım/yelpaze kartlar towel·branch·crack, 8 aşama ikonu,
   "Hatalarını düzelt" dwan→dawn, "Günde 10 kelime" otobüs sahnesi) + Hemen başla (slaytların dışında).
