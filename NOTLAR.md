@@ -2822,6 +2822,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   **Kapak SEÇİLDİ (Hasan): beyinli, kapak-1.** `instagram/kitap/kapak/` (git'te DEĞİL, yalnız bu makinede); .html düzenlenir, .pdf 160x240 mm + 3 mm taşma, RGB. Magnific bakiye 225.175.
   Örnek sayfalar: `instagram/kitap/ornek/ornek.pdf` (15 sayfa; 40 kelime, test, cevaplar). Üretim: `bash cikar.sh "Ad Soyad"`.
   **Düzen (Hasan): sayfada 4 kelime, görsel büyük, anlam KIRMIZI, çağrışım SARI**; altta alıcının adı. Tamamı yaklaşık 440 sayfa (40 kelimede 2 sayfa test). Eski 8'li düzen `ornek-8li.*`.
+  Test sayfaları "yaz" değil **"söyle"** (Hasan): PDF'te yazılmıyor; cevaplar hemen arkada, "Cevapları gör" düğmesi oraya atlıyor. Konuşuluyor (karar YOK): "Online çöz" düğmesi; kitap tutarsa ücretsiz Genel'in kelime sayısını azaltmak.
   "Dinle" düğmesi sitedeki hazır sesi açıyor (hafizada.com/ingilizce/ses/k/<id>.mp3). Konuşuluyor: Reels'teki gibi Türkçe anlatım (Serkan; kelime başı yaklaşık 18 kredi, hepsi yaklaşık 25.000) ve PDF yerine/yanında web bağlantısı.
   Tamamı için eksik: LGS'den gelen yaklaşık 1.000 kelimenin okunuşu yok (yazılacak); resmi cümlesini tutmayan kartlar taranacak (ör. stretch: cümle streç film, resim gerinen kedi).
   Açık: fiyat (99 ya da 149 TL), vergi/fatura (mali müşavir), bandrol + ISBN (yalnız basılı), baskı fiyatı. Bandrolsüz basılı satış YOK.
