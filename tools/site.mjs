@@ -215,7 +215,7 @@ const HREFLANG = [
  * Sik sorulan sorular. Ana sayfada acilir liste, ayni metin Google'a
  * FAQPage yapisal verisi olarak da gidiyor — iki kopya ayrismasin diye tek yer.
  */
-const SSS = [
+const SSS_ESKI = [
   [
     'Hafızada İngilizce nedir?',
     'Görselleştirilmiş hafıza tekniğiyle İngilizce kelime öğreten ücretsiz bir online eğitim platformu. Her kelimeyi sesiyle ya da yazılışıyla bir Türkçe kelimeye ve tek bir sahneye bağlıyorsun; ezberlemiyorsun.',
@@ -252,6 +252,53 @@ const SSS = [
 ];
 
 /** SSS'nin Ingilizcesi — sira ve kapsam ayni. */
+/*
+  KITAP (21 Ara, Hasan): ana sayfa kitap satis sayfasi (site/sayfalar/kitap.html).
+  SITE_KITAP=0 ile eski ana sayfa uretilir. Satis gunu Shopier baglantisi
+  KITAP_AL'a yazilir; bos kalirsa dugme sayfadaki "Kitabi al" bolumune iner.
+*/
+const KITAP_SITE = process.env.SITE_KITAP !== '0';
+const KITAP_AL = process.env.KITAP_AL || '#satin-al';
+const SSS_KITAP = [
+  [
+    'Kitap nedir?',
+    'Telefonda okunmak için hazırlanmış bir PDF: hafıza teknikleri ve görsellerle 1.400 İngilizce kelime. Her kelimede büyük bir resim, okunuşu, anlamı ve kelimeyi bildiğin bir Türkçe kelimeye bağlayan kısa bir cümle var. Bölümler 12 kelimelik.',
+  ],
+  [
+    'Çağrışım ne demek?',
+    'İngilizce kelimenin aklına getirdiği Türkçe kelime. Örnek: dirt (kir) kulağa “dert” gibi geliyor, cümlesi “Kir dert oldu.” Kitapta sarı İngilizcesini hatırlatır, kırmızı anlamıdır.',
+  ],
+  [
+    'Kitap bana nasıl gelir?',
+    'Ödemeden sonra senin adına hazırlanan PDF ve online erişim kodun sana gönderilir.',
+  ],
+  [
+    'Online kısım ne işe yarıyor? Zorunlu mu?',
+    'Zorunlu değil. Her bölümün online sayfasında kelimelerin sesleri, 4 alıştırma (eşleştirme, ters seçmeli, yazma, dinleme), çalıştığın bölümler ve bilemediğin kelimeler var. İstersen yalnız kitaptan, istersen yalnız online çalışırsın.',
+  ],
+  [
+    'Erişim kodu nasıl çalışır?',
+    'Kod tek kullanımlık. Uygulamada hesabınla girip kodu yazarsın; kitap o hesaba süresiz bağlanır. Aynı hesapla başka cihazdan da açılır.',
+  ],
+  [
+    'Satın almadan önce deneyebilir miyim?',
+    'Evet. Bölüm 1 online olarak herkese açık: 12 kelime, sesleri ve 4 alıştırma.',
+  ],
+  [
+    'Tablette ya da bilgisayarda okunur mu?',
+    'Kitap telefon ekranına göre tasarlandı; tablette de rahat okunur. Online sayfalar telefonda da bilgisayarda da açılır.',
+  ],
+  [
+    'İade var mı?',
+    'Ödeme Shopier ile yapılır; iade Shopier’in koşullarına göre işler.',
+  ],
+  [
+    'LGS kelimeleri de var mı?',
+    'Bu kitap günlük İngilizce için. LGS kelime kitabı ayrı olarak hazırlanıyor.',
+  ],
+];
+const SSS = KITAP_SITE ? SSS_KITAP : SSS_ESKI;
+
 const SSS_EN = [
   [
     'What is Hafızada İngilizce?',
@@ -646,6 +693,10 @@ async function derle(hedef) {
   fs.copyFileSync(path.join(KOK, 'brand/logo-isaret.svg'), path.join(hedef, 'varliklar/logo.svg'));
   // Ana sayfa "Nasil calisiyor?" sessiz dongu (instagram/varliklar/nasil-kullanilir/yap.mjs, 12 Ara)
   for (const f of ['nasil-dongu.mp4', 'nasil-dongu.webp']) fs.copyFileSync(path.join(KOK, 'site/medya', f), path.join(hedef, 'varliklar', f));
+  // Kitap satis sayfasi: ornek sayfalar + Poppins (21 Ara)
+  fs.mkdirSync(path.join(hedef, 'varliklar/kitap'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(KOK, 'site/medya/kitap'))) fs.copyFileSync(path.join(KOK, 'site/medya/kitap', f), path.join(hedef, 'varliklar/kitap', f));
+  for (const w of [400, 600, 800, 900]) fs.copyFileSync(path.join(KOK, `public/fonts/poppins-${w}.woff`), path.join(hedef, `varliklar/kitap/poppins-${w}.woff`));
   fs.copyFileSync(
     path.join(KOK, 'brand/logo-isaret-koyu.svg'),
     path.join(hedef, 'varliklar/logo-koyu.svg'),
@@ -907,7 +958,9 @@ async function derle(hedef) {
       ...cizimler,
     };
     // Kaynaktaki bas yorum (bakim notu) ciktiya gitmesin.
-    let govde = oku(en ? 'sayfalar/anasayfa.en.html' : 'sayfalar/anasayfa.html').replace(/^<!--[\s\S]*?-->\r?\n/, '');
+    const kaynak = en ? 'sayfalar/anasayfa.en.html' : KITAP_SITE ? 'sayfalar/kitap.html' : 'sayfalar/anasayfa.html';
+    yerine.KITAP_AL = KITAP_AL;
+    let govde = oku(kaynak).replace(/^<!--[\s\S]*?-->\r?\n/, '');
     for (const [k, d] of Object.entries(yerine)) govde = govde.split(`__${k}__`).join(d);
     return govde;
   };
@@ -1228,9 +1281,10 @@ ${yazilar
   const sayfalar = [
     {
       yol: '/',
-      baslik: 'Hafızada — Hafıza Teknikleriyle İngilizce Kelime Öğren',
-      aciklama:
-        'Hafıza teknikleriyle İngilizce kelime öğren: her kelime bir Türkçe çağrışıma, tek bir resme ve doğru okunuşuna bağlı. Genel İngilizce ve LGS. Ücretsiz.',
+      baslik: KITAP_SITE ? 'Hafıza Teknikleri ve Görsellerle 1.400 İngilizce Kelime · Hafızada' : 'Hafızada — Hafıza Teknikleriyle İngilizce Kelime Öğren',
+      aciklama: KITAP_SITE
+        ? 'Telefonda okunan resimli kelime kitabı: 1.400 İngilizce kelime, her biri bir resme ve bir Türkçe çağrışıma bağlı. Sesler ve online alıştırmalar yanında. Bölüm 1 ücretsiz.'
+        : 'Hafıza teknikleriyle İngilizce kelime öğren: her kelime bir Türkçe çağrışıma, tek bir resme ve doğru okunuşuna bağlı. Genel İngilizce ve LGS. Ücretsiz.',
       ogTur: 'website',
       icerik: anaGovde,
       script: anaJs + formJs,

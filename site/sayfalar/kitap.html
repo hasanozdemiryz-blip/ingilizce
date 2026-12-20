@@ -1,0 +1,162 @@
+<!--
+  21 Ara (Hasan): ana sayfa = KITAP SATIS SAYFASI. Eski ana sayfa
+  (anasayfa.html) duruyor; SITE_KITAP=0 ile o uretilir. Gorunum PDF'teki gibi:
+  Poppins, lacivert / sari / kirmizi, beyaz zemin. Ornek sayfalar
+  site/medya/kitap/ (Bolum 1 PDF'inden kesildi, isim seridi yok).
+  Vaat kurali (instagram/CLAUDE.md): uygulamada olmayan sey yazilmaz;
+  "tekrar" ve "unutmazsin" vaadi yok, "≈" yok.
+-->
+<style>
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/varliklar/kitap/poppins-400.woff') format('woff'); }
+@font-face { font-family: 'Poppins'; font-weight: 600 700; font-display: swap; src: url('/varliklar/kitap/poppins-600.woff') format('woff'); }
+@font-face { font-family: 'Poppins'; font-weight: 800; font-display: swap; src: url('/varliklar/kitap/poppins-800.woff') format('woff'); }
+@font-face { font-family: 'Poppins'; font-weight: 900; font-display: swap; src: url('/varliklar/kitap/poppins-900.woff') format('woff'); }
+.kt { --l: #1b2744; --s: #ffce3a; --sa: #fff0b8; --k: #c8281e; --g: #5d6880; --z: #f4f6fa; font-family: 'Poppins', system-ui, sans-serif; color: var(--l); background: #fff; }
+.kt h1, .kt h2, .kt h3 { font-family: 'Poppins', system-ui, sans-serif; letter-spacing: -0.02em; }
+.kt .kap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.kt-bas { background: var(--l); color: #fff; padding: 2.5rem 0 3rem; }
+.kt-bas .kap { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 860px) { .kt-bas .kap { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; } }
+.kt-ust { color: var(--s); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; }
+.kt-bas h1 { font-weight: 900; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; margin: 0.5rem 0 0; color: #fff; }
+.kt-bas h1 b { color: var(--s); }
+.kt-bas p.giris { font-size: 1.15rem; line-height: 1.5; margin-top: 1rem; opacity: 0.92; max-width: 34rem; }
+.kt-fiyat { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.kt-fiyat b { font-weight: 900; font-size: 2.6rem; color: var(--s); line-height: 1; }
+.kt-fiyat span { font-weight: 600; opacity: 0.85; }
+.kt-dugmeler { display: grid; gap: 0.7rem; margin-top: 1.4rem; max-width: 26rem; }
+.kt-d { display: flex; align-items: center; justify-content: center; border-radius: 999px; padding: 1rem 1.4rem; font-weight: 800; font-size: 1.15rem; text-decoration: none; text-align: center; transition: transform 0.1s; }
+.kt-d:active { transform: scale(0.98); }
+.kt-d.sari { background: var(--s); color: var(--l); }
+.kt-d.cizgi { border: 2px solid var(--s); color: var(--s); }
+.kt-d.koyu { background: var(--l); color: #fff; }
+.kt-d.cizgi-koyu { border: 2px solid var(--l); color: var(--l); }
+.kt-kapak { height: auto; justify-self: center; width: min(72%, 22rem); border-radius: 1.4rem; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
+.kt-not { font-size: 0.9rem; opacity: 0.75; margin-top: 0.8rem; }
+.kt-bol { padding: 3.5rem 0; }
+.kt-bol.gri { background: var(--z); }
+.kt-bol h2 { font-weight: 800; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0; }
+.kt-bol p.alt { font-size: 1.12rem; line-height: 1.5; color: var(--g); margin-top: 0.6rem; max-width: 40rem; }
+.kt-sayfalar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+@media (min-width: 860px) { .kt-sayfalar { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; } }
+.kt-sayfalar figure { margin: 0; }
+.kt-sayfalar img { width: 100%; height: auto; display: block; border-radius: 1rem; box-shadow: 0 10px 30px -12px rgba(27,39,68,0.35); background: #fff; }
+.kt-sayfalar figcaption { font-weight: 600; font-size: 0.95rem; margin-top: 0.6rem; color: var(--g); }
+.kt-anahtar { margin-top: 1.4rem; font-weight: 600; font-size: 1.1rem; }
+.kt-anahtar mark { background: #ffdd70; color: inherit; border-radius: 0.25rem; padding: 0 0.25rem; }
+.kt-anahtar em { color: var(--k); font-style: normal; font-weight: 800; }
+.kt-adimlar { display: grid; gap: 0.8rem; margin-top: 2rem; }
+@media (min-width: 860px) { .kt-adimlar { grid-template-columns: repeat(5, 1fr); } }
+.kt-adim { border-radius: 1.2rem; padding: 1.2rem 1.2rem 1.3rem; background: var(--sa); }
+.kt-adim:nth-child(2) { background: var(--l); color: #fff; }
+.kt-adim:nth-child(3) { background: var(--s); }
+.kt-adim:nth-child(4) { background: #dff3e8; }
+.kt-adim:nth-child(5) { background: var(--z); border: 2px solid #e3e7ef; }
+.kt-adim h3 { font-weight: 800; font-size: 1.5rem; margin: 0; }
+.kt-adim p { margin: 0.3rem 0 0; line-height: 1.4; }
+.kt-iki { display: grid; gap: 2rem; align-items: center; margin-top: 2rem; }
+@media (min-width: 860px) { .kt-iki { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.kt-iki img { height: auto; width: min(100%, 20rem); border-radius: 1rem; box-shadow: 0 10px 30px -12px rgba(27,39,68,0.35); justify-self: center; }
+.kt-resimler { display: flex; gap: 1rem; justify-content: center; }
+.kt-resimler img { width: 48%; max-width: 17rem; }
+.kt-liste { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.7rem; }
+.kt-liste li { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 1.08rem; line-height: 1.45; }
+.kt-liste li::before { content: ''; flex: none; width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; border-radius: 999px; background: var(--s) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231b2744' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat; }
+.kt-fiyat-kart { border-radius: 1.6rem; background: var(--l); color: #fff; padding: 2rem 1.6rem; max-width: 34rem; margin: 2rem auto 0; }
+.kt-fiyat-kart .kt-fiyat { margin-top: 0.4rem; }
+.kt-fiyat-kart .kt-liste li { font-size: 1rem; }
+.kt-fiyat-kart .kt-dugmeler { max-width: none; }
+.kt-lgs { text-align: center; margin-top: 1.2rem; color: var(--g); font-weight: 600; }
+.kt .sss { background: #fff; }
+</style>
+
+<div class="kt">
+<section class="kt-bas">
+  <div class="kap">
+    <div>
+      <p class="kt-ust">Hafıza teknikleri ve görsellerle</p>
+      <h1><b>1.400</b> İngilizce kelime</h1>
+      <p class="giris">Telefonunda açılan resimli bir kelime kitabı. Her kelime bir resme ve bildiğin bir Türkçe kelimeye bağlı. Bölüm bölüm, 12'şer kelime; sesleri ve online alıştırmaları yanında.</p>
+      <div class="kt-fiyat"><b>199 TL</b><span>Tanıtım fiyatı · ilk 100 kişiye</span></div>
+      <div class="kt-dugmeler">
+        <a class="kt-d sari" href="__KITAP_AL__">Kitabı al</a>
+        <a class="kt-d cizgi" href="/ingilizce/?k=1" data-basla>Bölüm 1'i ücretsiz dene</a>
+      </div>
+      <p class="kt-not">PDF, senin adına hazırlanır. Ödeme Shopier ile.</p>
+    </div>
+    <img class="kt-kapak" src="/varliklar/kitap/kapak.webp" width="560" height="1108" alt="Kitabın kapağı: Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime">
+  </div>
+</section>
+
+<section class="kt-bol">
+  <div class="kap">
+    <h2>Bir sayfa böyle görünüyor</h2>
+    <p class="alt">Büyük resim, kelime, okunuşu ve anlamı. Altında kelimeyi bir Türkçe kelimeye bağlayan kısa bir cümle.</p>
+    <p class="kt-anahtar"><mark>Sarı</mark> İngilizcesini hatırlatır, <em>kırmızı</em> anlamıdır.</p>
+    <div class="kt-sayfalar">
+      <figure><img src="/varliklar/kitap/kelime-1.webp" width="560" height="1057" loading="lazy" alt="Örnek sayfa: dirt (kir) ve pillow (yastık)"><figcaption>Kelime sayfası</figcaption></figure>
+      <figure><img src="/varliklar/kitap/kelime-2.webp" width="560" height="1057" loading="lazy" alt="Örnek sayfa: succeed (başarmak) ve excuse (bahane)"><figcaption>Her sayfada 2 kelime</figcaption></figure>
+      <figure><img src="/varliklar/kitap/dene.webp" width="560" height="1057" loading="lazy" alt="Kendini dene sayfası: resme bak, İngilizcesini söyle"><figcaption>Bölüm sonunda kendini dene</figcaption></figure>
+      <figure><img src="/varliklar/kitap/hatirla.webp" width="560" height="1057" loading="lazy" alt="Hatırla sayfası: eski bölümlerden 9 kelime"><figcaption>3 bölümde bir Hatırla</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="kt-bol gri" id="yontem">
+  <div class="kap">
+    <h2>Nasıl çalışılır?</h2>
+    <p class="alt">Her bölüm aynı beş adım. 12 kelime, kısa ve net.</p>
+    <div class="kt-adimlar">
+      <div class="kt-adim"><h3>Bak</h3><p>Resme ve cümleye bak.</p></div>
+      <div class="kt-adim"><h3>Dinle</h3><p>Bölümün seslerini aç, sen de söyle.</p></div>
+      <div class="kt-adim"><h3>Kapat</h3><p>Anlamını kapat, hatırla.</p></div>
+      <div class="kt-adim"><h3>Dene</h3><p>Bölüm sonunda kendini dene.</p></div>
+      <div class="kt-adim"><h3>Hatırla</h3><p>3 bölümde bir, 9 eski kelime.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="kt-bol">
+  <div class="kap kt-iki">
+    <div>
+      <h2>Online alıştırma ve takip</h2>
+      <p class="alt">Kitapla gelen kodla her bölümün online sayfası açılır. Hepsi isteğe bağlı; istediğini yaparsın.</p>
+      <ul class="kt-liste">
+        <li>Her bölümde 4 alıştırma: eşleştirme, ters seçmeli, yazma, dinleme</li>
+        <li>Kelimelerin sesleri, tek düğmeyle hepsi arka arkaya</li>
+        <li>Hangi bölümdesin, bugün ne var, kaç alıştırma yaptın</li>
+        <li>Bilemediklerim: yanlış yaptığın kelimeler tek listede</li>
+        <li>Kod hesabına bağlanır; telefonda da bilgisayarda da açılır</li>
+      </ul>
+    </div>
+    <div class="kt-resimler">
+      <img src="/varliklar/kitap/online.webp" width="560" height="1057" loading="lazy" alt="Online alıştırmalar sayfası">
+      <img src="/varliklar/kitap/takip.webp" width="560" height="1057" loading="lazy" alt="İlerlemeni takip et sayfası">
+    </div>
+  </div>
+</section>
+
+<section class="kt-bol gri" id="satin-al">
+  <div class="kap">
+    <h2 style="text-align:center">Kitabı al</h2>
+    <div class="kt-fiyat-kart">
+      <p class="kt-ust">Tanıtım fiyatı · ilk 100 kişiye</p>
+      <div class="kt-fiyat"><b>199 TL</b></div>
+      <ul class="kt-liste">
+        <li>1.400 kelimelik PDF, telefon için; senin adına hazırlanır</li>
+        <li>Her kelimede resim, okunuş ve Türkçe çağrışım</li>
+        <li>Online alıştırmalar ve takip için erişim kodu, süresiz</li>
+        <li>Bölüm sonu testleri ve Hatırla sayfaları</li>
+      </ul>
+      <div class="kt-dugmeler">
+        <a class="kt-d sari" href="__KITAP_AL__">Shopier ile satın al</a>
+        <a class="kt-d cizgi" href="/ingilizce/?k=1" data-basla>Önce Bölüm 1'i dene</a>
+      </div>
+    </div>
+    <p class="kt-lgs">LGS kelime kitabı ayrı olarak hazırlanıyor.</p>
+  </div>
+</section>
+
+__SSS__
+__ILETISIM__
+</div>
