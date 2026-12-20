@@ -2819,7 +2819,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
 - **KARUSEL (20 Ara, Hasan onayı): haftada 3, Salı/Perşembe/Cumartesi 16:30** (Ocak beklenmedi). Business Suite'ten planlandı, hepsi "Gönderin planlandı" dedi ve listede görüldü:
   20 Ara doğal · 22 Ara do-does-did (cevaplar açıklamada) · 24 Ara yurt dışı · 29 Ara sağlık · 2 Oca -ill · 5 Oca kedi.
-  **BEKLEYEN, Hasan'ın onayı lazım: 26 Ara meslek + 31 Ara duygular (I'm).** İkisinde hata vardı, `icerik.json`'da düzeltilip yeniden üretildi (kredi yok): meslekte he/she çizime uydu;
+  26 Ara meslek + 31 Ara duygular (I'm) da Hasan onayıyla planlandı, 8 karuselin hepsi listede. Bu ikisinde hata vardı, `icerik.json`'da düzeltilip yeniden üretildi (kredi yok): meslekte he/she çizime uydu;
   duygularda doğru olan "I am ill" yanlış diye çiziliydi → "I am patient" oldu. Eskileri `instagram/ham/eski-karusel-20-aralik/`.
   2 Ocak civarı bak: kaydetme/görüntüleme; üçüncü karusel zayıfsa 2'ye in. 5 Ocak'tan sonrası için yeni karusel üretilecek.
 - **PLANLI İÇERİK (20 Ara):** Instagram Reels + Story 29 Ara'ya kadar tam, 30 Ara'dan sonrası BOŞ, yeni Reels üretilmedi. YouTube 27 Ara'ya kadar; plan.json'da 66 hazır video bekliyor.
