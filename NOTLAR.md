@@ -2823,6 +2823,10 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   Örnek sayfalar: `instagram/kitap/ornek/ornek.pdf` (15 sayfa; 40 kelime, test, cevaplar). Üretim: `bash cikar.sh "Ad Soyad"`.
   **Düzen (Hasan): sayfada 4 kelime, görsel büyük, anlam KIRMIZI, çağrışım SARI**; altta alıcının adı. Tamamı yaklaşık 440 sayfa (40 kelimede 2 sayfa test). Eski 8'li düzen `ornek-8li.*`.
   Test sayfaları "yaz" değil **"söyle"** (Hasan): PDF'te yazılmıyor; cevaplar hemen arkada, "Cevapları gör" düğmesi oraya atlıyor. Konuşuluyor (karar YOK): "Online çöz" düğmesi; kitap tutarsa ücretsiz Genel'in kelime sayısını azaltmak.
+  **BÖLÜM DÜZENİ (Hasan, 20 Ara; ÜRETİLMEDİ, yaparken unutma):** bölüm başı **12 kelime** = 3 sayfa kelime + 1 sayfa "Kendini dene" (YALNIZ o bölümün 12 kelimesi; eski kelime karıştırılmaz, kafa karıştırıyor). Tekrar AYRI sayfada verilir.
+  Kitabın başında iki ayrı sayfa: "Nasıl çalışılır?" ve "Aralıklı tekrar". **İkisi de az yazı, net, dikkat çekici, büyük tasarım**; şimdiki "Nasıl çalışılır" sayfası uzun, yeniden yapılacak.
+  Öneri (Hasan onayı bekliyor): her bölümün açılış sayfasında 1, 3 ve 7 bölüm öncesinin "Kendini dene"sine atlayan üç büyük düğme. Toplam yaklaşık 117 bölüm, 600 sayfa.
+  Ses: bölüm başına TEK dinleme sayfası (kelimenin "Dinle"si o sayfada o kelimeyi açar). Öneri aşamasında: üyelik = kitabı almak (tek kullanımlık kod, 1 yıl), üye olmayana 300 kelime, öğrenci sayfası; LGS ve eski üyeler aynen. Satıştan önce mali müşavir (özelge 24.02.2026: kendi kitabını internetten satan GVK 18'den yararlanabilir; üyelik ve KDV belirsiz).
   "Dinle" düğmesi sitedeki hazır sesi açıyor (hafizada.com/ingilizce/ses/k/<id>.mp3). Konuşuluyor: Reels'teki gibi Türkçe anlatım (Serkan; kelime başı yaklaşık 18 kredi, hepsi yaklaşık 25.000) ve PDF yerine/yanında web bağlantısı.
   Tamamı için eksik: LGS'den gelen yaklaşık 1.000 kelimenin okunuşu yok (yazılacak); resmi cümlesini tutmayan kartlar taranacak (ör. stretch: cümle streç film, resim gerinen kedi).
   Açık: fiyat (99 ya da 149 TL), vergi/fatura (mali müşavir), bandrol + ISBN (yalnız basılı), baskı fiyatı. Bandrolsüz basılı satış YOK.
