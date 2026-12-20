@@ -2827,7 +2827,8 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
     referee/toss 1.684 erişim/47 takip; freeze/frost 1.236/12 (19 saatte); Kışın kalıbı 1.419/14, 24 paylaşım, 26 kaydetme (en iyi kalıp); Maçta 1.232/6; Bahçede 367/3.
   - **Karusel (12 hata):** 1.654 görüntüleme, 741 kişi, %90 takipçi, 19 kaydetme, 14 beğeni, 2 paylaşım, 1 takip, 0 link.
   - **Reklam BİTTİ:** 699,63 TL, 795 profil ziyareti (0,88 TL), erişim 11.268. Reklamdan gelen takip okunamadı (14 Ara'da 356). Meta hesap doğrulaması istiyor; yeni reklamdan önce yapılmalı.
-  - **YouTube (herkese açık sayfa):** 49 abone (14 Ara 12), 17 video, toplam ~14.700 görüntüleme; çağrışımlar 1–1,2 B, kalıplar 155–1,2 B. Studio bu Chrome'daki hesapta açılmıyor (kanal başka hesapta).
+  - **YouTube (Studio, Hasan kanal hesabını açtı):** 49 abone (14 Ara 12), 14,9 B görüntüleme, 31 saat izlenme, 3,8 B kişi; son 48 saat 3.484. %96 Shorts akışı, izlemeye devam %32,6 / geçen %67,4, %99 yeni izleyici.
+    Çağrışımlar 0,8–1,2 B; kalıplar 155–1,2 B. Yaş 13–17 %35, 25–44 %50; Türkiye %72, Azerbaycan %8.
   - **Google 21 Kas–18 Ara:** 2 tıklama, 113 gösterim; günlük gösterim yükseliyor (18 Ara 28).
 - **DURUM KONTROLÜ 17 Ara 22:30 (yalnız okundu, hiçbir şey değiştirilmedi):**
   - **Uygulama 15–17 Ara:** 16 cihaz, 16'sı derse başladı, 6'sı bitirdi (%38; 11–14 Ara 22→5, Kasım reklamı 147→9). 2 cihaz 2. dersi de bitirdi.
