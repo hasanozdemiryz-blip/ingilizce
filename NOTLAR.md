@@ -2820,8 +2820,9 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - **KİTAP/PDF FİKRİ (20 Ara, konuşuluyor):** önce Shopier'den alıcının adı basılı PDF, tutarsa basılı kitap. Başlık (Hasan): "Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime"; "1.400 çağrışım" DENMEZ.
   Genel'de 1.403 resimli kelime, yaklaşık 600'ünde ses/yazılış çağrışımı (hook), kalanında resim + akılda kalan cümle. Kapakta örnek kelime/çizimi yok, zemin lacivert (Hasan).
   **Kapak SEÇİLDİ (Hasan): beyinli, kapak-1.** `instagram/kitap/kapak/` (git'te DEĞİL, yalnız bu makinede); .html düzenlenir, .pdf 160x240 mm + 3 mm taşma, RGB. Magnific bakiye 225.175.
-  Örnek sayfalar hazır, Hasan'ın görüşü bekleniyor: `instagram/kitap/ornek/ornek.pdf` (10 sayfa: kapak, nasıl çalışılır, 40 kelime, 2 test, cevaplar). Üretim: `bash cikar.sh "Ad Soyad"`.
-  Düzen: sayfada 8 kelime, 40 kelimede 2 sayfa test, altta alıcının adı. Kitabın tamamı bu düzenle yaklaşık 270 sayfa.
+  Örnek sayfalar: `instagram/kitap/ornek/ornek.pdf` (15 sayfa; 40 kelime, test, cevaplar). Üretim: `bash cikar.sh "Ad Soyad"`.
+  **Düzen (Hasan): sayfada 4 kelime, görsel büyük, anlam KIRMIZI, çağrışım SARI**; altta alıcının adı. Tamamı yaklaşık 440 sayfa (40 kelimede 2 sayfa test). Eski 8'li düzen `ornek-8li.*`.
+  "Dinle" düğmesi sitedeki hazır sesi açıyor (hafizada.com/ingilizce/ses/k/<id>.mp3). Konuşuluyor: Reels'teki gibi Türkçe anlatım (Serkan; kelime başı yaklaşık 18 kredi, hepsi yaklaşık 25.000) ve PDF yerine/yanında web bağlantısı.
   Tamamı için eksik: LGS'den gelen yaklaşık 1.000 kelimenin okunuşu yok (yazılacak); resmi cümlesini tutmayan kartlar taranacak (ör. stretch: cümle streç film, resim gerinen kedi).
   Açık: fiyat (99 ya da 149 TL), vergi/fatura (mali müşavir), bandrol + ISBN (yalnız basılı), baskı fiyatı. Bandrolsüz basılı satış YOK.
 - **KARUSEL (20 Ara, Hasan onayı): haftada 3, Salı/Perşembe/Cumartesi 16:30** (Ocak beklenmedi). Business Suite'ten planlandı, hepsi "Gönderin planlandı" dedi ve listede görüldü:
