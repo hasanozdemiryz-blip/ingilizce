@@ -2817,6 +2817,18 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
     Ölçüt: yeni e-posta kayıtlarında onaylanan oranı. Sıradaki konu: ertesi gün geri dönüş.
 
 - **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
+- **DURUM KONTROLÜ 20 Ara 15:30 (yalnız okundu):**
+  - **Mail/hesap:** Supabase ve Resend Hasan'ın Gmail hesabında; mailler `giris@hafizada.com`'dan Resend ile gidiyor. Resend bu ay 4 / 3.000 (günlük sınır 100),
+    hepsi "Delivered". Supabase ücretsiz plan: veritabanı %6, 5 / 50.000 aylık kullanıcı; saatte 30 onay maili sınırı.
+  - **Uygulama 18–20 Ara:** 11 gerçek cihaz, 10 başladı, 1 bitirdi (15–17 Ara 16'da 6; sayılar küçük). 7–20 Ara'da ilk kez gelen 63 cihazdan başka gün dönen 1.
+    Bırakma çoğunlukla eşleştirme ve harf/yazma aşamasında ya da Instagram'dan çıkınca. 17 Ara'dan beri yeni üye yok (kodlu kayıt henüz denenmedi).
+    Yoğun saat: 12:00 ve 20:00–01:00. Clarity 7 gün: 36 kişi, boş tıklama %35, hız 85/100.
+  - **Instagram:** 6.639 takipçi (17 Ara 6.335). 7 gün: 47.334 görüntüleme, %83 takipçi dışı, 954 profil ziyareti, 40 link dokunuşu (%4).
+    referee/toss 1.684 erişim/47 takip; freeze/frost 1.236/12 (19 saatte); Kışın kalıbı 1.419/14, 24 paylaşım, 26 kaydetme (en iyi kalıp); Maçta 1.232/6; Bahçede 367/3.
+  - **Karusel (12 hata):** 1.654 görüntüleme, 741 kişi, %90 takipçi, 19 kaydetme, 14 beğeni, 2 paylaşım, 1 takip, 0 link.
+  - **Reklam BİTTİ:** 699,63 TL, 795 profil ziyareti (0,88 TL), erişim 11.268. Reklamdan gelen takip okunamadı (14 Ara'da 356). Meta hesap doğrulaması istiyor; yeni reklamdan önce yapılmalı.
+  - **YouTube (herkese açık sayfa):** 49 abone (14 Ara 12), 17 video, toplam ~14.700 görüntüleme; çağrışımlar 1–1,2 B, kalıplar 155–1,2 B. Studio bu Chrome'daki hesapta açılmıyor (kanal başka hesapta).
+  - **Google 21 Kas–18 Ara:** 2 tıklama, 113 gösterim; günlük gösterim yükseliyor (18 Ara 28).
 - **DURUM KONTROLÜ 17 Ara 22:30 (yalnız okundu, hiçbir şey değiştirilmedi):**
   - **Uygulama 15–17 Ara:** 16 cihaz, 16'sı derse başladı, 6'sı bitirdi (%38; 11–14 Ara 22→5, Kasım reklamı 147→9). 2 cihaz 2. dersi de bitirdi.
     12–16 Ara'da gelen 44 cihazdan başka bir gün dönen 2 (biri büyük ihtimal Hasan) → asıl açık GERİ DÖNÜŞ.
