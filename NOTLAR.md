@@ -2573,9 +2573,12 @@ Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
 4. PDF bağlantıları `?k=<n>` ile, `content/kitap.json` sırasıyla üret (şu an PDF `C` sabitinden okuyor — çevrilecek).
 5. `kitap` → `main` birleştir (uygulama otomatik yayın). 6. Site: `KITAP_AL=... npm run site -- ../hasanozdemiryz-blip.github.io`, commit+push.
 7. Bio, sabit video, öne çıkanlar kitaba. 8. Depoyu gizli yap.
-**Çıkıştan önce karar bekleyenler:** (a) Blog ve /lgs/ sayfalarında "ücretsiz/reklamsız" ve LGS uygulaması vaadi
-var (blog 18 yazı, /lgs/ SSS "Ücretli mi? Hayır", İngilizce ana sayfa /en/ eski) — kitap modunda LGS yok; bu sayfalar
-ne olacak? (b) Hatırla kelimeleri: uygulama Bölüm 1'den pillow, carrot, advice seçiyor; PDF örneği dirt, pillow, carrot.
+**LGS KALKTI (21 Ara, Hasan):** kitap sitesinde `LGS_YAYINDA` kapalı: 14 /lgs/ sayfası → `/`, 7 LGS yazısı → `/blog/`
+(kaynaklar duruyor), üst Genel|LGS şeridi ve footer LGS bağlantısı yok, kelime sayfasında ünite rozeti yok, genel
+yazılarda "...için: [LGS bağlantısı]" cümlesi derlemede atılıyor, blog kapanış çağrısı "Kitabı incele". `SITE_KITAP=0` eski site aynen.
+**Çıkıştan önce karar bekleyenler:** (a) Genel blog yazıları: "ücretsiz/platform" cümleleri (ör. `aralikli-tekrar-nedir`
+"LGS'ye kadar..." paragrafı, `gunde-10-dakika` "platformda 1.137 kelime" paragrafı, `ucretsiz-...-siteleri` yazısı),
+İngilizce ana sayfa /en/ eski uygulamayı anlatıyor. Ana sayfada kaydırmalı örnek sayfalar fikri: Hasan'ın içine sinmedi, sonra bakılacak. (b) Hatırla kelimeleri: uygulama Bölüm 1'den pillow, carrot, advice seçiyor; PDF örneği dirt, pillow, carrot.
 PDF `content/kitap.json`'a geçince ikisi aynı fonksiyondan seçmeli. (c) Okunuş ~400 kelimede var, eksikte satır gizli.
 (d) Alıştırma ekranı eski Runner (renkleri kitaba çevrildi, düzeni eski). (e) Kelime sırası geçici.
 **Sonra:** büyük ekran/yazdırma PDF'i EN SON; sesli kart anlatımı (kredi onayı bekliyor).
