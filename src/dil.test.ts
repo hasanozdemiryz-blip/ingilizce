@@ -18,7 +18,8 @@ const KOK = join(import.meta.dirname);
 function dosyalar(klasor: string): string[] {
   return readdirSync(klasor).flatMap((ad) => {
     const yol = join(klasor, ad);
-    if (statSync(yol).isDirectory()) return ad === 'dil' ? [] : dosyalar(yol);
+    // kitap/: yalniz Turkce urun (PDF Turkce); Ingilizce arayuz yok (21 Ara)
+    if (statSync(yol).isDirectory()) return ad === 'dil' || ad === 'kitap' ? [] : dosyalar(yol);
     if (!/\.(ts|tsx)$/.test(ad) || /\.test\./.test(ad)) return [];
     // Gelistirme paneli uretime girmiyor (bkz. DevPanel).
     if (ad === 'DevPanel.tsx' || ad === 'quality.ts') return [];

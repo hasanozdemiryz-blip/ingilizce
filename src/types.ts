@@ -303,4 +303,9 @@ export type AppState = {
   profilOtomatik?: boolean;
   /** LGS diyalog ilerlemesi: "3-2" → dogru cozuldugu zaman (ms). */
   lgsDiyalog?: Record<string, number>;
+  /**
+   * Kitap modu (21 Ara): bolum no → { c: "Calistim" isaretlendigi zaman (ms),
+   * a: yapilan online alistirmalarin adimlari }. Bkz. src/kitap/durum.ts.
+   */
+  kitap?: Record<string, { c?: number; a?: Step[] }>;
 };

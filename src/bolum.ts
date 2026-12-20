@@ -19,6 +19,8 @@
  * LGS'den giren yalniz LGS'yi, Genel'den giren yalniz Genel'i gorur. Baska
  * bolum sitedeki sekmeden, o sekmenin "Hemen basla"siyla acilir.
  */
+import { KITAP_MODU } from './kitap/mod';
+
 export type Bolum = 'genel' | 'lgs';
 
 const ANAHTAR = 'hafizada.bolum';
@@ -26,6 +28,8 @@ const ANAHTAR = 'hafizada.bolum';
 const gecerli = (b: string | null): b is Bolum => b === 'genel' || b === 'lgs';
 
 function oku(): Bolum {
+  // Kitap modunda LGS kapali (20 Ara): her cihaz Genel veritabanini acar.
+  if (KITAP_MODU) return 'genel';
   try {
     const adres = new URL(window.location.href);
     const istenen = adres.searchParams.get('bolum');

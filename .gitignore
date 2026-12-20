@@ -37,3 +37,6 @@ android-imza.properties
 
 # Excel/Numbers acik dosya kilidi
 ~$*
+
+# Kitap erisim kodlari (tools/kod-uret.mjs) depoya girmez
+kodlar/

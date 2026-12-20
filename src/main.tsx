@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import KitapApp from './kitap/KitapApp';
+import { KITAP_MODU } from './kitap/mod';
 import './index.css';
 import { olcumHazirla, olay } from './analitik';
 import { kaynakVerisi } from './kaynak';
@@ -151,7 +153,7 @@ void profil.catch(() => undefined).then(() => {
   void uyelikHazirla();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      {KITAP_MODU ? <KitapApp /> : <App />}
     </StrictMode>,
   );
 });

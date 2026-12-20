@@ -3,6 +3,7 @@ import { LGS_KART_IDLERI } from './content';
 import { APP_KEY, AppDB, DB_ADI, db, EMPTY_STATE, getAnswers, getState, normalizeProgress, resetAll } from './db';
 import { cikisYap, istemciAl, uyeOku } from './uyelik';
 import type { AppState, Cevap, Progress } from './types';
+import { kitapBirlestir } from './kitap/durum';
 
 /**
  * ILERLEME SENKRONU — hesabin asil sebebi.
@@ -226,6 +227,8 @@ export function birlestir(a: Paket, b: Paket): Paket {
       lgsTest: enIyiTestler(a.state.lgsTest, b.state.lgsTest),
       lgsKalip: kaliplariBirlestir(a.state.lgsKalip, b.state.lgsKalip),
       lgsDiyalog: diyaloglariBirlestir(a.state.lgsDiyalog, b.state.lgsDiyalog),
+      // Kitap: Calistim'in yenisi, alistirmalarin birlesimi (bkz. kitap/durum.ts).
+      ...(a.state.kitap || b.state.kitap ? { kitap: kitapBirlestir(a.state.kitap, b.state.kitap) } : {}),
       // Karsilama bir kez gorulur; bir tarafta goruldüyse tekrar cikmasin.
       onboarded: a.state.onboarded || b.state.onboarded,
     },
