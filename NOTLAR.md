@@ -2817,6 +2817,10 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
     Ölçüt: yeni e-posta kayıtlarında onaylanan oranı. Sıradaki konu: ertesi gün geri dönüş.
 
 - **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
+- **KİTAP/PDF FİKRİ (20 Ara, konuşuluyor):** önce Shopier'den alıcının adı basılı PDF, tutarsa basılı kitap. Başlık (Hasan): "Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime"; "1.400 çağrışım" DENMEZ.
+  Genel'de 1.403 resimli kelime, yaklaşık 600'ünde ses/yazılış çağrışımı (hook), kalanında resim + akılda kalan cümle. Kapakta örnek kelime/çizimi yok, zemin lacivert (Hasan).
+  Kapak: 2 deneme hazır, seçim bekliyor (300 kredi; bakiye 225.175). `instagram/kitap/kapak/` (git'te DEĞİL, yalnız bu makinede): kapak-1 beyin, kapak-2 kafa; .html düzenlenir, .pdf 160x240 mm + 3 mm taşma, RGB.
+  Açık: fiyat (99 ya da 149 TL), vergi/fatura (mali müşavir), bandrol + ISBN (yalnız basılı), baskı fiyatı. Bandrolsüz basılı satış YOK.
 - **KARUSEL (20 Ara, Hasan onayı): haftada 3, Salı/Perşembe/Cumartesi 16:30** (Ocak beklenmedi). Business Suite'ten planlandı, hepsi "Gönderin planlandı" dedi ve listede görüldü:
   20 Ara doğal · 22 Ara do-does-did (cevaplar açıklamada) · 24 Ara yurt dışı · 29 Ara sağlık · 2 Oca -ill · 5 Oca kedi.
   26 Ara meslek + 31 Ara duygular (I'm) da Hasan onayıyla planlandı, 8 karuselin hepsi listede. Bu ikisinde hata vardı, `icerik.json`'da düzeltilip yeniden üretildi (kredi yok): meslekte he/she çizime uydu;
