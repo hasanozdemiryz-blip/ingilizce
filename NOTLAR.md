@@ -2817,9 +2817,11 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
     Ölçüt: yeni e-posta kayıtlarında onaylanan oranı. Sıradaki konu: ertesi gün geri dönüş.
 
 - **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
-- **KARUSEL (20 Ara, Hasan onayı): Ocak beklenmeden başladı.** "Normal → daha doğal" (25-paz-dogal-kaydir) 20 Ara 16:30'a Business Suite'ten planlandı, listede doğrulandı.
-  Haftada 2 mi 3 mü (Sal/Per/Cmt) konuşuluyor. Elde paylaşılmamış-sayılan 7 eski karusel var: do-does-did, yurt dışı, meslek, sağlık, I'm, ill, kedi.
-  do-does-did açıklaması "sabitlenmiş yorum" diyor → cevaplar (Does, Did, don't) açıklamanın sonuna yazılacak.
+- **KARUSEL (20 Ara, Hasan onayı): haftada 3, Salı/Perşembe/Cumartesi 16:30** (Ocak beklenmedi). Business Suite'ten planlandı, hepsi "Gönderin planlandı" dedi ve listede görüldü:
+  20 Ara doğal · 22 Ara do-does-did (cevaplar açıklamada) · 24 Ara yurt dışı · 29 Ara sağlık · 2 Oca -ill · 5 Oca kedi.
+  **BEKLEYEN, Hasan'ın onayı lazım: 26 Ara meslek + 31 Ara duygular (I'm).** İkisinde hata vardı, `icerik.json`'da düzeltilip yeniden üretildi (kredi yok): meslekte he/she çizime uydu;
+  duygularda doğru olan "I am ill" yanlış diye çiziliydi → "I am patient" oldu. Eskileri `instagram/ham/eski-karusel-20-aralik/`.
+  2 Ocak civarı bak: kaydetme/görüntüleme; üçüncü karusel zayıfsa 2'ye in. 5 Ocak'tan sonrası için yeni karusel üretilecek.
 - **PLANLI İÇERİK (20 Ara):** Instagram Reels + Story 29 Ara'ya kadar tam, 30 Ara'dan sonrası BOŞ, yeni Reels üretilmedi. YouTube 27 Ara'ya kadar; plan.json'da 66 hazır video bekliyor.
 - **DURUM KONTROLÜ 20 Ara 15:30 (yalnız okundu):**
   - **Mail/hesap:** Supabase ve Resend Hasan'ın Gmail hesabında; mailler `giris@hafizada.com`'dan Resend ile gidiyor. Resend bu ay 4 / 3.000 (günlük sınır 100),
