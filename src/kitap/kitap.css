@@ -316,7 +316,8 @@
   background: var(--k-yesil);
   color: #fff;
 }
-.k-alistirma b {
+.k-alistirma span b {
+  color: var(--k-lacivert);
   display: block;
   font-weight: 800;
   font-size: 1.15rem;
@@ -457,3 +458,22 @@
 
 /* Alistirma: Runner eski bilesen; kitap sutununda ortalanir */
 .k-alistirma-sayfa { max-width: 30rem; }
+
+/* Eski bilesenler (Runner, Giris) kitap renklerine: Tailwind degiskenleri kapsamda ezilir */
+.kitap {
+  --color-brand: #1b2744;
+  --color-brand-deep: #1b2744;
+  --color-brand-soft: #e8ebf2;
+  --color-ink: #1b2744;
+  --color-ink-soft: #5d6880;
+  --color-paper: #ffffff;
+  --color-sunken: #f4f6fa;
+  --color-line: #e3e7ef;
+  --color-spark: #ffce3a;
+  --color-spark-soft: #fff0b8;
+  --font-sans: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+.kitap input,
+.kitap textarea {
+  font-family: inherit;
+}

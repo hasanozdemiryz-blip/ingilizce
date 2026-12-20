@@ -11,7 +11,8 @@ import type { Card } from '../types';
 import type { Uye } from '../uyelik';
 import { bugun, calistimGeriAl, calistimIsaretle, yapilanSayisi, type KitapDurum } from './durum';
 import { kodKullan } from './erisim';
-import { Cumle, KITAP_AL, KitapKart, KucukKart, SesIkon, Ust } from './Parcalar';
+import { den, e } from './ek';
+import { KITAP_AL, KitapKart, KucukKart, SesIkon, Ust } from './Parcalar';
 import {
   ALISTIRMALAR,
   BOLUM_SAYISI,
@@ -89,7 +90,7 @@ export function Ana({
                     </button>
                   )}
                   <button className="k-dugme sari" style={{ marginTop: '0.75rem' }} onClick={() => git({ t: 'bolum', n: b.bolum })}>
-                    Bölüm {b.bolum}'e git
+                    Bölüm {e(b.bolum)} git
                   </button>
                 </>
               ) : (
@@ -198,7 +199,7 @@ export function Bolum({ n, durum, acik, git, ustSag }: Ortak & { n: number }) {
         {hatirlaGerekli(n) && !d?.c && (
           <button className="k-kutu sari k-once" onClick={() => git({ t: 'hatirla', n })}>
             <b>Önce hatırla</b>
-            <span>{aralik(n)}'ten 9 kelime ›</span>
+            <span>Bölüm {n - 3}-{den(n - 1)} 9 kelime ›</span>
           </button>
         )}
       </div>
@@ -305,7 +306,7 @@ export function Hatirla({
     <div className="k-sayfa genis">
       <Ust onGeri={() => git({ t: 'bolum', n })} sag={ustSag} />
       <div className="k-bolum-bas">
-        <p className="k-etiket k-kirmizi">Hatırla · Bölüm {n}'ten önce</p>
+        <p className="k-etiket k-kirmizi">Hatırla · Bölüm {den(n)} önce</p>
         <h1 className="k-h1">9 eski kelime</h1>
         <p className="k-alt">Kelimeyi oku, anlamını söyle, sonra bak.</p>
       </div>
@@ -322,11 +323,6 @@ export function Hatirla({
                 </button>
               ) : (
                 <>
-                  <p className="k-anlam k-acilan">
-                    <span>Anlamı:</span>
-                    {kart.tr}
-                  </p>
-                  {kart.sentence && <Cumle card={kart} />}
                   <div className="k-iki">
                     <button className={`k-dugme ${cevap[kart.id] === 'bildi' ? 'yesil' : 'cizgi'}`} onClick={() => isaretle(kart, 'bildi')} disabled={cevap[kart.id] === 'bilemedi'}>
                       Bildim
@@ -348,7 +344,7 @@ export function Hatirla({
           </button>
         )}
         <button className="k-dugme sari" onClick={() => git({ t: 'bolum', n })}>
-          Hatırladım, Bölüm {n}'e geç
+          Hatırladım, Bölüm {e(n)} geç
         </button>
       </div>
     </div>

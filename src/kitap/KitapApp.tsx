@@ -13,6 +13,7 @@ import type { Card, Step } from '../types';
 import { useUyelik } from '../uyelik';
 import { alistirmaYapildi, bilemediklerim } from './durum';
 import { useErisim } from './erisim';
+import { e } from './ek';
 import { Ana, Bilemediklerim, Bolum, Hatirla, KodGir } from './Ekranlar';
 import { Alistirma } from './Parcalar';
 import { ALISTIRMALAR, DENEME_BOLUMU, bolumKartlari } from './veri';
@@ -109,7 +110,7 @@ export default function KitapApp() {
             sound={sound}
             onBitti={() => void alistirmaYapildi(n, step)}
             onGeri={() => git({ t: 'bolum', n })}
-            donusYazi={`Bölüm ${n}'e dön`}
+            donusYazi={`Bölüm ${e(n)} dön`}
           />
         );
         break;
