@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { profilAdiniGuncelle } from '../db';
 import { Button } from './ui';
-import type { Hedef, Seviye } from '../uyelik';
+import type { Hedef, Seviye, Sonuc } from '../uyelik';
 import {
   HEDEFLER,
   SEVIYELER,
@@ -9,6 +9,10 @@ import {
   bilgiKaydet,
   googleAcikMi,
   googleIleGiris,
+  kayitKoduDogrula,
+  kayitKoduYolla,
+  onayBekleyen,
+  onayUnut,
   sifreBelirle,
   sifreSifirlamaGonder,
   sifreyleGiris,
@@ -42,8 +46,10 @@ import { t } from '../dil';
  * IKI BICIM. Telefonda alttan acilan sayfa (basparmak menzili), genis
  * ekranda ortada pencere.
  */
-type Kip = 'giris' | 'kayit' | 'unuttum' | 'yeniSifre' | 'bilgi';
+type Kip = 'giris' | 'kayit' | 'kod' | 'unuttum' | 'yeniSifre' | 'bilgi';
 
+/** Supabase ayni adrese 60 saniyede bir posta yolluyor. */
+const KOD_BEKLEME = 60;
 
 
 /** Islem bitti ve kullanicinin yapacagi baska bir is var. */
@@ -79,7 +85,11 @@ export function Giris({
   aciklama?: string;
 }) {
   const [kip, setKip] = useState<Kip>(baslangicKip);
-  const [eposta, setEposta] = useState('');
+  // Kod adimina sayfa yenilenip donuldugunde adres cihazdan geliyor.
+  const [eposta, setEposta] = useState(() => (baslangicKip === 'kod' ? (onayBekleyen() ?? '') : ''));
+  const [kod, setKod] = useState('');
+  const [kalan, setKalan] = useState(0);
+  const [bilgiNotu, setBilgiNotu] = useState<string | null>(null);
   const [sifre, setSifre] = useState('');
   const [sifreAcik, setSifreAcik] = useState(false);
   /*
@@ -113,7 +123,66 @@ export function Giris({
   function kipDegistir(yeni: Kip) {
     setKip(yeni);
     setHata(null);
+    setBilgiNotu(null);
     setSifre('');
+  }
+
+  /** Posta yollandi: ayni pencerede kod bekleniyor. Sifre BILEREK silinmiyor (bkz. asagisi). */
+  function kodaGec() {
+    setKip('kod');
+    setKod('');
+    setHata(null);
+    setBilgiNotu(null);
+    setKalan(KOD_BEKLEME);
+  }
+
+  const sayiyor = kalan > 0;
+  useEffect(() => {
+    if (!sayiyor) return;
+    const z = setInterval(() => setKalan((n) => Math.max(0, n - 1)), 1000);
+    return () => clearInterval(z);
+  }, [sayiyor]);
+
+  /*
+    KODU YAZMAYIP BAGLANTIYA DOKUNAN kisi adresini baska bir tarayicida
+    dogrulamis oluyor. Buraya donunce, sifre hala bu pencerenin
+    belleginde ise, girisi onun yerine biz deniyoruz: ilerlemesi burada.
+  */
+  // Ref: giris olunca ust bilesen yeniden ciziliyor ve `onKapat` degisiyor; kapanis kaybolmasin.
+  const kapatRef = useRef(onKapat);
+  kapatRef.current = onKapat;
+  useEffect(() => {
+    if (kip !== 'kod' || !sifre) return;
+    let suruyor = false;
+    const dene = async () => {
+      if (document.visibilityState !== 'visible' || suruyor) return;
+      suruyor = true;
+      const s = await sifreyleGiris(eposta, sifre);
+      suruyor = false;
+      if (s.oldu) kapatRef.current(true);
+    };
+    const gorunur = () => void dene();
+    document.addEventListener('visibilitychange', gorunur);
+    return () => document.removeEventListener('visibilitychange', gorunur);
+  }, [kip, eposta, sifre]);
+
+  async function yenidenYolla() {
+    setHata(null);
+    setBilgiNotu(null);
+    setKalan(KOD_BEKLEME);
+    const s = await kayitKoduYolla(eposta);
+    if (s.oldu) {
+      setKod('');
+      setBilgiNotu(t('Yeni kod yolda. En son gelen e-postadaki kodu yaz.'));
+    } else {
+      setHata(s.hata ?? t('Bir şeyler ters gitti.'));
+    }
+  }
+
+  /** "Simdi degil": sayfa yenilenince kod penceresi kendiliginden acilmasin. */
+  function vazgec() {
+    if (kip === 'kod') onayUnut();
+    onKapat();
   }
 
   async function gonder(e: React.FormEvent) {
@@ -122,9 +191,11 @@ export function Giris({
     setHata(null);
     setGonderiliyor(true);
 
-    const sonuc =
+    const sonuc: Sonuc =
       kip === 'giris'
         ? await sifreyleGiris(eposta, sifre)
+        : kip === 'kod'
+          ? await kayitKoduDogrula(eposta, kod)
         : kip === 'kayit'
           ? await sifreyleKayit(eposta, sifre)
           : kip === 'unuttum'
@@ -139,18 +210,29 @@ export function Giris({
 
     setGonderiliyor(false);
 
+    /*
+      Kod tutmadi ama adres zaten dogrulanmis olabilir: baglantiya dokunulmus
+      ya da posta programi baglantiyi tarayip kodu harcamis. Sifre elimizdeyse dene.
+    */
+    if (kip === 'kod' && !sonuc.oldu && sifre && (await sifreyleGiris(eposta, sifre)).oldu) {
+      onKapat(true);
+      return;
+    }
+
     if (!sonuc.oldu) {
+      // Kaydini yarim birakmis biri: yeni kod yolla, kod adimina gecir.
+      if (kip === 'giris' && sonuc.onaysiz) {
+        void kayitKoduYolla(eposta);
+        kodaGec();
+        return;
+      }
       setHata(sonuc.hata ?? t('Bir şeyler ters gitti.'));
       return;
     }
 
     // Kayitta dogrulama bekleniyorsa oturum henuz ACILMADI — "girdin" deme.
     if (kip === 'kayit' && sonuc.dogrulamaBekliyor) {
-      setBitis({
-        baslik: t('Adresini doğrula'),
-        metin: t('{eposta} adresine bir doğrulama bağlantısı yolladık. Aç, dokun, geri dön.', { eposta }),
-        ipucu: t('Gelmediyse spam klasörüne bak. Birkaç dakika sürebiliyor.'),
-      });
+      kodaGec();
       return;
     }
     /*
@@ -212,6 +294,11 @@ export function Giris({
         t('Telefonunu değiştirsen de, tarayıcını temizlesen de kaldığın yerden devam edersin.'),
       dugme: t('Hesap aç'),
     },
+    kod: {
+      baslik: t('E-postandaki kodu yaz'),
+      aciklama: t('{eposta} adresine bir kod gönderdik. Kodu buraya yaz, ilerlemen hesabına kaydolsun.', { eposta }),
+      dugme: t('Onayla'),
+    },
     unuttum: {
       baslik: t('Şifreni mi unuttun?'),
       aciklama: t('Adresini yaz, yeni şifre belirleme bağlantısı gönderelim.'),
@@ -246,7 +333,8 @@ export function Giris({
         hedef kontrol ediliyor.
       */
       onMouseDown={(e) => {
-        if (kapatilabilir && e.target === e.currentTarget) onKapat();
+        // Kod beklerken yanlis bir dokunus pencereyi kapatmasin.
+        if (kapatilabilir && kip !== 'kod' && e.target === e.currentTarget) onKapat();
       }}
       role="dialog"
       aria-modal="true"
@@ -320,6 +408,31 @@ export function Giris({
               </>
             )}
 
+            {kip === 'kod' && (
+              <label className="mt-4 block">
+                <span className="text-xs font-bold uppercase tracking-wide text-ink-faint">
+                  {t('Kod')}
+                </span>
+                <input
+                  ref={alan}
+                  type="text"
+                  required
+                  autoFocus
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6,10}"
+                  maxLength={10}
+                  value={kod}
+                  onChange={(e) => setKod(e.target.value.replace(/\D/g, ''))}
+                  placeholder="123456"
+                  className="mt-1.5 w-full rounded-2xl border border-line bg-sunken px-4 py-3 text-center text-2xl font-extrabold tracking-[0.3em] text-ink outline-none focus:border-ink/30 focus:ring-2 focus:ring-ink/15"
+                />
+                <span className="mt-2 block text-xs text-ink-faint">
+                  {t('Gelmediyse spam klasörüne bak. Birkaç dakika sürebiliyor.')}
+                </span>
+              </label>
+            )}
+
             {epostaVar && (
               <label className="mt-4 block first:mt-0">
                 <span className="text-xs font-bold uppercase tracking-wide text-ink-faint">
@@ -373,13 +486,14 @@ export function Giris({
             )}
 
             {hata && <p className="mt-3 text-sm text-[#c2417f]">{hata}</p>}
+            {bilgiNotu && <p className="mt-3 text-sm text-ink-soft">{bilgiNotu}</p>}
 
             <div className="mt-5 flex flex-col gap-2.5">
               <Button variant="spark" type="submit" disabled={gonderiliyor}>
                 {gonderiliyor ? t('Gönderiliyor…') : m.dugme}
               </Button>
               {kapatilabilir && (
-                <Button variant="ghost" onClick={onKapat}>
+                <Button variant="ghost" onClick={vazgec}>
                   {kip === 'bilgi' ? t('Sonra doldururum') : t('Şimdi değil')}
                 </Button>
               )}
@@ -401,6 +515,19 @@ export function Giris({
               <p className="mt-4 text-center text-sm text-ink-faint">
                 {t('Hesabın var mı?')}{' '}<Baglanti onClick={() => kipDegistir('giris')}>{t('Giriş yap')}</Baglanti>
               </p>
+            )}
+            {kip === 'kod' && (
+              <div className="mt-4 flex flex-col items-center gap-1.5 text-sm text-ink-faint">
+                {kalan > 0 ? (
+                  <span>{t('Yeni kod {n} saniye sonra istenebilir', { n: kalan })}</span>
+                ) : (
+                  <Baglanti onClick={() => void yenidenYolla()}>{t('Yeni kod gönder')}</Baglanti>
+                )}
+                <span>
+                  {t('Bağlantıya mı dokundun?')}{' '}
+                  <Baglanti onClick={() => kipDegistir('giris')}>{t('Giriş yap')}</Baglanti>
+                </span>
+              </div>
             )}
             {kip === 'unuttum' && (
               <p className="mt-4 text-center text-sm">

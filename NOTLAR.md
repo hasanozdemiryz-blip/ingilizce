@@ -2807,6 +2807,15 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
   karusel kaydetme + takipçiye ikinci gösterim. Ölçüt: 2–3 hafta sonra Story görüntülemesi %3–5'e çıkıyor mu, kaydetmeler.
   (12 Ekim "her şey Reels" kuralı Ocak'tan itibaren karusel için güncellenir.)
 
+- **ÜYELİK ONAYI KODLA (20 Ara, Hasan onayı):** kayıtta link yerine 6 haneli kod, AYNI pencereye yazılıyor (`Giris.tsx` kip `kod`, `uyelik.ts` `kayitKoduDogrula`).
+  Sebep: ders ilerlemesi Instagram tarayıcısında kalıyor, maildeki link Chrome'u açınca ders baştan başlıyordu; "Giriş yapıldı" da dersin arkasında kalıyordu.
+  - Sayfa yenilenirse kod penceresi 1 saat kaldığı yerden açılır (cihazda yalnız e-posta tutulur, şifre tutulmaz). Linke dokunup dönen, sayfa yenilenmediyse kendiliğinden girer.
+    Onayı yarım kalmış kişi giriş yapınca yeni kod gider. Link boş Chrome'da açılırsa "Instagram'a dön" yazar.
+  - Supabase paneli: onay maili Türkçe + kodlu (kaynak `supabase/eposta/kayit-onay.html`; önceki İngilizce hazır metindi), Email OTP length 8 → 6. Panelde değişiklik yapılırsa dosya da güncellenir.
+  - Testler `C:\` yoluyla çalıştırılmalı; küçük `c:\` ile vitest'in hepsi düşüyor.
+  - **BEKLEYEN:** gerçek mail + gerçek Instagram denemesi (Hasan, telefondan). Şifre sıfırlama maili bakılmadı, büyük ihtimal hâlâ İngilizce.
+    Ölçüt: yeni e-posta kayıtlarında onaylanan oranı. Sıradaki konu: ertesi gün geri dönüş.
+
 - **TIKTOK KAPANDI (Hasan, 17 Ara): hesap silindi, TikTok işi tamamen bitti.** Bakılmaz, önerilmez, planlanmaz. Kanallar: Instagram + YouTube.
 - **DURUM KONTROLÜ 17 Ara 22:30 (yalnız okundu, hiçbir şey değiştirilmedi):**
   - **Uygulama 15–17 Ara:** 16 cihaz, 16'sı derse başladı, 6'sı bitirdi (%38; 11–14 Ara 22→5, Kasım reklamı 147→9). 2 cihaz 2. dersi de bitirdi.

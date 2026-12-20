@@ -33,10 +33,13 @@ import { t } from '../dil';
 export function GirisYapildi({
   uye,
   profil,
+  baskaPencere = false,
   onKapat,
 }: {
   uye: Uye;
   profil?: Profil;
+  /** Posta baglantisiyla, ilerlemesi olmayan bir tarayiciya dusuldu (bkz. uyelik.ts). */
+  baskaPencere?: boolean;
   onKapat: () => void;
 }) {
   const ilkAd = uyeAdi(uye);
@@ -112,7 +115,9 @@ export function GirisYapildi({
             </div>
           </div>
           <p className="mt-4 text-sm text-ink-soft">
-            {t('İlerlemen hesabına bağlandı. Hangi cihazdan girersen gir kaldığın yerden devam edersin.')}
+            {baskaPencere
+              ? t("Adresin onaylandı. Derse Instagram'da başladıysan oraya dön ve giriş yap; ilerlemen orada duruyor.")
+              : t('İlerlemen hesabına bağlandı. Hangi cihazdan girersen gir kaldığın yerden devam edersin.')}
           </p>
         </div>
 

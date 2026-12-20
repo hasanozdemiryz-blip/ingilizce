@@ -110,6 +110,52 @@ const sifirlamaDonusu =
 export const sifirlamaDonusuMu = (): boolean => sifirlamaDonusu;
 
 /**
+ * Kayit postasindaki BAGLANTIDAN mi gelindi. Baglanti cogu zaman kaydin
+ * yapildigi pencereyi degil (Instagram'in ic tarayicisi) varsayilan
+ * tarayiciyi aciyor ve orada ilerleme bos; "Giris yapildi" ekrani bunu
+ * soyluyor. Modul yuklenirken okunuyor (bkz. `sifirlamaDonusu`).
+ */
+const kayitBaglantisi =
+  typeof location !== 'undefined' && location.hash.includes('type=signup');
+
+export const kayitBaglantisindanMi = (): boolean => kayitBaglantisi;
+
+// --- Kod bekleyen kayit ----------------------------------------------------
+
+/*
+  Kullanici kodu almak icin posta uygulamasina gidip donuyor; Instagram'in
+  tarayicisi o arada sayfayi bastan yukleyebiliyor. Adres cihazda bir saat
+  (kodun omru) tutuluyor ki pencere kaldigi yerden acilsin. SIFRE YAZILMAZ.
+*/
+const ONAY_ANAHTARI = 'hafizada-onay-bekleyen';
+const ONAY_OMRU = 60 * 60 * 1000;
+
+export function onayBekleyen(): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(ONAY_ANAHTARI) ?? 'null') as { eposta?: string; ts?: number } | null;
+    return v?.eposta && v.ts && Date.now() - v.ts < ONAY_OMRU ? v.eposta : null;
+  } catch {
+    return null;
+  }
+}
+
+function onayBekle(eposta: string): void {
+  try {
+    localStorage.setItem(ONAY_ANAHTARI, JSON.stringify({ eposta, ts: Date.now() }));
+  } catch {
+    // Depo kapaliysa yalnizca sayfa yenilenince pencere kendiliginden acilmaz.
+  }
+}
+
+export function onayUnut(): void {
+  try {
+    localStorage.removeItem(ONAY_ANAHTARI);
+  } catch {
+    // yok sayilir
+  }
+}
+
+/**
  * YENI GIRIS — "Giris yapildi" ekraninin tetigi.
  *
  * Kullanici giris yaptiginda bunu ACIKCA gormeli: once hicbir sey
@@ -396,7 +442,10 @@ function cevir(mesaj: string): string {
     return t('Bu adres zaten kayıtlı. Giriş yapmayı dene.');
   }
   if (m.includes('email not confirmed')) {
-    return t('Adresini henüz doğrulamadın. Kayıt e-postandaki bağlantıya dokun.');
+    return t('Adresini henüz doğrulamadın. E-postandaki kodu yaz.');
+  }
+  if (m.includes('token') || m.includes('otp')) {
+    return t('Kod hatalı ya da süresi dolmuş. Son gelen e-postadaki kodu yaz.');
   }
   if (m.includes('password') && (m.includes('weak') || m.includes('short') || m.includes('least'))) {
     return t('Şifre en az {SIFRE_EN_AZ} karakter olmalı.', { SIFRE_EN_AZ });
@@ -412,6 +461,8 @@ export type Sonuc = {
   hata?: string;
   /** Kayit basarili ama oturum ACILMADI: once e-posta dogrulanacak. */
   dogrulamaBekliyor?: boolean;
+  /** Giris reddedildi cunku adres hic dogrulanmamis: kod adimina gecilir. */
+  onaysiz?: boolean;
 };
 
 const BAGLANAMADI: Sonuc = { oldu: false, hata: t('Şu an bağlanamıyoruz. Biraz sonra dene.') };
@@ -463,7 +514,40 @@ export async function sifreyleKayit(eposta: string, sifre: string): Promise<Sonu
     yeniGiris = true;
     haberVer();
   }
+  if (!data.session) onayBekle(eposta.trim());
   return { oldu: true, dogrulamaBekliyor: !data.session };
+}
+
+/**
+ * Kayit postasindaki KODU dogrular ve oturumu BU PENCEREDE acar.
+ *
+ * Neden kod: yalniz baglanti varken Instagram'in ic tarayicisinda kaydolan
+ * kisi Chrome'a cikiyordu; ders ilerlemesi ise Instagram'in deposunda
+ * kaldigi icin Chrome'da ders bastan basliyordu (Aralik 2026).
+ */
+export async function kayitKoduDogrula(eposta: string, kod: string): Promise<Sonuc> {
+  const c = await istemciyiKur();
+  if (!c) return BAGLANAMADI;
+  const { error } = await c.auth.verifyOtp({ email: eposta.trim(), token: kod, type: 'email' });
+  if (error) return { oldu: false, hata: cevir(error.message) };
+  onayUnut();
+  yeniGiris = true;
+  haberVer();
+  return { oldu: true };
+}
+
+/** Kayit postasini yeniden yollar (Supabase 60 saniyede bire izin veriyor). */
+export async function kayitKoduYolla(eposta: string): Promise<Sonuc> {
+  const c = await istemciyiKur();
+  if (!c) return BAGLANAMADI;
+  const { error } = await c.auth.resend({
+    type: 'signup',
+    email: eposta.trim(),
+    options: { emailRedirectTo: donusAdresi() },
+  });
+  if (error) return { oldu: false, hata: cevir(error.message) };
+  onayBekle(eposta.trim());
+  return { oldu: true };
 }
 
 /** Sifreyle giris. */
@@ -471,7 +555,11 @@ export async function sifreyleGiris(eposta: string, sifre: string): Promise<Sonu
   const c = await istemciyiKur();
   if (!c) return BAGLANAMADI;
   const { error } = await c.auth.signInWithPassword({ email: eposta.trim(), password: sifre });
-  if (error) return { oldu: false, hata: cevir(error.message) };
+  if (error) {
+    const onaysiz = error.message.toLowerCase().includes('email not confirmed');
+    return { oldu: false, hata: cevir(error.message), onaysiz };
+  }
+  onayUnut();
   yeniGiris = true;
   haberVer();
   return { oldu: true };

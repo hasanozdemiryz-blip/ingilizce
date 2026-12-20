@@ -36,7 +36,7 @@ import { ProfilDuzenle } from './screens/ProfilDuzenle';
 import { Giris } from './components/Giris';
 import { GirisYapildi } from './components/GirisYapildi';
 import { HesapMenusu } from './components/HesapMenusu';
-import {
+import { kayitBaglantisindanMi, onayBekleyen,
   oturumVarGibi,
   sifirlamaDonusuMu,
   useUyelik,
@@ -126,11 +126,12 @@ export default function App() {
     calisiyor ve karar oracikta veriliyor.
   */
   const disaridanGiris = useRef(false);
-  const [girisKip, setGirisKip] = useState<'giris' | 'yeniSifre' | 'bilgi' | null>(() => {
+  const [girisKip, setGirisKip] = useState<'giris' | 'kod' | 'yeniSifre' | 'bilgi' | null>(() => {
     if (!uyelikVarMi()) return null;
     if (sifirlamaDonusuMu()) return 'yeniSifre';
     const adres = new URL(window.location.href);
-    if (adres.searchParams.get('giris') !== '1') return null;
+    // Kod beklerken sayfa yenilendi: pencere kaldigi yerden (bkz. uyelik.ts).
+    if (adres.searchParams.get('giris') !== '1') return onayBekleyen() && !oturumVarGibi() ? 'kod' : null;
     adres.searchParams.delete('giris');
     history.replaceState(null, '', adres.pathname + adres.search + adres.hash);
     /*
@@ -359,7 +360,12 @@ export default function App() {
   /* Giristen hemen sonra, bir kez. Sifre belirlenirken araya girmesin. */
   const girisYapildiPenceresi =
     yeniGiris && uye && !girisKip ? (
-      <GirisYapildi uye={uye} profil={state.profil} onKapat={yeniGirisGoruldu} />
+      <GirisYapildi
+        uye={uye}
+        profil={state.profil}
+        baskaPencere={kayitBaglantisindanMi() && progress.length === 0}
+        onKapat={yeniGirisGoruldu}
+      />
     ) : null;
 
   // Cikis / hesap silme: temizlik ile sayfa degisimi arasi (bkz. senkron.ts)
@@ -592,7 +598,10 @@ export default function App() {
 
   return (
     <>
-      {ilkDersBekliyor && lgsHazir && newCards.length > 0 && <OtomatikBasla onBasla={dersiAc} />}
+      {/* "Giris yapildi" aciksa once o: ders ustune acilinca hic gorunmuyordu */}
+      {ilkDersBekliyor && !yeniGiris && !girisKip && lgsHazir && newCards.length > 0 && (
+        <OtomatikBasla onBasla={dersiAc} />
+      )}
       {tab === 'ogren' && (
         <Home
           progress={progress}
