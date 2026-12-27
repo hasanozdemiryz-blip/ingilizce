@@ -4,6 +4,7 @@
  * hatirlatma, seviye YOK). Islevler ortak: uyelik.ts, db.ts, Giris, Cikis.
  */
 import { useState } from 'react';
+import { olcumHazirla, olcumuKapat, olcumVarMi } from '../analitik';
 import { CikisOnayi } from '../components/Cikis';
 import { Giris } from '../components/Giris';
 import { profilAdiniGuncelle, resetAll, tercihKaydet } from '../db';
@@ -25,12 +26,16 @@ export function Hesap({
   uye,
   erisim,
   sound,
+  olcum,
+  profilId,
   git,
   onGiris,
 }: {
   uye: Uye | null;
   erisim: boolean;
   sound: boolean;
+  olcum: boolean;
+  profilId?: string;
   git: (s: Sayfa) => void;
   onGiris: () => void;
 }) {
@@ -125,6 +130,28 @@ export function Hesap({
           <i />
         </button>
       </section>
+
+      {olcumVarMi() && (
+        <section className="k-ayar">
+          <h2 className="k-h2">Gizlilik</h2>
+          <button
+            className="k-anahtar"
+            role="switch"
+            aria-checked={olcum}
+            onClick={() => {
+              void tercihKaydet({ olcum: !olcum });
+              if (olcum) olcumuKapat();
+              else olcumHazirla(true, profilId);
+            }}
+          >
+            <span>
+              <b>Kullanım istatistikleri</b>
+              Anonim ölçüm. Adın ve cevapların gönderilmez.
+            </span>
+            <i />
+          </button>
+        </section>
+      )}
 
       <section className="k-ayar">
         <h2 className="k-h2">Yardım</h2>

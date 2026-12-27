@@ -288,7 +288,9 @@ const SSS_ESKI = [
   SITE_KITAP=0 ile eski ana sayfa uretilir. Satis gunu Shopier baglantisi
   KITAP_AL'a yazilir; bos kalirsa dugme sayfadaki "Kitabi al" bolumune iner.
 */
-const KITAP_AL = process.env.KITAP_AL || '#satin-al';
+const SHOPIER_DOSYA = path.join(SITE, 'shopier.txt');
+const KITAP_AL = process.env.KITAP_AL || (fs.existsSync(SHOPIER_DOSYA) ? fs.readFileSync(SHOPIER_DOSYA, 'utf8').trim() : '') || '#satin-al';
+if (KITAP_AL !== '#satin-al' && !/^https:\/\/(www\.)?shopier\.com\/\S+$/i.test(KITAP_AL)) throw new Error(`Shopier baglantisi hatali: ${KITAP_AL}`);
 const SSS_KITAP = [
   [
     'Kitap nedir?',

@@ -2542,6 +2542,24 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+### BURADAN DEVAM — 28 Ara: SİSTEM YAYINA HAZIR, Shopier bağlantısı bekleniyor (dal `kitap`, CANLIYA ALINMADI)
+**"YAYINLA" DENİNCE (sırayla):** 1. Shopier bağlantısını `site/shopier.txt`'ye yaz (tek satır; yanlış adres derlemeyi durdurur).
+2. Test hesabı + HFZTEST kodlarını sil (SQL aşağıda). 3. `kitap` → `main` birleştir, push (uygulama otomatik yayın; 28 Ara'da çakışma yoktu).
+4. `npm run site -- ../hasanozdemiryz-blip.github.io`, commit + push. 5. Canlıda telefon + bilgisayar kontrolü. 6. Hasan gerçek sipariş verir, teslim denenir.
+7. Bio, sabit video. 8. Depoyu gizli yap (Koşullar'dan GitHub paragrafı çıktı).
+**Uçtan uca test (28 Ara, yayın düzeninde derleme, gerçek Supabase):** kodsuz Bölüm 1 / kilitler, kayıt + e-posta, yanlış kod, onay bağlantısı,
+giriş, uydurma/kullanılmış/doğru erişim kodu, 2-60-117. bölümler, 4 alıştırma açılışı (ters seçmeli sonuna kadar), Çalıştım, Hatırla, ad kaydı,
+çıkış, şifre sıfırlama, ilerlemenin geri gelmesi, hesap silme: HEPSİ GEÇTİ. Deneme hesabı silindi. Denenmeyen: e-postadaki 6 haneli
+kodun doğru haliyle girilmesi (posta kutusu yok; bağlantı yolu denendi), gerçek Shopier siparişi.
+**Kodlar:** 100 gerçek kod veritabanında; liste YALNIZ bu bilgisayarda: `kodlar/2026-12-27-genel.csv` (depoda yok).
+**Yasal metinler** kitaba göre yenilendi (Shopier siparişi, erişim kodu, Hesabım); Hesabım'a "Kullanım istatistikleri" anahtarı eklendi.
+**Shopier paketi:** metin `tools/shopier-urun.md`, görseller `node tools/shopier-gorsel.mjs` → `kitap-cikti/shopier/`.
+**YouTube (Ocak):** eski 66 video kitap kapanışıyla yenilendi: `instagram/cikti/youtube-ocak-2027/`, 30 Ara – 31 Oca, günde 2;
+başlık/açıklama `instagram/varliklar/youtube/plan.json` sira 33–98. Üreten: `instagram/varliklar/plan10/kur.mjs`. YÜKLENMEDİ, PLANLANMADI.
+**Planlama SONRA (Hasan, 28 Ara):** Instagram ilk hafta betikleri hazır (`instagram/varliklar/plan9/planlama/`), hiçbir şey planlanmadı.
+Videolar "kitabımız çıktı" diyor: satış açılmadan yayınlanmaz.
+**Hasan'dan:** Shopier hesabı/ürünü, PDF'i alıcıya iletme yolu (Drive önerisi), eski ~14 üyeye kod kararı, vergi (mali müşavir).
+
 ### BURADAN DEVAM — 27 Ara (akşam): KİTAP SİSTEMİ BAŞTAN SONA TAMAMLANDI (dal `kitap`, CANLIYA ALINMADI)
 Hasan Ocak videolarına baktı, beğendi. **Instagram planlaması için ONAY YOK**, ayrıca sorulacak (Reels planı 29 Ara'da bitiyor).
 **Yapılanlar:**
@@ -2645,7 +2663,7 @@ Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
 **ÇIKIŞ GÜNÜ LİSTESİ (sırayla):**
 1. Test kodları/hesabı sil (yukarıda). 2. Gerçek kodlar: `tools/kod-uret.mjs`. 3. Shopier ürünü + bağlantı.
 4. PDF bağlantıları `?k=<n>` ile, `content/kitap.json` sırasıyla üret (şu an PDF `C` sabitinden okuyor — çevrilecek).
-5. `kitap` → `main` birleştir (uygulama otomatik yayın). 6. Site: `KITAP_AL=... npm run site -- ../hasanozdemiryz-blip.github.io`, commit+push.
+(28 Ara: güncel liste en üstte.) 5. `kitap` → `main` birleştir (uygulama otomatik yayın). 6. Site: `KITAP_AL=... npm run site -- ../hasanozdemiryz-blip.github.io`, commit+push.
 7. Bio, sabit video, öne çıkanlar kitaba. 8. Depoyu gizli yap.
 **LGS KALKTI (21 Ara, Hasan):** kitap sitesinde `LGS_YAYINDA` kapalı: 14 /lgs/ sayfası → `/`, 7 LGS yazısı → `/blog/`
 (kaynaklar duruyor), üst Genel|LGS şeridi ve footer LGS bağlantısı yok, kelime sayfasında ünite rozeti yok, genel

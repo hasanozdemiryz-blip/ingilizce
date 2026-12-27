@@ -170,6 +170,8 @@ export default function KitapApp() {
             uye={uye}
             erisim={erisim}
             sound={sound}
+            olcum={state.olcum !== false}
+            profilId={state.profil?.id}
             git={git}
             onGiris={() => setGirisKip('giris')}
           />
