@@ -2583,12 +2583,12 @@ Dosyalar `instagram/` içinde (git'te DEĞİL, yalnız bu makinede): `OCAK-PLANI
 `varliklar/plan9/` (kaynak `veri.txt`, `karusel.txt`; `uret-plan.cjs`, `ses-metin.cjs` → `sesler.json`, `ILK-HAFTA-METINLER.md`).
 ChatGPT çizim denemesi (asansör) tuttu: `kes8` bloklarıyla temiz kesildi, eski seriyle uyumlu.
 **KARARLAR (Hasan, 27 Ara):** karusel haftada 2 (Salı, Perşembe 16:30). Videolar ve karuseller KİTAP SİSTEMİNE göre:
-1. Seste ürün/ücretsiz/link lafı yok. 2. **Hepsi PDF satışına yönlenir (Hasan):** kapanışlar video sesinden AYRI, birer kez okunur: `varliklar/plan9/kapanis.json` (`durum`: SATISTA; Hasan 27 Ara: "yayına alacağız", videolar kitap çıkmış gibi hazırlanır; satış 30 Ara'ya yetişmezse `once`). Satış açılana kadar kitap lafı yok, yalnız kaydet/takip et (Hasan "yakında geliyor" istemedi), açılınca "ilk bölüm ücretsiz, bağlantı profilde". Fiyat yazılmaz. `uret.mjs` bu dosyayı HENÜZ okumuyor (video üretilirken bağlanacak; `bol.mjs` de kalıpta 7 yerine 6 parça).
+1. Seste ürün/ücretsiz/link lafı yok. 2. **Hepsi PDF satışına yönlenir (Hasan):** kapanışlar video sesinden AYRI, birer kez okunur: `varliklar/plan9/kapanis.json` (`durum`: SATISTA; Hasan 27 Ara: "yayına alacağız", videolar kitap çıkmış gibi hazırlanır; satış 30 Ara'ya yetişmezse `once`). Satış açılana kadar kitap lafı yok, yalnız kaydet/takip et (Hasan "yakında geliyor" istemedi), açılınca "Bin dört yüz kelimelik resimli kitabımız çıktı! Hemen almak ya da ilk bölümü ücretsiz denemek için bağlantı profilde.". Fiyat yazılmaz. `uret.mjs` bu dosyayı HENÜZ okumuyor (video üretilirken bağlanacak; ses bölme hazır: `bol9.mjs`).
 3. Çağrışım sesinde her kelimenin cevabı tek başına anlaşılır; kesilip uygulamada bölüm sayfasında da kullanılacak.
 4. "Bir daha unutmayacaksın" başlığı → "Bu 2 kelimeyi *çağrışımla* öğren" (ortak giriş/kapanış sesi de yeniden okunacak).
 5. Açıklamada "Ücretsiz dene: uygulama" yok; planlama HAFTALIK yapılır ki satış açılınca kitap satırı eklensin. Karuselin son sayfasındaki "1.400 kelime, ücretsiz" de kalkar.
 Kapanışlardaki devrik/bozuk cümleler düzeltildi (`uret.mjs` ve ses metni): "Lazım olunca açıp bakmak için kaydet", "Kaçırmamak için takip et", "Her gün 5 yeni kalıp için takip et".
-Ses tahmini: ilk hafta ~897, ay ~3918 kredi; KREDİ ONAYI BEKLİYOR.
+**İLK HAFTA SESLERİ TAMAM (27 Ara, 850 kredi, Hasan onayladı):** k901-k907, c901-c907 `varliklar/seslendirme/<id>/`; ortak parçalar `ortak9-cagrisim-giris`, `ortak9-satista`, `ortak9-once-kalip`, `ortak9-once-cagrisim` (hepsi `k0.mp3`). Bölücü `varliklar/plan9/bol9.mjs`, denetim `varliklar/plan9/dinle.py` (yerel döküm; her sesi bununla denetle, iki yanlış bölmeyi yakaladı). 6-31 Ocak sesleri (~3.000 kredi) için ONAY YOK.
 
 ### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
 **Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
