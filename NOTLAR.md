@@ -2583,12 +2583,12 @@ Dosyalar `instagram/` içinde (git'te DEĞİL, yalnız bu makinede): `OCAK-PLANI
 `varliklar/plan9/` (kaynak `veri.txt`, `karusel.txt`; `uret-plan.cjs`, `ses-metin.cjs` → `sesler.json`, `ILK-HAFTA-METINLER.md`).
 ChatGPT çizim denemesi (asansör) tuttu: `kes8` bloklarıyla temiz kesildi, eski seriyle uyumlu.
 **KARARLAR (Hasan, 27 Ara):** karusel haftada 2 (Salı, Perşembe 16:30). Videolar ve karuseller KİTAP SİSTEMİNE göre:
-1. Seste ürün/ücretsiz/link lafı yok. 2. Kitap cümlesi bir kez okutulur, satış açılınca videoların sonuna eklenir.
+1. Seste ürün/ücretsiz/link lafı yok. 2. **Hepsi PDF satışına yönlenir (Hasan):** kapanışlar video sesinden AYRI, birer kez okunur: `varliklar/plan9/kapanis.json` (`durum`: yakinda → satista). Satış açılana kadar "kitabımız yakında", açılınca "ilk bölüm ücretsiz, bağlantı profilde". Fiyat yazılmaz. `uret.mjs` bu dosyayı HENÜZ okumuyor (video üretilirken bağlanacak; `bol.mjs` de kalıpta 7 yerine 6 parça).
 3. Çağrışım sesinde her kelimenin cevabı tek başına anlaşılır; kesilip uygulamada bölüm sayfasında da kullanılacak.
 4. "Bir daha unutmayacaksın" başlığı → "Bu 2 kelimeyi *çağrışımla* öğren" (ortak giriş/kapanış sesi de yeniden okunacak).
 5. Açıklamada "Ücretsiz dene: uygulama" yok; planlama HAFTALIK yapılır ki satış açılınca kitap satırı eklensin. Karuselin son sayfasındaki "1.400 kelime, ücretsiz" de kalkar.
 Kapanışlardaki devrik/bozuk cümleler düzeltildi (`uret.mjs` ve ses metni): "Lazım olunca açıp bakmak için kaydet", "Kaçırmamak için takip et", "Her gün 5 yeni kalıp için takip et".
-Ses tahmini: ilk hafta ~1.000, ay ~4.600 kredi; KREDİ ONAYI BEKLİYOR.
+Ses tahmini: ilk hafta ~897, ay ~3918 kredi; KREDİ ONAYI BEKLİYOR.
 
 ### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
 **Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
