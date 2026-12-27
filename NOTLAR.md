@@ -2588,7 +2588,11 @@ ChatGPT çizim denemesi (asansör) tuttu: `kes8` bloklarıyla temiz kesildi, esk
 4. "Bir daha unutmayacaksın" başlığı → "Bu 2 kelimeyi *çağrışımla* öğren" (ortak giriş/kapanış sesi de yeniden okunacak).
 5. Açıklamada "Ücretsiz dene: uygulama" yok; planlama HAFTALIK yapılır ki satış açılınca kitap satırı eklensin. Karuselin son sayfasındaki "1.400 kelime, ücretsiz" de kalkar.
 Kapanışlardaki devrik/bozuk cümleler düzeltildi (`uret.mjs` ve ses metni): "Lazım olunca açıp bakmak için kaydet", "Kaçırmamak için takip et", "Her gün 5 yeni kalıp için takip et".
-**İLK HAFTA SESLERİ TAMAM (27 Ara, 850 kredi, Hasan onayladı):** k901-k907, c901-c907 `varliklar/seslendirme/<id>/`; ortak parçalar `ortak9-cagrisim-giris`, `ortak9-satista`, `ortak9-once-kalip`, `ortak9-once-cagrisim` (hepsi `k0.mp3`). Bölücü `varliklar/plan9/bol9.mjs`, denetim `varliklar/plan9/dinle.py` (yerel döküm; her sesi bununla denetle, iki yanlış bölmeyi yakaladı). 6-31 Ocak sesleri (~3.000 kredi) için ONAY YOK.
+**BUNDAN SONRA (Hasan, 27 Ara; Ocak videoları bitince, tek seferde):**
+1. Bütün sistemi baştan aşağı kontrol: online kısım tamam mı, eksik ne kaldı, kod üretme (`tools/kod-uret.mjs`) ve teslim akışı, satış sayfası.
+2. Ana sayfaya "Shopier'den güvenli alışveriş" benzeri bir güven notu.
+
+**İLK HAFTA SESLERİ TAMAM (27 Ara, 850 kredi, Hasan onayladı):** k901-k907, c901-c907 `varliklar/seslendirme/<id>/`; ortak parçalar `ortak9-cagrisim-giris`, `ortak9-satista`, `ortak9-once-kalip`, `ortak9-once-cagrisim` (hepsi `k0.mp3`). Bölücü `varliklar/plan9/bol9.mjs`, denetim `varliklar/plan9/dinle.py` (yerel döküm; her sesi bununla denetle, iki yanlış bölmeyi yakaladı). 6-31 Ocak sesleri de TAMAM (52 ses, 2.972 kredi, Hasan onayladı). Çizimler ChatGPT'den geldi: `izgara/` (45 sayfa) → `kes9.mjs` → `oc<gün>-<n>`, `kr<sayfa>-<n>`. İçerik: `ekle9.mjs --yaz` (icerik.json + takvim.json, 66 Reels + 7 karusel) → `render9.sh <id>...`. Kapanışlar `kapanis.json`'dan; satış yetişmezse `durum: once` yapıp yeniden render.
 
 ### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
 **Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
