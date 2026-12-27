@@ -2555,7 +2555,8 @@ Hasan Ocak videolarına baktı, beğendi. **Instagram planlaması için ONAY YOK
   `?giris=1` ve yarım kalan kayıt kodu kitap uygulamasında ÇALIŞMIYORDU, eklendi. Hesap silinince kod boşa düşer, aynı kodla dönülür.
 - **Site:** "Shopier ile güvenli alışveriş" notu (ilk ekran + fiyat kartı); üst menü/alt bilgi "Kitabı al"; `/basla` → ana sayfa;
   `/en/` kapalı → `/`; blog, kelime, konu sayfalarındaki "ücretsiz platform" sözleri kitaba çevrildi; Kullanım Koşulları ücret maddesi yeni.
-  Yanlış iddia düzeltildi: "her kelimede çağrışım" değil, **550'den fazla kelimede** (sayım: 599 çağrışımlı, 557'si cümlede sarı görünüyor).
+  **Karar (Hasan, 28 Ara):** sitede "550'den fazla kelimede çağrışım" gibi sayı YAZILMAZ; söz "hafıza teknikleri ve görsellerle", cümleler kısa.
+  **Karar (Hasan, 28 Ara):** "ilk 100 kişi" DENMEZ, yalnız "Tanıtım fiyatı" (199 TL).
 **Karar bekleyen (Hasan):** (1) Shopier ürünü + bağlantısı (`KITAP_AL`), (2) PDF'i alıcıya hangi yolla vereceğiz (Drive bağlantısı?),
 (3) eski Kullanım Koşulları "kullandığın özellikler ücretli hale getirilmez" diyordu; eski ~14 üyeye ücretsiz kod verilsin mi,
 (4) 4 örnek sayfa yerine tanıtım videosu, (5) vergi, bio, sabit video.
@@ -2633,7 +2634,7 @@ Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
   Test kodları HFZTEST2026 (kullanıldı, test hesabına bağlı), HFZTEST2027 (boş). Yayından önce SİLİNECEK:
   `delete from kitap_erisim where kod like 'HFZTEST%'; delete from kitap_kod where kod like 'HFZTEST%';` + kullanıcı.
 - **Site ana sayfası = kitap satış sayfası** (`site/sayfalar/kitap.html`, `SITE_KITAP=0` eski). Kapak, 4 örnek sayfa
-  (Bölüm 1 PDF'inden kesildi, isim şeridi YOK, `site/medya/kitap/`), 5 adım, online + takip, fiyat kartı (199 TL ilk 100),
+  (Bölüm 1 PDF'inden kesildi, isim şeridi YOK, `site/medya/kitap/`), 5 adım, online + takip, fiyat kartı (199 TL tanıtım fiyatı),
   "LGS ayrı hazırlanıyor", yeni SSS. Shopier bağlantısı: `KITAP_AL="https://..." npm run site -- ...`; boşsa "#satin-al".
   Önizleme yalnız geçici klasöre üretildi; site deposuna dokunulmadı.
 - **Testler:** 318 + kitap testleri geçiyor (`npx vitest run` PowerShell'den; Git Bash'te "reading 'config'" hatası
@@ -2961,7 +2962,7 @@ PDF `content/kitap.json`'a geçince ikisi aynı fonksiyondan seçmeli. (c) Okunu
   **SİTE PLANI (Hasan, 20 Ara; YAPILMADI, canlıya dokunma):** ücretsiz 300 kelime fikri İPTAL. Site ücretli olacak: üyelik = kitabı almak. Üye olmayan yalnız **1 bölüm** dener (ya da yalnız tanıtım videosu; konuşuluyor).
   **LGS de kapanacak ve ayrı ücretli sistem olacak** (Hasan). Ders sırası zorunlu değil: her bölüm ayrı sayfa, 12 kart alt alta, altında tek tek girilen çalışmalar; en az 4'ü yapılınca bölüm biter. Net, sade.
   DİKKAT: iki depo da herkese açık, kelime/resim/ses dosyaları adresle iniyor. Yalnız ekranı kapatmak yetmez; ücretli içerik girişin arkasına alınmalı, depo gizlenmeli (GitHub Pages ücretsiz planda gizli depoyu yayınlamıyor). Sitede SSS'teki ücretsiz sözü de satış günü değişecek.
-  **Satış (Hasan, karar):** Genel ve LGS AYRI satılır; ikisini birden alana indirim. İade sözü verilmez (ürün ucuz). **Fiyat (Hasan, karar):** tanıtım fiyatı İLK 100 KİŞİYE; Genel 199, LGS 299 TL. Öneri, onay YOK: ikisi 399; 100 kişiden sonra Genel 299, LGS 399, ikisi 549 TL. Üstü çizili sahte eski fiyat yok.
+  **Satış (Hasan, karar):** Genel ve LGS AYRI satılır; ikisini birden alana indirim. İade sözü verilmez (ürün ucuz). **Fiyat (Hasan, karar):** tanıtım fiyatı ("ilk 100 kişi" sözü 28 Ara'da kalktı); Genel 199, LGS 299 TL. Öneri, onay YOK: ikisi 399; 100 kişiden sonra Genel 299, LGS 399, ikisi 549 TL. Üstü çizili sahte eski fiyat yok.
   Öneriler (onay bekliyor): tek kullanımlık kod + 1 yıl erişim; ana sayfa = öğrenci sayfası (kaldığın yer, tekrar, bölümler, hatalarım); bütün bölümler kilitsiz; eski üyelerin erişimi sürer; ücretsiz taraf ancak satış başladığı gün kapanır, aynı gün "ücretsiz" geçen site metni, biyografi, sabit video ve planlı paylaşımlar düzeltilir.
   "Dinle" düğmesi sitedeki hazır sesi açıyor (hafizada.com/ingilizce/ses/k/<id>.mp3). Konuşuluyor: Reels'teki gibi Türkçe anlatım (Serkan; kelime başı yaklaşık 18 kredi, hepsi yaklaşık 25.000) ve PDF yerine/yanında web bağlantısı.
   Tamamı için eksik: LGS'den gelen yaklaşık 1.000 kelimenin okunuşu yok (yazılacak); resmi cümlesini tutmayan kartlar taranacak (ör. stretch: cümle streç film, resim gerinen kedi).
