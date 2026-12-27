@@ -2542,6 +2542,41 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+### BURADAN DEVAM — 27 Ara: DURUM OKUMASI + Hasan'ın araştırması bekleniyor (yalnız okundu, hiçbir şey değişmedi)
+**Bekleyen:** Hasan ChatGPT Plus ile derinlemesine araştırma yaptırıyor (yeni kelimeler de çıkabilir). Bitince dosyayı
+klasöre atacak, birlikte değerlendirilip ÖYLE yapılacak; o zamana kadar üretim yok.
+**ACİL:** Reels planı 29 Ara'da bitiyor (son k830/c830). 30 Ara'dan sonra yalnız karusel planlı.
+
+**Instagram (27 Ara, Business Suite + Instagram paneli):** 6.903 takipçi (30 Kas 4.371, 20 Ara 6.639).
+- Günlük görüntüleme / profil ziyareti: 1–9 Ara reklamsız 3.660 / 39 · 13–19 Ara reklamlı 6.125 / 147 · 20–26 Ara reklamsız 4.030 / 43.
+  Reklam bitince (20 Ara) günde ort. 38 takip (20–25 Ara).
+- Çağrışım (20:00; 1–26 Ara, reklamlı stretch hariç): video başına ort. 39 takip; izlenme ortancası 1–13 Ara 2.423, 20–26 Ara 1.706.
+- Kalıp (12:00; 1–26 Ara): video başına ort. 12 takip, izlenme ortancası 1.522. En iyi "Fikrini söylerken" (22 Ara): 3.047 izlenme,
+  129 kaydetme, 45 paylaşım, 82 takip. İyi: Ders çalışırken, Tatilde, Tamirde, Kışın, Davette.
+  Zayıf (~500): Pastanede, Çamaşır, Çiftlikte, Bahçede, Evcil hayvanla, Deney yaparken.
+- Karusel 20/22/24/26 Ara: 911 / 877 / 1.002 / 558 görüntüleme, toplam 44 kaydetme, 1 takip. Story 35–55 (takipçinin %1'inden az).
+- **Takipçi yaşı: %82'si 35+, %57'si 45+; kadın %56,6.** Türkiye %44,5. Aralık reklamı 18–34'e verilmişti; biyografide hâlâ LGS yazıyor.
+**Site:** son 7 gün 257 profil ziyareti → 11 bağlantı dokunuşu (%4). Clarity 7 gün: 15 oturum, 13 kişi, etkin süre 3,2 dk
+(yalnız çerez kabul edenler). 14–27 Ara Instagram'dan ilk kez gelen 37 cihaz: 9'u ders bitirdi, 3'ü başka gün döndü.
+27 Ara'da kodlu kayıtla ilk gerçek e-posta üyesi geldi (iki günde 3 ders). Search Console 28 gün: 226 gösterim (154'ü /kelime/brother/), 2 tıklama.
+
+**ÖNERİLER (Claude; Hasan ONAYI YOK, araştırmayla birlikte konuşulacak):**
+1. Kitap dili 35+ yetişkine göre (büyük yazı, sade dil); LGS biyografiden çıksın.
+2. Kalıpta mekân yerine konuşma konuları: itiraz, rica, özür, telefonda konuşma. Asansör ikinci sırada.
+3. Satıştan önce bağlantı dokunuşu artsın: video sonunda kitap sayfası + "ilk bölüm ücretsiz, profilde" (satış sayfası açılınca).
+4. Yeni reklam 35+ yaşa denensin, satış sayfası açılınca.
+
+**ChatGPT'nin ilk raporu:** `YENI-ARASTIRMA-NOTLARI-2026-12-27.md` (kök klasör, git'e eklenmedi, yalnız bu makinede). Değerlendirme:
+- **SATIŞTAN ÖNCE DÜZELT:** `site/sayfalar/kitap.html` "Her kelimede resim, okunuş ve Türkçe çağrışım" (ve girişte "her kelime …
+  Türkçe kelimeye bağlı") diyor; YANLIŞ: 1.403 kelimenin 804'ünde çağrışım yok, rapora göre 978'inde okunuş yok. Önerilen:
+  "Görseller, Türkçe çağrışımlar ve sesli alıştırmalarla 1.400 İngilizce kelime ve ifade." Okunuşlar tamamlansın; çağrışım 804'e zorlanmasın (öneri).
+- Raporun "akşam içerikleri hazır" sözü yalnız KART GÖRSELLERİ demek (Hasan doğruladı): yeni kelime çiftleri, ses ve video yok.
+- Son bölüm (117) 11 kelime.
+
+**Kalıp çizimlerini ChatGPT'ye çizdirme (Hasan'ın fikri, deneme YAPILMADI):** konu başına TEK görsel (3:2, 5 çizim + boş 6. hücre), ayda 30;
+stil örneği `instagram/ham/hasta.png` + `instagram/varliklar/plan8/izgara/g30.png`. Hasan üretir, Claude keser, ses (Magnific kredisi) + video yapar.
+İlk deneme "Temizlikte" (istem: `plan8/g01-prompt.txt`), çıktı `instagram/ham/gpt-deneme.png` olacak; eskisiyle yan yana bakılacak.
+
 ### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
 **Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
 Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
