@@ -2577,6 +2577,19 @@ klasöre atacak, birlikte değerlendirilip ÖYLE yapılacak; o zamana kadar üre
 stil örneği `instagram/ham/hasta.png` + `instagram/varliklar/plan8/izgara/g30.png`. Hasan üretir, Claude keser, ses (Magnific kredisi) + video yapar.
 İlk deneme "Temizlikte" (istem: `plan8/g01-prompt.txt`), çıktı `instagram/ham/gpt-deneme.png` olacak; eskisiyle yan yana bakılacak.
 
+### OCAK İÇERİĞİ — 27 Ara (30 Ara – 31 Oca; METİN HAZIR, ses ve video ÜRETİLMEDİ)
+Dosyalar `instagram/` içinde (git'te DEĞİL, yalnız bu makinede): `OCAK-PLANI.md` (33 gün, 165 kalıp, 66 kelime, 7 karusel),
+`CHATGPT-GORSEL-LISTESI.md` (45 çizim sayfası: g01–g33, k01–k12; g09 hazır; Hasan ChatGPT'de ürettiriyor → `varliklar/plan9/izgara/`),
+`varliklar/plan9/` (kaynak `veri.txt`, `karusel.txt`; `uret-plan.cjs`, `ses-metin.cjs` → `sesler.json`, `ILK-HAFTA-METINLER.md`).
+ChatGPT çizim denemesi (asansör) tuttu: `kes8` bloklarıyla temiz kesildi, eski seriyle uyumlu.
+**KARARLAR (Hasan, 27 Ara):** karusel haftada 2 (Salı, Perşembe 16:30). Videolar ve karuseller KİTAP SİSTEMİNE göre:
+1. Seste ürün/ücretsiz/link lafı yok. 2. Kitap cümlesi bir kez okutulur, satış açılınca videoların sonuna eklenir.
+3. Çağrışım sesinde her kelimenin cevabı tek başına anlaşılır; kesilip uygulamada bölüm sayfasında da kullanılacak.
+4. "Bir daha unutmayacaksın" başlığı → "Bu 2 kelimeyi *çağrışımla* öğren" (ortak giriş/kapanış sesi de yeniden okunacak).
+5. Açıklamada "Ücretsiz dene: uygulama" yok; planlama HAFTALIK yapılır ki satış açılınca kitap satırı eklensin. Karuselin son sayfasındaki "1.400 kelime, ücretsiz" de kalkar.
+Kapanışlardaki devrik/bozuk cümleler düzeltildi (`uret.mjs` ve ses metni): "Lazım olunca açıp bakmak için kaydet", "Kaçırmamak için takip et", "Her gün 5 yeni kalıp için takip et".
+Ses tahmini: ilk hafta ~1.000, ay ~4.600 kredi; KREDİ ONAYI BEKLİYOR.
+
 ### SIRADAKİ İŞ — 21 Ara: KİTAP SİSTEMİ `kitap` DALINDA HAZIR (yayında DEĞİL, Hasan bakacak)
 **Canlı site ve uygulama değişmedi.** Bütün iş `kitap` dalında (GitHub'a push'lu; yalnız `main` yayın tetikler).
 Başka bilgisayarda: `git fetch && git checkout kitap`, `npm run dev`.
