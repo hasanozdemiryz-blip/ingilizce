@@ -2557,6 +2557,8 @@ Hasan Ocak videolarına baktı, beğendi. **Instagram planlaması için ONAY YOK
   `/en/` kapalı → `/`; blog, kelime, konu sayfalarındaki "ücretsiz platform" sözleri kitaba çevrildi; Kullanım Koşulları ücret maddesi yeni.
   **Karar (Hasan, 28 Ara):** sitede "550'den fazla kelimede çağrışım" gibi sayı YAZILMAZ; söz "hafıza teknikleri ve görsellerle", cümleler kısa.
   **Karar (Hasan, 28 Ara):** "ilk 100 kişi" DENMEZ, yalnız "Tanıtım fiyatı" (199 TL).
+- **Ana sayfa ilk ekran cümlesi GEÇİCİ (28 Ara):** "Kelimeleri hafıza teknikleriyle öğren, resimlerle gözünde canlandır. Online sistemimizde…"
+  Hasan'ın içine tam sinmedi, sonra yeniden bakılacak. Başlık ve üstündeki "Hafıza teknikleri ve görsellerle" KALIYOR. Cümlede geçsin: hafıza teknikleri, görselleştirme, online sistem, sesler, alıştırmalar; robotik olmasın.
 **Karar bekleyen (Hasan):** (1) Shopier ürünü + bağlantısı (`KITAP_AL`), (2) PDF'i alıcıya hangi yolla vereceğiz (Drive bağlantısı?),
 (3) eski Kullanım Koşulları "kullandığın özellikler ücretli hale getirilmez" diyordu; eski ~14 üyeye ücretsiz kod verilsin mi,
 (4) 4 örnek sayfa yerine tanıtım videosu, (5) vergi, bio, sabit video.
