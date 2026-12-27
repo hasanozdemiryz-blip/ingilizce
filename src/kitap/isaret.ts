@@ -1,6 +1,7 @@
 /**
  * Cagrisim cumlesini isaretler: cagrisim SARI, anlam KIRMIZI (ekleriyle).
- * PDF ureticisiyle ayni kural: instagram/kitap/telefon/uret.mjs `isaret`.
+ * PDF ureticisi de bunu kullanir: tools/kitap-pdf/uret.mjs (tek kural, iki yer).
+ * Cok kelimeli cagrisim ("su iç", "şu gar") butun olarak isaretlenir; butunu yoksa ilk kelimesi.
  * Son harf yumusayabilir: dert → derdi, yastık → yastığın.
  */
 import type { Card } from '../types';
@@ -23,19 +24,35 @@ export function isaretle(card: Pick<Card, 'hook' | 'tr' | 'sentence'>): Parca[] 
     .map((w) => (w.length > 4 ? w.replace(/m[ea]k$/, '') : w))
     .flatMap(kok)
     .filter(Boolean);
-  let kancaBulundu = !h;
+  const kelimeler = card.sentence.split(' ');
+  // Cagrisimin cumledeki yeri: [bas, son). Son kelime ek alabilir (garda, sepeti).
+  const uyar = (w: string, k: string) => {
+    const x = kucuk(w);
+    return kok(k).some((y) => x.startsWith(y)) || (k.length > 3 && x.startsWith(k.slice(0, -1)));
+  };
+  const hk = h.split(/\s+/).filter(Boolean);
+  let kBas = -1;
+  let kSon = -1;
+  if (hk.length) {
+    kBas = kelimeler.findIndex((_, i) => hk.every((k, n) => i + n < kelimeler.length && uyar(kelimeler[i + n], k)));
+    kSon = kBas + hk.length;
+    if (kBas < 0 && hk.length > 1 && hk[0].length > 3) {
+      kBas = kelimeler.findIndex((w) => uyar(w, hk[0]));
+      kSon = kBas + 1;
+    }
+  }
   const sonuc: Parca[] = [];
   const ekle = (p: Parca) => {
     const son = sonuc.at(-1);
     if (son && son.tur === p.tur) son.t += p.t;
     else sonuc.push({ ...p });
   };
-  card.sentence.split(' ').forEach((w, i) => {
-    if (i) ekle({ t: ' ', tur: sonuc.at(-1)?.tur === 'anlam' ? 'anlam' : undefined });
+  kelimeler.forEach((w, i) => {
+    const kancada = kBas >= 0 && i >= kBas && i < kSon;
+    if (i) ekle({ t: ' ', tur: kancada && i > kBas ? 'kanca' : sonuc.at(-1)?.tur === 'anlam' ? 'anlam' : undefined });
     const m = w.match(/^(.*?)([,.!?]*)$/)!;
     const x = kucuk(w);
-    if (!kancaBulundu && (x.startsWith(h) || (h.length > 3 && x.startsWith(h.slice(0, -1))))) {
-      kancaBulundu = true;
+    if (kancada) {
       ekle({ t: m[1], tur: 'kanca' });
       if (m[2]) ekle({ t: m[2] });
       return;

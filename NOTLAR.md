@@ -2542,7 +2542,26 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
-### BURADAN DEVAM — 27 Ara: DURUM OKUMASI + Hasan'ın araştırması bekleniyor (yalnız okundu, hiçbir şey değişmedi)
+### BURADAN DEVAM — 27 Ara (akşam): KİTAP SİSTEMİ BAŞTAN SONA TAMAMLANDI (dal `kitap`, CANLIYA ALINMADI)
+Hasan Ocak videolarına baktı, beğendi. **Instagram planlaması için ONAY YOK**, ayrıca sorulacak (Reels planı 29 Ara'da bitiyor).
+**Yapılanlar:**
+- **PDF'in tamamı:** `node tools/kitap-pdf/uret.mjs "Ad Soyad"` → 1.369 sayfa, 117 bölüm, ~44 MB, ~30 sn. Sıra `content/kitap.json`;
+  Hatırla seçimi uygulamayla aynı (`secim.mjs`, testi `src/kitap/pdf-secim.test.ts`). Yeni: tıklanan "Bölümler" listesi (2 sayfa).
+  Bölüm bağlantıları `hafizada.com/ingilizce/?k=<n>`. Çıktı `kitap-cikti/` (depoya girmez). Eski örnek: `instagram/kitap/telefon`.
+- **Okunuş:** 1.403 kelimenin hepsinde var (`tools/okunus-ek.txt`, 27 Ara'da 978 yeni; yaklaşık, Claude yazdı).
+- **Teslim:** `node tools/teslim.mjs "Ad Soyad" <sipariş no>` → PDF + sıradaki boş kod + müşteri mesajı; defter `kodlar/teslim.csv`.
+  Aynı sipariş ikinci kez yeni kod harcamaz. PDF 44 MB: e-posta ekine sığmaz, bağlantıyla gider.
+- **Uygulama:** Hesabım ekranı (`?s=hesap`: kitap durumu, ad, şifre, ses, yardım, çıkış, hesap silme). Şifre sıfırlama dönüşü,
+  `?giris=1` ve yarım kalan kayıt kodu kitap uygulamasında ÇALIŞMIYORDU, eklendi. Hesap silinince kod boşa düşer, aynı kodla dönülür.
+- **Site:** "Shopier ile güvenli alışveriş" notu (ilk ekran + fiyat kartı); üst menü/alt bilgi "Kitabı al"; `/basla` → ana sayfa;
+  `/en/` kapalı → `/`; blog, kelime, konu sayfalarındaki "ücretsiz platform" sözleri kitaba çevrildi; Kullanım Koşulları ücret maddesi yeni.
+  Yanlış iddia düzeltildi: "her kelimede çağrışım" değil, **550'den fazla kelimede** (sayım: 599 çağrışımlı, 557'si cümlede sarı görünüyor).
+**Karar bekleyen (Hasan):** (1) Shopier ürünü + bağlantısı (`KITAP_AL`), (2) PDF'i alıcıya hangi yolla vereceğiz (Drive bağlantısı?),
+(3) eski Kullanım Koşulları "kullandığın özellikler ücretli hale getirilmez" diyordu; eski ~14 üyeye ücretsiz kod verilsin mi,
+(4) 4 örnek sayfa yerine tanıtım videosu, (5) vergi, bio, sabit video.
+**Çıkış günü listesinde 4. madde (PDF'i kitap.json'a çevirme) BİTTİ.** Gizlilik/KVKK metinleri çıkıştan önce kitaba göre gözden geçirilecek.
+
+### 27 Ara (gündüz): DURUM OKUMASI + Hasan'ın araştırması bekleniyor (yalnız okundu, hiçbir şey değişmedi)
 **Bekleyen:** Hasan ChatGPT Plus ile derinlemesine araştırma yaptırıyor (yeni kelimeler de çıkabilir). Bitince dosyayı
 klasöre atacak, birlikte değerlendirilip ÖYLE yapılacak; o zamana kadar üretim yok.
 **ACİL:** Reels planı 29 Ara'da bitiyor (son k830/c830). 30 Ara'dan sonra yalnız karusel planlı.

@@ -14,7 +14,8 @@ export type Sayfa =
   | { t: 'alistirma'; n: number; step: Step }
   | { t: 'hatirla'; n: number }
   | { t: 'bilemediklerim' }
-  | { t: 'kod' };
+  | { t: 'kod' }
+  | { t: 'hesap' };
 
 const ADIMLAR = new Set([1, 3, 5, 6]);
 
@@ -31,6 +32,7 @@ export function cozumle(arama: string): Sayfa {
   const s = p.get('s');
   if (s === 'bilemediklerim') return { t: 'bilemediklerim' };
   if (s === 'kod') return { t: 'kod' };
+  if (s === 'hesap') return { t: 'hesap' };
   return { t: 'ana' };
 }
 
@@ -49,5 +51,7 @@ export function adres(s: Sayfa): string {
       return `${kok}?s=bilemediklerim`;
     case 'kod':
       return `${kok}?s=kod`;
+    case 'hesap':
+      return `${kok}?s=hesap`;
   }
 }

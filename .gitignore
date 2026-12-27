@@ -40,3 +40,6 @@ android-imza.properties
 
 # Kitap erisim kodlari (tools/kod-uret.mjs) depoya girmez
 kodlar/
+
+# Musteriye giden isimli kitap PDFleri — depo herkese acik, girmez.
+/kitap-cikti/

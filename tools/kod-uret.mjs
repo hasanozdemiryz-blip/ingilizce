@@ -17,7 +17,10 @@ const liste = [...kodlar];
 const gorunen = (k) => `HFZ-${k.slice(0, 4)}-${k.slice(4)}`;
 
 fs.mkdirSync('kodlar', { recursive: true });
-const tarih = new Date().toISOString().slice(0, 10);
+// Ayni gun ikinci kez calisirsa oncekinin ustune yazmasin: -2, -3...
+const gun = new Date().toISOString().slice(0, 10);
+let tarih = gun;
+for (let i = 2; fs.existsSync(`kodlar/${tarih}-${urun}.csv`); i++) tarih = `${gun}-${i}`;
 const csv = 'kod,urun\n' + liste.map((k) => `${gorunen(k)},${urun}`).join('\n') + '\n';
 // Veritabaninda tiresiz ve HFZ onekli tutulur; kod_kullan girilenden harf/rakam disini atar.
 const sql = `insert into public.kitap_kod (kod, urun) values\n${liste.map((k) => `  ('HFZ${k}', '${urun}')`).join(',\n')};\n`;

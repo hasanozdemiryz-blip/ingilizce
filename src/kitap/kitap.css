@@ -477,3 +477,21 @@
 .kitap textarea {
   font-family: inherit;
 }
+
+/* Hesabim */
+.k-ayar { display: grid; gap: 0.7rem; margin-top: 2rem; }
+.k-kutu.k-ayar { margin-top: 1.4rem; }
+.k-kutu.yesil { background: #dff3e8; }
+.k-eposta { overflow-wrap: anywhere; margin-top: 0; }
+.k-alan span { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
+.k-anahtar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; width: 100%; }
+.k-anahtar b { display: block; font-size: 1.05rem; color: var(--k-lacivert, #1b2744); }
+.k-anahtar span { color: var(--k-gri); }
+.k-anahtar i { flex: none; width: 3.4rem; height: 2rem; border-radius: 999px; background: #c9d0dd; position: relative; transition: background 0.15s; }
+.k-anahtar i::after { content: ''; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.k-anahtar[aria-checked='true'] i { background: #2e9e62; }
+.k-anahtar[aria-checked='true'] i::after { transform: translateX(1.4rem); }
+.k-baglar a { display: flex; justify-content: space-between; padding: 0.85rem 0; border-bottom: 1px solid #e3e7ef; font-weight: 600; }
+.k-baglar em { font-style: normal; color: var(--k-gri); }
+.k-sil { color: var(--k-kirmizi); font-weight: 600; font-size: 0.95rem; text-decoration: underline; padding: 0.6rem; }
+.k-alan .k-girdi { text-transform: none; text-align: left; letter-spacing: 0; font-weight: 600; font-size: 1.1rem; }

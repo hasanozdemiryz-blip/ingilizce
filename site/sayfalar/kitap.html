@@ -33,6 +33,9 @@
 .kt-d.cizgi-koyu { border: 2px solid var(--l); color: var(--l); }
 .kt-kapak { height: auto; justify-self: center; width: min(72%, 22rem); border-radius: 1.4rem; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
 .kt-not { font-size: 0.9rem; opacity: 0.75; margin-top: 0.8rem; }
+.kt-guven { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0; font-size: 0.95rem; line-height: 1.35; }
+.kt-guven b { display: block; font-weight: 700; }
+.kt-guven svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--s); }
 .kt-bol { padding: 3.5rem 0; }
 .kt-bol.gri { background: var(--z); }
 .kt-bol h2 { font-weight: 800; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0; }
@@ -76,13 +79,13 @@
     <div>
       <p class="kt-ust">Hafıza teknikleri ve görsellerle</p>
       <h1><b>1.400</b> İngilizce kelime</h1>
-      <p class="giris">Telefonunda açılan resimli bir kelime kitabı. Her kelime bir resme ve bildiğin bir Türkçe kelimeye bağlı. Bölüm bölüm, 12'şer kelime; sesleri ve online alıştırmaları yanında.</p>
+      <p class="giris">Telefonunda açılan resimli bir kelime kitabı. Her kelimede resim, okunuş ve kısa bir cümle; 550'den fazlasında bir de Türkçe çağrışım. Bölüm bölüm, 12'şer kelime; sesleri ve online alıştırmaları yanında.</p>
       <div class="kt-fiyat"><b>199 TL</b><span>Tanıtım fiyatı · ilk 100 kişiye</span></div>
       <div class="kt-dugmeler">
         <a class="kt-d sari" href="__KITAP_AL__">Kitabı al</a>
-        <a class="kt-d cizgi" href="/ingilizce/?k=1" data-basla>Bölüm 1'i ücretsiz dene</a>
+        <a class="kt-d cizgi" href="/ingilizce/?k=1">Bölüm 1'i ücretsiz dene</a>
       </div>
-      <p class="kt-not">PDF, senin adına hazırlanır. Ödeme Shopier ile.</p>
+      <p class="kt-guven"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="currentColor"/><path d="M8.3 12.2l2.6 2.6 4.9-5.2" fill="none" stroke="#1b2744" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Shopier ile güvenli alışveriş</b>PDF senin adına hazırlanır.</span></p>
     </div>
     <img class="kt-kapak" src="/varliklar/kitap/kapak.webp" width="560" height="1108" alt="Kitabın kapağı: Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime">
   </div>
@@ -91,7 +94,7 @@
 <section class="kt-bol">
   <div class="kap">
     <h2>Bir sayfa böyle görünüyor</h2>
-    <p class="alt">Büyük resim, kelime, okunuşu ve anlamı. Altında kelimeyi bir Türkçe kelimeye bağlayan kısa bir cümle.</p>
+    <p class="alt">Büyük resim, kelime, okunuşu ve anlamı. Altında kısa bir cümle; 550'den fazlasında kelimeyi bildiğin bir Türkçe kelimeye bağlar.</p>
     <p class="kt-anahtar"><mark>Sarı</mark> İngilizcesini hatırlatır, <em>kırmızı</em> anlamıdır.</p>
     <div class="kt-sayfalar">
       <figure><img src="/varliklar/kitap/kelime-1.webp" width="560" height="1057" loading="lazy" alt="Örnek sayfa: dirt (kir) ve pillow (yastık)"><figcaption>Kelime sayfası</figcaption></figure>
@@ -144,14 +147,16 @@
       <div class="kt-fiyat"><b>199 TL</b></div>
       <ul class="kt-liste">
         <li>1.400 kelimelik PDF, telefon için; senin adına hazırlanır</li>
-        <li>Her kelimede resim, okunuş ve Türkçe çağrışım</li>
+        <li>Her kelimede resim, okunuş, anlam ve kısa bir cümle</li>
+        <li>550'den fazla kelimede Türkçe çağrışım</li>
         <li>Online alıştırmalar ve takip için erişim kodu, süresiz</li>
         <li>Bölüm sonu testleri ve Hatırla sayfaları</li>
       </ul>
       <div class="kt-dugmeler">
         <a class="kt-d sari" href="__KITAP_AL__">Shopier ile satın al</a>
-        <a class="kt-d cizgi" href="/ingilizce/?k=1" data-basla>Önce Bölüm 1'i dene</a>
+        <a class="kt-d cizgi" href="/ingilizce/?k=1">Önce Bölüm 1'i dene</a>
       </div>
+      <p class="kt-guven"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="currentColor"/><path d="M8.3 12.2l2.6 2.6 4.9-5.2" fill="none" stroke="#1b2744" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Shopier ile güvenli alışveriş</b>Ödemeyi Shopier alır; kart bilgilerin bize gelmez.</span></p>
     </div>
     <p class="kt-lgs">LGS kelime kitabı ayrı olarak hazırlanıyor.</p>
   </div>

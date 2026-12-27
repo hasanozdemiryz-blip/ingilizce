@@ -12,7 +12,7 @@ import { isaretle } from './isaret';
 import { okunus } from './okunus';
 
 /** Kitap satis sayfasi (satis gunu Shopier baglantisi buradan degisir). */
-export const KITAP_AL = 'https://hafizada.com/';
+export const KITAP_AL = 'https://hafizada.com/#satin-al';
 
 export function SesIkon() {
   return (

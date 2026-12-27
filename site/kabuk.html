@@ -201,7 +201,8 @@ __OGREN_MENU__
       kiriyordu. Masaustunde ustteki giris baglantisi gizlenir (stil.css .girisli).
     */
     document.documentElement.classList.add('girisli');
-    var don = en ? 'Back to lessons' : 'Derslerime dön';
+    var kitap = __KITAP__;
+    var don = kitap ? 'Kitabım' : en ? 'Back to lessons' : 'Derslerime dön';
     document.querySelectorAll('[data-giris]').forEach(function (a) {
       // Girisli de bulundugu sekmenin bolumune doner (platformda bolum gecisi yok).
       var b = document.body.getAttribute('data-bolum');
@@ -210,8 +211,10 @@ __OGREN_MENU__
     });
     // Ustteki giris baglantisi yalniz telefonda gorunuyor; 375 px'te kisa ad sigiyor.
     document.querySelectorAll('header .ust-giris').forEach(function (a) {
-      a.textContent = en ? 'My lessons' : 'Derslerim';
+      a.textContent = kitap ? 'Kitabım' : en ? 'My lessons' : 'Derslerim';
     });
+    // Kitap sitesinde ust dugme "Kitabı al"; girisli kisi kitabi almamis olabilir, dugme kalir.
+    if (kitap) { document.documentElement.classList.remove('girisli'); return; }
     document.querySelectorAll('header [data-basla]').forEach(function (a) {
       a.textContent = don;
     });

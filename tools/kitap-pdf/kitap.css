@@ -1,0 +1,142 @@
+@font-face{font-family:P;src:url(font/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(font/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(font/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(font/Poppins-ExtraBold.ttf);font-weight:800}
+@page{size:90mm 178mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P;color:#1B2744;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:90mm;height:178mm;position:relative;overflow:hidden;background:#fff;padding:9.5mm 4.5mm 0;break-after:page}section:last-child{break-after:auto}
+header{position:absolute;left:4.5mm;right:4.5mm;top:3mm;display:flex;justify-content:space-between;font-size:8pt;color:#5d6880}header b{color:#1B2744}
+footer{position:absolute;left:0;right:0;bottom:1.8mm;text-align:center;font-size:6.5pt;color:#5d6880}footer b{font-weight:600}
+article{height:81mm}
+.r{position:relative;height:43mm;border-radius:3mm;overflow:hidden;display:flex;justify-content:center}.r img{height:100%}
+.cevirisiz .r{height:47.5mm}
+.r a{position:absolute;right:2mm;bottom:2mm;display:flex;align-items:center;gap:1mm;background:#1B2744;color:#fff;border-radius:4.5mm;padding:1.3mm 3mm 1.3mm 2.4mm;font-weight:600;font-size:9pt;text-decoration:none}.r svg{width:4mm}
+.b{display:flex;align-items:baseline;gap:1.8mm;margin-top:1.6mm;line-height:1.15}
+.b em{font-style:normal;font-weight:800;font-size:20pt;letter-spacing:-.015em}.b small{font-size:9pt;color:#5d6880}.b small:before{content:"["}.b small:after{content:"]"}
+.b strong{margin-left:auto;font-weight:700;font-size:15pt;color:#C8281E;text-align:right}
+r{color:#C8281E}mark{background:#FFDD70;color:inherit;border-radius:.6mm;padding:0 .6mm;margin:0 -.3mm}
+u{text-decoration-color:#F2B705;text-decoration-thickness:.7mm;text-underline-offset:.7mm;text-decoration-skip-ink:none}
+.c{font-weight:600;font-size:12pt;line-height:1.3;margin-top:.8mm}
+.o{font-size:9.5pt;line-height:1.35;margin-top:1mm}.o span{color:#5d6880}.cevirisiz .o{font-size:10pt}
+.sade .r{height:53mm}.sade .c{font-size:13pt;margin-top:1mm}.sade .b em{font-size:21pt}.sade .b strong{font-size:16pt}
+.sade .r{height:51.5mm;justify-content:flex-start}.sade .c{font-size:12.3pt}.sade .r a{font-size:8.5pt;padding:1.1mm 2.6mm 1.1mm 2mm;right:1.8mm;bottom:1.8mm}
+.an{font-weight:700;font-size:15pt;line-height:1.2;color:#C8281E;margin-top:.6mm}.an span{font-weight:600;font-size:11pt;color:#5d6880}
+/* kelime solda, anlam sagda; okunus kelimenin altinda */
+.sade .b{justify-content:space-between;gap:3mm;margin-top:2.2mm}.sade .b em{font-size:18.5pt}
+.sade .an{margin:0;font-size:15pt;text-align:right}.sade .an span{font-size:9.5pt}
+.ok{font-size:9pt;line-height:1.2;color:#5d6880;margin-top:1.3mm}
+.sade .c{font-size:12pt;margin-top:2.2mm}
+@font-face{font-family:P;src:url(font/Poppins-Black.ttf);font-weight:900}
+h1{font-weight:800;font-size:23pt;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}i{font-style:normal}
+.ac{font-size:13pt;line-height:1.35}
+/* kapak */
+.kapak{background:#1B2744;color:#FFF6E3;text-align:center;padding:0}.kapak>*{position:absolute;left:0;right:0}
+.kapak .ust{top:13mm;font-weight:700;font-size:9.6pt;letter-spacing:.04em}
+.kapak .sayi{top:16mm;font-weight:900;font-size:84pt;line-height:1.1;letter-spacing:-.035em;color:#FFCE3A}
+.kapak .alt{top:46.5mm;font-weight:800;font-size:21.5pt;line-height:1.1}
+.kapak .cizim{width:82mm;left:4mm;top:67mm}
+.kapak .marka{top:160mm;display:flex;justify-content:center;align-items:center;gap:2mm;font-weight:700;font-size:12pt}.marka img{width:7.5mm}
+/* nasil calisilir */
+.nasil{padding-top:8mm}.nasil h1{margin-bottom:4.5mm}
+.ad{height:28mm;border-radius:4mm;margin-bottom:2.6mm;padding:0 4mm 0 5mm;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.ad h2{font-weight:800;font-size:23pt;line-height:1.05;letter-spacing:-.02em}.ad p{font-size:10pt;line-height:1.3;margin-top:.8mm;white-space:nowrap}
+.a1{background:#FBF6D6;padding-right:0}.a1 img{height:28mm}.a2{background:#1B2744;color:#fff}.a3{background:#FFCE3A}.a4{background:#DDF3E6}
+.im svg{width:17mm;display:block}
+.kp{font-weight:800;font-size:15pt;display:flex;align-items:center;gap:1.5mm}.kp i{width:11mm;height:7mm;border-radius:1.5mm;background:#1B2744}
+.rn{margin-top:3.6mm;font-size:10.5pt;line-height:1.75}.rn .c{font-size:17pt;line-height:1.3;margin:0 0 1mm}.rn p:not(.c)>*{font-weight:700;margin:0 .6mm 0 0}
+/* 1-3-7 */
+.ara{background:#1B2744;color:#fff;padding-top:11mm}.ara h1{color:#FFCE3A}.ara .ac{margin:2mm 0 6mm}.ara footer,.acilis footer{color:#aeb8cc}
+.gn{height:30mm;border-radius:4mm;margin-bottom:3mm;padding:0 6mm;display:flex;align-items:center;gap:5mm;color:#1B2744}
+.gn b{font-weight:900;font-size:66pt;line-height:1;width:20mm;text-align:center}.gn span{font-weight:700;font-size:18pt}
+.g1{background:#FFF0B8}.g2{background:#FFDD70}.g3{background:#FFCE3A}
+.not{font-size:12pt;line-height:1.45;margin-top:5mm;font-weight:600}
+/* bolum acilisi */
+.acilis{background:#1B2744;color:#fff;text-align:center;padding-top:9mm}
+.bl{font-weight:700;font-size:15pt;letter-spacing:.12em}.no{font-weight:900;font-size:92pt;line-height:1;color:#FFCE3A}.on2{font-weight:700;font-size:15pt;margin-top:1mm}
+.kr{position:relative;overflow:hidden;border-radius:2mm;display:flex;justify-content:center}.kr img{height:100%}
+.kc{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin:5mm 0 5.5mm}.kc .kr{height:18.5mm}
+.basla{display:block;background:#FFCE3A;color:#1B2744;font-weight:800;font-size:16pt;border-radius:8mm;padding:2.4mm}
+.tk{font-size:8.5pt;line-height:1.45;margin-top:3mm;color:#d5dbe8}
+/* kendini dene */
+.dene{padding-top:10mm}.dene .ac{margin-top:.5mm}
+.dg{display:flex;gap:2.5mm;margin:2.5mm 0 3.5mm}.dg a{flex:1;text-align:center;font-weight:700;font-size:10.5pt;border-radius:5mm;padding:1.6mm 0;border:.35mm solid #1B2744}.dg .on{background:#FFCE3A;border-color:#FFCE3A}
+.iz{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.iz>div{height:19.3mm;border-radius:2.4mm}
+.iz i{position:absolute;left:1.4mm;top:1.4mm;min-width:5.4mm;height:5.4mm;line-height:5.4mm;border-radius:3mm;background:#1B2744;color:#fff;font-weight:700;font-size:8.5pt;text-align:center}
+.kl{position:relative;background:#EEF1F7;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15.5pt;padding-left:3mm}
+/* cevaplar */
+.cevap{padding-top:10mm}.cevap h2{font-weight:700;font-size:13pt;display:flex;justify-content:space-between;align-items:center;margin:4mm 0 1.5mm}.cevap h2 a{font-size:9pt;border:.3mm solid #1B2744;border-radius:4mm;padding:.7mm 3mm}
+.cl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:4mm}.cl p{font-weight:600;font-size:12pt;line-height:1.3;padding:1.05mm 0;border-bottom:.2mm solid #dfe3ea}.cl i{display:inline-block;width:7.5mm;color:#5d6880;font-size:9.5pt}
+.son{margin-top:5mm;background:#FFF0B8;border-radius:4mm;padding:3.4mm 4mm;text-align:center}.son b{display:block;font-weight:800;font-size:15pt}.son span{display:block;font-size:10pt}.son a{display:block;background:#1B2744;color:#fff;font-weight:700;font-size:11pt;border-radius:6mm;padding:1.6mm;margin-top:2.2mm}
+/* sikisan yerler */
+.sade .r{height:50.5mm}.sade .c{line-height:1.25;text-wrap:balance}
+.acilis{padding-top:7mm}.no{font-size:84pt}.kc{margin:4mm 0 4.5mm}
+.cevap h2{margin-top:3mm}.cl p{padding:.9mm 0}.son{margin-top:4mm}
+/* 2 ve 7 bolum once */
+.ara .gn{height:38mm}.gn p{font-size:11.5pt;line-height:1.35;margin-top:1mm}
+.orn{margin-top:6mm;border:.4mm solid #5a6a90;border-radius:4mm;padding:3.4mm 4mm}.orn p{font-size:11pt}.orn div{display:flex;gap:2.5mm;margin-top:2.2mm}.orn span{flex:1;text-align:center;background:#fff;color:#1B2744;font-weight:700;font-size:12pt;border-radius:5mm;padding:1.4mm}
+.ara .not{margin-top:4mm;font-size:11pt}
+/* takip */
+.takip .ad{height:34mm}
+.drm{margin-top:5mm;font-size:10.5pt}.drm p{display:flex;align-items:center;gap:2mm;padding:1.6mm 0}.drm b{width:21mm;font-size:12pt;font-weight:700}.drm i{width:6mm;height:6mm;border-radius:50%;border:1mm solid #FFCE3A}.drm .d2{background:#2E9E62;border-color:#2E9E62}
+.son div{display:flex;gap:2mm;margin-top:2.2mm}.son a{margin:0;white-space:nowrap}.son .isr{flex:1.7}.son .geri{flex:1;background:none;color:#1B2744;border:.35mm solid #1B2744}
+.takip .a1{padding-right:4mm}.drm i,.drm b{flex:none}.drm p{white-space:nowrap}.son .isr{border:.35mm solid #1B2744}
+/* genel bakis */
+.genel{padding-top:10mm}.genel .ac{margin:2mm 0 5mm}
+.gs{display:flex;align-items:center;gap:3.5mm;height:24mm;border-radius:4mm;padding:0 4mm;margin-bottom:2.6mm;background:#F2F4F9}
+.gs:nth-of-type(2){background:#1B2744;color:#fff}.gs:nth-of-type(3){background:#FFF0B8}.gs:nth-of-type(4){background:#DDF3E6}
+.gs b{font-weight:900;font-size:30pt;width:9mm;text-align:center;flex:none}.gs span{flex:1;font-size:10pt;line-height:1.3}.gs strong{display:block;font-weight:800;font-size:15pt;line-height:1.2}.gs em{font-style:normal;font-weight:700;font-size:24pt}
+.not2{font-size:10.5pt;line-height:1.45;margin-top:4mm;color:#5d6880}
+/* online anlatim */
+.onl{padding-top:10mm}.onl .ac{margin:2mm 0 4mm}
+.al{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}.al p{background:#FFF0B8;border-radius:2.6mm;padding:1.8mm 2.6mm;font-size:8.5pt;line-height:1.3}.al p:last-child{grid-column:span 2}.al b{display:block;font-weight:700;font-size:11pt}
+.ad3{list-style:none;counter-reset:a;margin-top:5mm}.ad3 li{counter-increment:a;position:relative;padding-left:11mm;margin-bottom:3.4mm;font-size:10pt;line-height:1.3}.ad3 b{display:block;font-weight:800;font-size:13pt}
+.ad3 li:before{content:counter(a);position:absolute;left:0;top:.6mm;width:7.5mm;height:7.5mm;border-radius:50%;background:#1B2744;color:#fff;font-weight:800;font-size:11pt;line-height:7.5mm;text-align:center}
+/* takip ornek ekran */
+.takip{padding-top:10mm}.takip .ac{margin:2mm 0 4.5mm}
+.ek{border:.5mm solid #1B2744;border-radius:5mm;padding:3mm}
+.bg{background:#1B2744;color:#fff;border-radius:3mm;padding:2.6mm 3.4mm;margin-bottom:1.5mm}.bg span{font-size:8.5pt;color:#FFCE3A;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.bg b{display:block;font-weight:800;font-size:15pt;line-height:1.25}.bg p{font-size:9.5pt;margin-top:1mm;display:flex;align-items:center;gap:1.5mm}.bg i{background:#FFCE3A;color:#1B2744;font-weight:700;border-radius:3mm;padding:.2mm 2.2mm}
+.sr{display:flex;align-items:center;gap:2.5mm;font-weight:700;font-size:11.5pt;padding:2.1mm .5mm;border-bottom:.25mm solid #dfe3ea}.sr span{margin-left:auto;font-weight:600;font-size:9.5pt;color:#5d6880}.sr i{width:4.6mm;height:4.6mm;border-radius:50%;flex:none}
+.d0{border:.6mm solid #c4cad6}.sr .d1{border:.9mm solid #FFCE3A}.sr .d2{background:#2E9E62}.bl2{border:0;color:#C8281E}.bl2 span{color:#C8281E}
+.takip .drm{margin-top:4mm}.kck{position:absolute;right:4.5mm;top:41mm;font-size:7.5pt;color:#5d6880}
+/* bolum sonu online */
+.onb{padding-top:10mm}.onb .ac{margin:1mm 0 3.5mm}
+.ob a{display:flex;align-items:center;gap:3mm;height:12.4mm;border:.35mm solid #dfe3ea;border-radius:3mm;padding:0 3mm;margin-bottom:1.7mm}.ob i{width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#FFCE3A;text-align:center;font-weight:800;font-size:10pt;flex:none}.ob span{flex:1;font-size:8.5pt;color:#5d6880;line-height:1.25}.ob b{display:block;font-weight:700;font-size:12pt;color:#1B2744}.ob em{font-style:normal;font-weight:700;font-size:17pt}
+.isr2{display:block;text-align:center;background:#1B2744;color:#fff;font-weight:800;font-size:13pt;border-radius:7mm;padding:2.3mm;margin-top:3mm}.kck2{font-size:8.5pt;line-height:1.35;color:#5d6880;text-align:center;margin-top:1.6mm}
+.kck{position:static;text-align:right;margin-top:1mm}.takip .drm{margin-top:2.5mm}
+/* 5 adimli nasil calisilir */
+.nasil .ad{height:24.5mm;margin-bottom:2.2mm}.nasil .ad h2{font-size:20pt}.nasil .a1 img{height:24.5mm}.a5{background:#F2F4F9}.nasil .im svg{width:14mm}
+.rn2{font-size:10pt;line-height:1.4;margin-top:3mm}.rn2 mark,.rn2 r{font-weight:700}
+.nasil .not2{margin-top:2mm;font-size:9.5pt}
+.al{grid-template-columns:1fr 1fr}.al p:last-child{grid-column:auto}.al p{padding:2.6mm 3mm;font-size:9pt}.al b{font-size:12.5pt}
+.onl .not2{font-size:9.5pt;margin-top:1mm}
+.sy{width:6mm;font-weight:800;font-size:8.5pt;color:#2E9E62;flex:none}
+/* hatirla */
+.hat{padding-top:10mm}.hat .ac{margin:1mm 0 2.5mm}
+.hb{font-weight:700;font-size:10pt;color:#5d6880;margin:2.2mm 0 1.2mm}
+.hz{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm}.hz .kr{height:21mm}
+.hc{font-size:8.5pt;color:#8a93a8;margin-top:3mm}
+.basla2{display:block;text-align:center;background:#FFCE3A;font-weight:800;font-size:12pt;border-radius:7mm;padding:2.2mm;margin-top:2.5mm}
+.nasil{padding-top:7mm}.nasil h1{margin-bottom:3.5mm}.nasil .ad{height:23mm;margin-bottom:2mm}.nasil .a1 img{height:23mm}.rn2{margin-top:2.5mm}
+/* tek baglanti */
+.ses{display:flex;align-items:center;justify-content:center;gap:2mm;margin-top:2.5mm;border:.4mm solid #FFCE3A;color:#FFCE3A;font-weight:700;font-size:12pt;border-radius:8mm;padding:2mm}.ses svg{width:5.5mm}
+.acilis .kc{margin:3.5mm 0 4mm}.acilis .tk{margin-top:2.5mm}
+.tek{display:block;background:#FFCE3A;border-radius:5mm;padding:4mm 5mm;margin:1mm 0 4mm}.tek span{display:block;font-size:9.5pt;font-weight:600}.tek b{display:block;font-weight:900;font-size:21pt;line-height:1.15}
+.icd{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}.icd p{background:#F2F4F9;border-radius:2.6mm;padding:2.2mm 3mm;font-size:8.5pt;line-height:1.3;color:#5d6880}.icd b{display:block;font-weight:700;font-size:11pt;color:#1B2744}
+.onb .isr2{margin-top:4mm}
+/* hatirla kartli */
+.hk{display:flex;gap:3mm;height:27.5mm;align-items:center;border-bottom:.25mm solid #dfe3ea}.hk>.kr{width:33mm;height:24.5mm;flex:none}.hk>div:last-child{flex:1;min-width:0}
+.hb2{font-size:7.5pt;font-weight:600;color:#8a93a8}.hw{font-weight:800;font-size:15pt;line-height:1.15}.ha{font-weight:700;font-size:11pt;color:#C8281E;line-height:1.3}.ha span{font-weight:600;font-size:8.5pt;color:#5d6880}.hs{font-weight:600;font-size:9pt;line-height:1.3;margin-top:.5mm}
+.hat .ac{margin-bottom:1.5mm}.hat:not(#hatirla){padding-top:9mm}
+.acilis{padding-top:6mm}.no{font-size:72pt}.acilis .kc .kr{height:16.5mm}.acilis .kc{margin:3mm 0 3.5mm}.basla{padding:2mm}
+.son .geri2{display:block;background:#1B2744;color:#fff;font-weight:700;font-size:11pt;border-radius:6mm;padding:1.6mm;margin-top:2.2mm}
+/* tam kitap (27 Ara): bolum listesi, 11 kelimelik son bolum, sigdirma */
+.liste{padding-top:8mm}.liste h1{margin-bottom:1mm}.liste .ac{font-size:10.5pt;margin-bottom:3mm}
+.lz{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5mm}.lz a{height:12mm;border-radius:2.4mm;background:#EEF1F7;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center}
+.lz a.h{background:#FFF0B8}
+header a{color:#1B2744;font-weight:700}
+.sade .b em{white-space:nowrap}.sade .an{min-width:0}
+footer a{text-decoration:underline}
+.cl p{display:flex;align-items:center}.cl i{flex:none}
+.cevap.sik h2{margin:2mm 0 .8mm}.cevap.sik .cl p{padding:.45mm 0;line-height:1.2}.cevap.sik .son{margin-top:2.5mm;padding:2.4mm 4mm}

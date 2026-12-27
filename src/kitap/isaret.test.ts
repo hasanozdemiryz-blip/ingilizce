@@ -21,6 +21,12 @@ describe('isaretle', () => {
       '[Saksıdaki] çiçeği büyütmeyi <başardı>',
     );
   });
+  test('cok kelimeli cagrisim butun isaretlenir', () => {
+    expect(yaz(isaretle({ hook: 'şu gar', tr: 'şeker', sentence: 'Şu garda şeker satıyorlar' }))).toBe(
+      '[Şu garda] <şeker> satıyorlar',
+    );
+    expect(yaz(isaretle({ hook: 'gard almak', tr: 'korumak', sentence: 'Gard al, korun' }))).toBe('[Gard] al, <korun>');
+  });
   test('kancasiz kartta yalniz anlam', () => {
     expect(yaz(isaretle({ hook: '', tr: 'hazine', sentence: 'Kumda bir hazine sandığı buldular' }))).toBe(
       'Kumda bir <hazine> sandığı buldular',

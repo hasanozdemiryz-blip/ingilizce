@@ -1,0 +1,1005 @@
+# Kitap okunuslari (27 Ara 2026): kelime-ek.txt disinda kalan kitap kelimeleri. id|okunus
+# Yazim kurali kelime-ek.txt ile ayni: yaklasik, Turkce harflerle. Dogrusu icin Dinle.
+succeed|sıksiid
+delicious|dilişıs
+mash|meş
+chop|çop
+recipe|resıpi
+ancient|eynşınt
+trust|trast
+genius|ciinyıs
+advice|ıdvays
+device|divays
+excuse|ikskyuus
+promise|promis
+secret|siikrıt
+share|şer
+treasure|trejır
+honest|onıst
+compass|kampıs
+neighbour|neybır
+thirsty|törsti
+guest|gest
+reward|rivord
+backpack|bekpek
+decide|disayd
+crazy|kreyzi
+funny|fani
+dice|days
+awesome|oosım
+bowling-alley|bouling eli
+buddy|badi
+chit-chat|çit çet
+exhibition|eksibişın
+faultless|foltlıs
+friendship|frendşip
+laid-back|leyd bek
+loyalty|loyılti
+mate|meyt
+mutual|myuuçuıl
+priceless|prayslıs
+receiver|risiivır
+regularly|regyulırli
+sender|sendır
+stuffed|staft
+thrilling|triling
+unconditional|ankındişınıl
+apologise|ıpolıcayz
+fashionable|feşınıbıl
+loyal|loyıl
+brilliant|brilyınt
+occupied|okyupayd
+outgoing|autgouing
+rarely|rerli
+relaxed|rilekst
+reliable|rilayıbıl
+remain|rimeyn
+respectful|rispektfıl
+supportive|sıportiv
+classmate|klasmeyt
+truth|truut
+rely-on|rilay on
+that-s-why|dets vay
+archery|arçıri
+suffer|safır
+casual|kejuıl
+crunch|kranç
+fizzy|fizi
+folk|fouk
+fond-of|fond ıv
+gain|geyn
+hang-out|heng aut
+impressive|impresiv
+pitch|piç
+push-up|puş ap
+ridiculous|ridikyulıs
+rope|roup
+sleeping-bag|sliiping beg
+squad|skuod
+types-of-music|tayps ıv myuuzik
+youth|yuut
+admire|ıdmayır
+advise|ıdvayz
+drummer|dramır
+educational|ecukeyşınıl
+hiking|hayking
+historical|historikıl
+latest|leytıst
+seldom|seldım
+weekday|viikdey
+dislike|dislayk
+english|ingliş
+can-t-stand|kaant stend
+keen-on|kiin on
+hang-around|heng ıraund
+casual-clothes|kejuıl kloudz
+cuisine|kuiziin
+dough|dou
+flour|flauır
+grater|greytır
+ingredient|ingriidiyınt
+pan|pen
+pour|por
+argue|argyuu
+preparation|prepıreyşın
+salty|solti
+saucepan|soospen
+spicy|spaysi
+spread|spred
+sprinkle|sprinkıl
+whisk|visk
+cause|kooz
+refuse|rifyuuz
+attend|ıtend
+batter|betır
+celery|selıri
+cinnamon|sinımın
+dissolve|dizolv
+divide|divayd
+garlic|garlik
+grated|greytid
+gravity|greviti
+conduct|kındakt
+knead|niid
+parsley|parsli
+pot|pot
+prawn|proon
+preheat|priihiit
+raisin|reyzın
+slightly|slaytli
+smooth|smuud
+starch|starç
+stir|stör
+strain|streyn
+tender|tendır
+tray|trey
+mussel|masıl
+mysterious|mistiriyıs
+feature|fiiçır
+olive|oliv
+baking-powder|beyking paudır
+back-up|bek ap
+best-friend|best frend
+frying-pan|fraying pen
+rolling-pin|rouling pin
+set-aside|set ısayd
+patience|peyşıns
+unbearable|anberıbıl
+come-over|kam ouvır
+addiction|ıdikşın
+appointment|ıpoyntmınt
+clarification|klerifikeyşın
+cons|konz
+count-on|kaunt on
+eat-out|iit aut
+incredible|inkredıbıl
+dial|dayıl
+disturb|distörb
+doorbell|dorbel
+get-on-well-with|get on vel vit
+engaged|ingeycd
+evolve|ivolv
+extension|ikstenşın
+discover|diskavır
+go-for-a-walk|gou for ı vook
+hang-on|heng on
+hang-up|heng ap
+incident|insidınt
+plant|plent
+misunderstanding|misandırstending
+tyre|tayır
+avalanche|evılanş
+municipality|myunisipeliti
+response|rispons
+science-fiction|sayıns fikşın
+pros|prouz
+quickness|kuiknıs
+invite|invayt
+dessert|dizört
+serious|siriyıs
+security|sikyuriti
+staff|staf
+application|eplikeyşın
+support|sıport
+caller|kolır
+delivery|dilivıri
+graduation|grecueyşın
+also|olsou
+reminder|rimayndır
+you-re-welcome|yor velkım
+waste-time|veyst taym
+become|bikam
+dial-a-number|dayıl ı nambır
+access|ekses
+account|ıkaunt
+better|betır
+boring|boring
+aim|eym
+attachment|ıteçmınt
+browse|brauz
+browser|brauzır
+describe|diskrayb
+confirm|kınförm
+connection|kınekşın
+delete|diliit
+fun|fan
+instant|instınt
+log-in|log in
+give|giv
+notification|noutifikeyşın
+password|pasvörd
+properly|propırli
+guess|ges
+register|recistır
+subscriber|sıbskraybır
+idea|aydiyı
+important|importınt
+usage|yuusic
+vary-from|veri from
+individual|indivicuıl
+instead|insted
+addict|edikt
+introduce|intrıdyuus
+invitation|inviteyşın
+harmful|harmfıl
+percent|pırsent
+learn|lörn
+letter|letır
+username|yuuzırneym
+visual|vijuıl
+log-off|log of
+lie|lay
+surf-the-internet|sörf di intırnet
+isolated|aysıleytid
+adventurous|ıdvençırıs
+mean|miin
+need|niid
+ambitious|embişıs
+amusing|ımyuuzing
+offer|ofır
+caving|keyving
+patient|peyşınt
+personality|pörsıneliti
+challenging|çelıncing
+courage|karic
+demonstration|demınstreyşın
+reason|riizın
+same|seym
+disappointing|disıpoynting
+entertaining|entırteyning
+fascinating|fesineyting
+still|stil
+sure|şur
+glove|glav
+hang-gliding|heng glayding
+helmet|helmıt
+thing|ting
+individually|indivicuıli
+kayaking|kayeking
+magnificent|megnifisınt
+understand|andırstend
+want|vont
+motor-racing|moutır reysing
+paddle|pedıl
+birthday|börtdey
+skateboarding|skeytbording
+dear|diyır
+believe|biliiv
+skyscraper|skayskreypır
+steering|stiring
+wrist-guards|rist gardz
+similar|similır
+absolutely|ebsıluutli
+amused|ımyuuzd
+cave|keyv
+both|bout
+each|iiç
+excitement|iksaytmınt
+rare|rer
+row|rou
+either|aydır
+neither|naydır
+scenery|siinıri
+amusement-park|ımyuuzmınt park
+scuba-diving|skuubı dayving
+another|ınadır
+thank-you|tenk yuu
+outdoor-activities|autdor ektivitiz
+all-inclusive|ol inkluusiv
+sorry|sori
+please|pliiz
+nice|nays
+good|gud
+countryside|kantrisayd
+love|lav
+people|piipıl
+delight|dilayt
+as-soon-as-possible|ez suun ez posıbıl
+break-a-promise|breyk ı promis
+fountain|fauntın
+historic-site|historik sayt
+landmark|lendmark
+keep-a-promise|kiip ı promis
+keep-a-secret|kiip ı siikrıt
+monument|monyumınt
+preserve|prizörv
+province|provins
+tell-a-lie|tel ı lay
+each-other|iiç adır
+refresh|rifreş
+rural|rurıl
+give-advice|giv ıdvays
+have-a-lot-in-common|hev ı lot in komın
+settlement|setılmınt
+urban|örbın
+interested-in|intrıstid in
+spend-time|spend taym
+entertainment|entırteynmınt
+of-course|ıv kors
+not-at-all|not ıt ol
+escape|iskeyp
+gorgeous|gorcıs
+feel-alone|fiil ıloun
+board-game|bord geym
+heritage|heritic
+hospitable|hospitıbıl
+fashion|feşın
+sunbathe|sanbeyd
+tiring|tayıring
+map|mep
+prefer|priför
+unbelievable|anbiliivıbıl
+sightseeing-tour|saytsiing tur
+dust-the-shelves|dast dı şelvz
+recommend|rekımend
+relationship|rileyşınşip
+household|haushould
+teenager|tiineycır
+janitor|cenitır
+laundry|loondri
+load-the-dishwasher|loud dı dişvoşır
+adult|edalt
+always|olveyz
+moral|morıl
+neat|niit
+obey-the-rules|obey dı ruulz
+amazing|ımeyzing
+obligation|obligeyşın
+respect|rispekt
+responsibility|risponsıbiliti
+set-the-table|set dı teybıl
+slipper|slipır
+different|difrınt
+annoy|ınoy
+elder|eldır
+enjoy|incoy
+everywhere|evriver
+housework|hausvörk
+mess|mes
+peaceful|piisfıl
+express|ikspres
+follow|folou
+responsible|risponsıbıl
+dishwasher|dişvoşır
+vacuum-the-carpet|vekyum dı karpıt
+hate|heyt
+healthy|helti
+responsible-for|risponsıbıl for
+achievement|ıçiivmınt
+mostly|moustli
+national|neşınıl
+cell|sel
+reach|riiç
+rest|rest
+evaluate|ivelyueyt
+examine|igzemin
+explode|iksploud
+sometimes|samtaymz
+suggest|sıcest
+explore|iksplor
+high-tech|hay tek
+observe|ıbzörv
+think|tink
+ticket|tikıt
+safety|seyfti
+scientific|sayıntifik
+usually|yuujuıli
+wear|ver
+speciality|speşieliti
+vaccination|veksineyşın
+weather|vedır
+weekend|viikend
+well-equipped|vel ikuipt
+appreciate|ıpriişieyt
+calculator|kelkyuleytır
+while|vayl
+childhood|çayldhud
+deserve|dizörv
+engineering|encinıring
+explorer|iksplorır
+forever|fırevır
+inventor|inventır
+masterpiece|mastırpiis
+poem|pouım
+struggle|stragıl
+typewriter|taypraytır
+unique|yuniik
+universe|yuunivörs
+bored|bord
+wonder|vandır
+printing-press|printing pres
+insist-on|insist on
+magazine|megıziin
+decrease|dikriis
+destructive|distraktiv
+drought|draut
+movie|muuvi
+earthquake|örtkueyk
+eco-friendly|iikou frendli
+game|geym
+extinct|ikstinkt
+flood|flad
+glacier|gleysiır
+play|pley
+watch|voç
+global-warming|gloubıl vorming
+hurricane|harikeyn
+landslide|lendslayd
+pollute|pıluut
+precaution|prikooşın
+rainforest|reynforıst
+often|ofın
+rechargeable|riiçarcıbıl
+renewable|rinyuuıbıl
+rescue|reskyuu
+never|nevır
+rather|radır
+survivor|sırvayvır
+treatment|triitmınt
+quite|kuayt
+monday|mandey
+waste|veyst
+agriculture|egrikalçır
+tuesday|tyuuzdey
+wednesday|venzdey
+damage|demic
+deforestation|diiforısteyşın
+lack|lek
+thursday|törzdey
+friday|fraydey
+lightning|laytning
+shortage|şortic
+saturday|setırdey
+sunday|sandey
+solid|solid
+sudden|sadın
+surface|sörfis
+morning|morning
+afternoon|aftırnuun
+warn|vorn
+soil|soyl
+rescue-team|reskyuu tiim
+evening|iivning
+today|tıdey
+month|mant
+time|taym
+late|leyt
+start|start
+finish|finiş
+work-out|vörk aut
+free-time|frii taym
+do-exercise|duu eksırsayz
+form-a-band|form ı bend
+team-sport|tiim sport
+for-example|for igzampıl
+to-be-honest|tı bi onıst
+boil|boyl
+kitchen-tool|kiçın tuul
+meal|miil
+oven|avın
+spoon|spuun
+add|ed
+bean|biin
+cover|kavır
+difficult|difikılt
+first|först
+hour|auır
+later|leytır
+minute|minit
+next|nekst
+nut|nat
+pepper|pepır
+place|pleys
+remember|rimembır
+remove|rimuuv
+rise|rayz
+second|sekınd
+shape|şeyp
+phobia|foubiyı
+top|top
+use|yuuz
+food|fuud
+drink|drink
+breakfast|brekfıst
+lunch|lanç
+onion|anyın
+survive|sırvayv
+thriller|trilır
+tournament|turnımınt
+milk|milk
+fruit|fruut
+vegetable|vectıbıl
+sweet|suiit
+water|votır
+order|ordır
+half|haf
+generation|cenıreyşın
+piece|piis
+customer|kastımır
+a-pinch-of-salt|ı pinç ıv solt
+after-that|aftır det
+how-long|hau long
+how-many|hau meni
+how-much|hau maç
+available|ıveylıbıl
+bad-line|bed layn
+call|kol
+connect|kınekt
+conversation|konvırseyşın
+customer-service|kastımır sörvis
+campfire|kempfayır
+get-back|get bek
+get-in-touch|get in taç
+hold|hould
+line|layn
+notice|noutis
+pick-up|pik ap
+polite|pılayt
+put-someone-through|put samvan truu
+begin|bigin
+change|çeync
+fine|fayn
+great|greyt
+hear|hiır
+ill|il
+harmonic|harmonik
+imagine|imecin
+leave|liiv
+possible|posıbıl
+repeat|ripiit
+replace|ripleys
+shout|şaut
+try|tray
+relaxing|rileksing
+self-disciplined|self disiplind
+way|vey
+company|kampıni
+wait|veyt
+speak|spiik
+tonight|tınayt
+tomorrow|tımorou
+date|deyt
+snob|snob
+now|nau
+again|ıgen
+bill|bil
+hold-on|hould on
+put-through|put truu
+at-the-moment|ıt dı moumınt
+just-a-minute|cast ı minit
+terrific|tırifik
+trekking|treking
+trendy|trendi
+keep-in-touch|kiip in taç
+take-care|teyk ker
+get-well-soon|get vel suun
+feel-better|fiil betır
+make-a-phone-call|meyk ı foun kol
+send-a-message|send ı mesic
+smartphone|smartfoun
+documentary|dokyumentri
+how-often|hau ofın
+o-clock|ıklok
+comment|koment
+develop|divelıp
+habit|hebit
+recent|riisınt
+reply|riplay
+rap|rep
+research|risörç
+screen|skriin
+search-engine|sörç encin
+sign-up|sayn ap
+social-networking-site|souşıl netvörking sayt
+careful|kerfıl
+dangerous|deyncırıs
+useful|yuusfıl
+computer|kımpyuutır
+survey|sörvey
+personal|pörsınıl
+daily|deyli
+by-mistake|bay misteyk
+make-new-friends|meyk nyuu frendz
+mix|miks
+meet-strangers|miit streyncırz
+personal-information|pörsınıl infırmeyşın
+social-media|souşıl miidiyı
+dry-suit|dray suut
+exciting|iksayting
+extreme-sports|ikstriim sports
+instructor|instraktır
+roast|roust
+life-vest|layf vest
+take-risks|teyk risks
+wet-suit|vet suut
+adventure|ıdvençır
+cycling|saykling
+desert|dezırt
+disagree|disıgrii
+tasty|teysti
+famous|feymıs
+height|hayt
+high|hay
+less|les
+nature|neyçır
+other|adır
+skiing|skiing
+combine|kımbayn
+cumin|kamin
+travel|trevıl
+ride|rayd
+bike|bayk
+scared|skerd
+afraid|ıfreyd
+accident|eksidınt
+mixture|miksçır
+outside|autsayd
+have-a-picnic|hev ı piknik
+afraid-of|ıfreyd ıv
+fall-down|fol daun
+hot-air-balloon|hot er bıluun
+would-rather|vud radır
+on-my-own|on may oun
+saffron|sefrın
+soak|souk
+so-far|sou far
+winter-sports|vintır sports
+architecture|arkitekçır
+bed-and-breakfast|bed ınd brekfıst
+capital|kepitıl
+journey|cörni
+region|riicın
+syrup|sirıp
+square|skuer
+trip|trip
+attractive|ıtrektiv
+beautiful|byuutifıl
+big|big
+build|bild
+compare|kımper
+accept|ıksept
+lemonade|lemıneyd
+book-fair|buk fer
+concert|konsırt
+country|kantri
+excited|iksaytid
+expensive|ikspensiv
+happen|hepın
+history|histıri
+huge|hyuuc
+island|aylınd
+cool|kuul
+concentration|konsıntreyşın
+contact|kontekt
+event|ivent
+instrument|instrumınt
+keep|kiip
+lovely|lavli
+noisy|noyzi
+opinion|ıpinyın
+perfect|pörfikt
+public|pablik
+quiet|kuayıt
+memo|memou
+reservation|rezırveyşın
+text|tekst
+ask|ask
+care|ker
+ready|redi
+rich|riç
+sail|seyl
+spend|spend
+stay|stey
+terrible|terıbıl
+together|tıgedır
+click|klik
+communication|kımyuunikeyşın
+experience|ikspiriyıns
+ignore|ignor
+update|apdeyt
+traditional|trıdişınıl
+world|vörld
+city|siti
+flight|flayt
+plane|pleyn
+centre|sentır
+street|striit
+upload|aploud
+vlogger|vlogır
+disadvantage|disıdvantic
+reset|riiset
+match|meç
+arrive|ırayv
+return|ritörn
+price|prays
+century|sençıri
+july|culay
+august|ogıst
+summer|samır
+aerobatic|erıbetik
+bungee-jumping|banci camping
+canoeing|kınuuing
+paragliding|perıglayding
+party|parti
+in-my-opinion|in may ıpinyın
+have-a-rest|hev ı rest
+have-been-to|hev biin tu
+school-trip|skuul trip
+book-a-room|buk ı ruum
+arrive-on-time|ırayv on taym
+clean-up|kliin ap
+rafting|rafting
+risky|riski
+positive|pozitiv
+accommodation|ıkomıdeyşın
+attraction|ıtrekşın
+do-the-laundry|duu dı loondri
+do-chores|duu çorz
+keep-promises|kiip promisiz
+keep-quiet|kiip kuayıt
+make-the-bed|meyk dı bed
+pay-the-bill|pey dı bil
+prepare|priper
+authentic|otentik
+bamboo-bungalow|bembuu bangılou
+boutique-hotel|buutiik houtel
+ceremony|serımıni
+cultural|kalçırıl
+return-books|ritörn buks
+take-out-the-garbage|teyk aut dı garbic
+tidy-up|taydi ap
+to-do-list|tı duu list
+tradition|trıdişın
+wash-the-dishes|voş dı dişiz
+water-the-plants|votır dı plants
+destination|destineyşın
+resort|rizort
+souvenir|suuvınir
+amphitheatre|emfitiyıtır
+cruise|kruuz
+article|artikıl
+complain|kımpleyn
+hard|hard
+lesson|lesın
+mind|maynd
+necessary|nesıseri
+right|rayt
+expedition|ekspidişın
+location|loukeyşın
+equipment|ikuipmınt
+transportation|trensporteyşın
+duty|dyuuti
+iron|ayırn
+rude|ruud
+say|sey
+task|task
+tidy|taydi
+bathroom|batruum
+clothes|kloudz
+training|treyning
+band|bend
+periodically|piriyodikli
+chat|çet
+comfortable|kamftıbıl
+house|haus
+home|houm
+family|femıli
+mother|madır
+father|fadır
+sister|sistır
+grandparents|grendperınts
+easy|iizi
+sweep|suiip
+biochemist|bayoukemist
+cure|kyur
+diagnose|dayıgnouz
+grandfather|grendfadır
+husband|hazbınd
+parents|perınts
+boy|boy
+old|ould
+little|litıl
+small|smol
+portable|portıbıl
+solar-panel|soulır penıl
+hobby|hobi
+pop|pop
+jazz|cez
+long|long
+black|blek
+white|vayt
+brown|braun
+green|griin
+dry-the-dishes|dray dı dişiz
+walk-the-dog|vook dı dog
+music|myuuzik
+basketball|baskıtbol
+football|futbol
+sport|sport
+favourite|feyvrıt
+pocket-money|pokıt mani
+take-care-of|teyk ker ıv
+do-the-shopping|duu dı şoping
+in-charge-of|in çarc ıv
+busy-with|bizi vit
+disease|diziiz
+do-an-experiment|duu ın iksperimınt
+popular|popyulır
+cinema|sinımı
+erosion|iroujın
+video|vidiyou
+social|souşıl
+find-out|faynd aut
+invent|invent
+researcher|risörçır
+result|rizalt
+search|sörç
+test-tube|test tyuub
+allow|ılau
+train|treyn
+photo|foutou
+tornado|torneydou
+volcano|volkeynou
+liquid|likuid
+borrow|borou
+bring|bring
+carry|keri
+create|krieyt
+discovery|diskavıri
+education|ecukeyşın
+experiment|iksperimınt
+beef|biif
+finally|faynıli
+fridge|fric
+method|metıd
+salad|selıd
+fact|fekt
+forget|fırget
+human|hyuumın
+improve|impruuv
+invention|invenşın
+journalist|cörnılist
+lend|lend
+tomato|tımatou
+cake|keyk
+chocolate|çoklıt
+restaurant|restıront
+message|mesic
+live|liv
+paint|peynt
+publish|pabliş
+realize|riyılayz
+science|sayıns
+scientist|sayıntist
+space|speys
+arrange|ıreync
+phone|foun
+mobile|moubayl
+email|iimeyl
+address|ıdres
+strange|streync
+writer|raytır
+chemistry|kemistri
+medicine|medisın
+health|helt
+hospital|hospitıl
+tool|tuul
+secretary|sekrıtri
+check|çek
+sound|saund
+download|daunloud
+online|onlayn
+solve|solv
+step|step
+discuss|diskas
+interest|intrıst
+language|lenguic
+wrong|rong
+word|vörd
+post|poust
+website|vebsayt
+advantage|ıdvantic
+affect|ıfekt
+broken|broukın
+write|rayt
+teacher|tiiçır
+student|styuudınt
+school|skuul
+classroom|klasruum
+homework|houmvörk
+library|laybrıri
+communicate|kımyuunikeyt
+detail|diiteyl
+member|membır
+internet|intırnet
+blog|blog
+subject|sabcikt
+change-the-world|çeync dı vörld
+get-better|get betır
+look-for|luk for
+thanks-to|tenks tu
+light-bulb|layt balb
+destroy|distroy
+network|netvörk
+television|telivijın
+radio|reydiyou
+extreme|ikstriim
+agree|ıgrii
+wooden|vudın
+disappear|disıpiır
+disaster|dizastır
+heat-up|hiit ap
+heat-trapping-gases|hiit treping gesiz
+produce|prıdyuus
+protect|prıtekt
+camping|kemping
+culture|kalçır
+dirty|dörti
+natural|neçrıl
+organize|orgınayz
+provide|prıvayd
+recycle|riisaykıl
+source|sors
+water-shortage|votır şortic
+blow|blou
+climate|klaymıt
+enough|inaf
+palace|pelıs
+theatre|tiyıtır
+museum|myuziyım
+tourist|turist
+tour|tur
+environment|invayrınmınt
+factory|fektıri
+future|fyuuçır
+government|gavırnmınt
+increase|inkriis
+injury|incıri
+land|lend
+visit|vizit
+local|loukıl
+modern|modırn
+festival|festivıl
+pet|pet
+mountain|mauntın
+movement|muuvmınt
+past|past
+prevent|privent
+river|rivır
+save|seyv
+snow|snou
+cousin|kazın
+lab|leb
+planet|plenit
+process|prouses
+design|dizayn
+strong|strong
+suggestion|sıcesçın
+wave|veyv
+wind|vind
+earth|ört
+heat|hiit
+area|eriyı
+novel|novıl
+physics|fiziks
+record|rekord
+doctor|doktır
+project|procekt
+life|layf
+reduce|ridyuus
+air-pollution|er pıluuşın
+climate-change|klaymıt çeync
+first-aid|först eyd
+natural-disaster|neçrıl dizastır
+forest-fire|forıst fayır
+problem|problım
+university|yuunivörsiti
+course|kors
+temperature|tempriçır
+ocean|ouşın
+deal-with|diil vit
+lead-to|liid tu
+run-out-of|ran aut ıv
+stay-away|stey ıvey
+warm-up|vorm ap
+grow-crops|grou krops

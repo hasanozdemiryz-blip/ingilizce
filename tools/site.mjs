@@ -41,6 +41,12 @@ const oku = (p) => fs.readFileSync(path.join(SITE, p), 'utf8');
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/**
+ * KITAP (21/27 Ara): SITE_KITAP=0 eski ucretsiz platform sitesini uretir. Varsayilan
+ * kitap sitesi: menu "Kitabı al", footer kitap, /en/ kapali (ucretsiz uygulamayi
+ * anlatiyordu; kitap Turkce bilenler icin) -> ana sayfaya yonlenir.
+ */
+const KITAP_SITE = process.env.SITE_KITAP !== '0';
 /** Ust menu — masaustunde yatay, telefonda acilir liste. */
 const MENU = [
   ['/#yontem', 'Nasıl çalışıyor?'],
@@ -201,6 +207,17 @@ const KABUK = {
   },
 };
 
+if (KITAP_SITE) {
+  Object.assign(KABUK.tr, {
+    BASLA: 'Kitabı al',
+    UYGULAMA: 'Kitap',
+    NASIL: 'Nasıl çalışılır?',
+    NEDEN: 'Çağrışım yöntemi',
+    ALT_TANIM: 'Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime. Telefonda açılan resimli kelime kitabı ve online alıştırmaları.',
+    ALT_SLOGAN: 'Ödeme Shopier ile · Bölüm 1 ücretsiz',
+  });
+}
+
 const DUNYA =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
 
@@ -209,6 +226,7 @@ const DUNYA =
  * ana sayfaya gidiyor. Tiklaninca secim uygulamaya da yaziliyor (kabuk.html).
  */
 function dilSecici(dil, trYol, enYol) {
+  if (KITAP_SITE) return '';
   const bag = (kod, yol, ad, baslik) =>
     `<a href="${yol}" hreflang="${kod}" lang="${kod}" title="${baslik}" data-dil="${kod}"${dil === kod ? ' aria-current="true"' : ''}>${ad}</a>`;
   return `    <div class="dil" role="group" aria-label="Dil / Language">
@@ -270,16 +288,15 @@ const SSS_ESKI = [
   SITE_KITAP=0 ile eski ana sayfa uretilir. Satis gunu Shopier baglantisi
   KITAP_AL'a yazilir; bos kalirsa dugme sayfadaki "Kitabi al" bolumune iner.
 */
-const KITAP_SITE = process.env.SITE_KITAP !== '0';
 const KITAP_AL = process.env.KITAP_AL || '#satin-al';
 const SSS_KITAP = [
   [
     'Kitap nedir?',
-    'Telefonda okunmak için hazırlanmış bir PDF: hafıza teknikleri ve görsellerle 1.400 İngilizce kelime. Her kelimede büyük bir resim, okunuşu, anlamı ve kelimeyi bildiğin bir Türkçe kelimeye bağlayan kısa bir cümle var. Bölümler 12 kelimelik.',
+    'Telefonda okunmak için hazırlanmış bir PDF: hafıza teknikleri ve görsellerle 1.400 İngilizce kelime. Her kelimede büyük bir resim, okunuşu, anlamı ve kısa bir Türkçe cümle var; 550’den fazla kelimede cümle, kelimeyi bildiğin bir Türkçe kelimeye de bağlıyor. Bölümler 12 kelimelik.',
   ],
   [
     'Çağrışım ne demek?',
-    'İngilizce kelimenin aklına getirdiği Türkçe kelime. Örnek: dirt (kir) kulağa “dert” gibi geliyor, cümlesi “Kir dert oldu.” Kitapta sarı İngilizcesini hatırlatır, kırmızı anlamıdır.',
+    'İngilizce kelimenin aklına getirdiği Türkçe kelime. Örnek: dirt (kir) kulağa “dert” gibi geliyor, cümlesi “Kir dert oldu.” Kitapta sarı İngilizcesini hatırlatır, kırmızı anlamıdır. Her kelimenin böyle bir benzeri yok; olmayanlarda resim ve cümle anlamı gösterir.',
   ],
   [
     'Kitap bana nasıl gelir?',
@@ -652,7 +669,7 @@ const TEST_JS = `<script>
       kutu.innerHTML = '';
       if (i >= sorular.length) {
         var s = document.createElement('p'); s.className = 'test-sonuc';
-        s.innerHTML = '<b>' + dogru + ' / ' + sorular.length + '</b> doğru. ' + (dogru === sorular.length ? 'Harika!' : 'Kaçırdıklarını platformda tekrar edebilirsin.');
+        s.innerHTML = '<b>' + dogru + ' / ' + sorular.length + '</b> doğru. ' + (dogru === sorular.length ? 'Harika!' : 'Kaçırdıklarına yukarıdan bir daha bak.');
         var t = document.createElement('button'); t.type = 'button'; t.className = 'btn btn-beyaz'; t.textContent = 'Tekrar çöz';
         t.onclick = function () { i = 0; dogru = 0; goster(); };
         kutu.appendChild(s); kutu.appendChild(t); return;
@@ -1124,8 +1141,9 @@ async function derle(hedef) {
         <div class="mini-test" data-test="${esc(JSON.stringify(kelimeTesti(k, benzer)))}"><p>Mini test için JavaScript gerekiyor.</p></div>
       </div>
       <div class="cagri">
-        <p>${k.en} ve ${setKartlari.length - 1} kelime daha platformda çağrışımı ve görseliyle seni bekliyor.</p>
-        <a class="btn btn-lacivert" href="${baslaYol('genel')}" data-basla>Hemen başla</a>
+        ${KITAP_SITE ? `<p>Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime: resimli kelime kitabı. Bölüm 1'i ücretsiz dene.</p>
+        <a class="btn btn-lacivert" href="/">Kitabı incele</a>` : `<p>${k.en} ve ${setKartlari.length - 1} kelime daha platformda çağrışımı ve görseliyle seni bekliyor.</p>
+        <a class="btn btn-lacivert" href="${baslaYol('genel')}" data-basla>Hemen başla</a>`}
       </div>
     </div>
   </div>
@@ -1313,7 +1331,7 @@ ${yazilar
       yol: '/',
       baslik: KITAP_SITE ? 'Hafıza Teknikleri ve Görsellerle 1.400 İngilizce Kelime · Hafızada' : 'Hafızada — Hafıza Teknikleriyle İngilizce Kelime Öğren',
       aciklama: KITAP_SITE
-        ? 'Telefonda okunan resimli kelime kitabı: 1.400 İngilizce kelime, her biri bir resme ve bir Türkçe çağrışıma bağlı. Sesler ve online alıştırmalar yanında. Bölüm 1 ücretsiz.'
+        ? 'Telefonda okunan resimli kelime kitabı: 1.400 İngilizce kelime; her birinde resim, okunuş ve kısa bir cümle. Sesler ve online alıştırmalar yanında. Bölüm 1 ücretsiz.'
         : 'Hafıza teknikleriyle İngilizce kelime öğren: her kelime bir Türkçe çağrışıma, tek bir resme ve doğru okunuşuna bağlı. Genel İngilizce ve LGS. Ücretsiz.',
       ogTur: 'website',
       icerik: anaGovde,
@@ -1327,7 +1345,15 @@ ${yazilar
           url: `${ALAN}/`,
           inLanguage: 'tr',
         },
-        {
+        KITAP_SITE ? {
+          '@context': 'https://schema.org',
+          '@type': 'Book',
+          name: 'Hafıza Teknikleri ve Görsellerle 1.400 İngilizce Kelime',
+          bookFormat: 'https://schema.org/EBook',
+          inLanguage: 'tr',
+          image: `${ALAN}/varliklar/kitap/kapak.webp`,
+          publisher: { '@type': 'Organization', name: 'Hafızada İngilizce' },
+        } : {
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
           name: 'Hafızada İngilizce',
@@ -1420,8 +1446,9 @@ ${yazilar
     const menu = bolum === 'lgs' ? MENU_LGS : bolum === 'cocuk' ? MENU_COCUK : en ? MENU_EN : MENU;
     const yerine = {
       DIL: dil,
+      KITAP: String(KITAP_SITE),
       OG_LOCALE: en ? 'en_US' : 'tr_TR',
-      HREFLANG: anaMi ? HREFLANG : '',
+      HREFLANG: anaMi && !KITAP_SITE ? HREFLANG : '',
       DIL_SECICI: dilSecici(dil, en ? '/' : yol, '/en/'),
       BOLUM: bolum,
       // Bos ise kabuktaki serit ve Clarity hic calismaz (bkz. clarity.config.json).
@@ -1431,7 +1458,7 @@ ${yazilar
       MARKA_ALT: BOLUMLER[bolum].marka,
       // Logo bulundugu sekmenin ana sayfasina gider (LGS'de /lgs/, Ingilizce'de /en/).
       MARKA_YOL: bolum === 'genel' ? (en ? '/en/' : '/') : BOLUMLER[bolum].ana,
-      BASLA_YOL: baslaYol(bolum),
+      BASLA_YOL: KITAP_SITE ? '/#satin-al' : baslaYol(bolum),
       ROBOTS: '',
       MENU: menuHtml(menu, '      '),
       OGREN_MENU: menuHtml(en ? OGREN_EN : OGREN, '      '),
@@ -1442,6 +1469,7 @@ ${yazilar
   };
 
   for (const s of sayfalar) {
+    if (KITAP_SITE && s.dil === 'en') continue;
     let html = kabuk;
     const yerine = {
       BASLIK: esc(s.baslik),
@@ -1478,7 +1506,7 @@ ${yazilar
     HREFLANG: '',
     ICERIK:
       altBaslik('Sayfa bulunamadı', 'Aradığın sayfa taşınmış ya da hiç olmamış olabilir.', []) +
-      '<div class="kap"><div class="metin"><p><a href="/">Ana sayfaya dön</a> ya da <a href="/ingilizce/?basla=1">hemen öğrenmeye başla</a>.</p></div></div>',
+      `<div class="kap"><div class="metin"><p><a href="/">Ana sayfaya dön</a> ya da <a href="/ingilizce/${KITAP_SITE ? '?k=1' : '?basla=1'}">Bölüm 1'i ücretsiz dene</a>.</p></div></div>`,
     SCRIPT: '',
     YIL: String(new Date().getFullYear()),
   };
@@ -1504,6 +1532,7 @@ ${yazilar
     delete TASINAN['lgs/en-onemli-25-kelime'];
     TASINAN['lgs/en-onemli-25-kelime'] = '/';
   }
+  if (KITAP_SITE) TASINAN.en = '/';
   for (const [eski, yeni] of Object.entries(TASINAN)) {
     yaz(hedef, `${eski}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Taşındı</title><link rel="canonical" href="${ALAN}${yeni}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${yeni}"></head><body><p><a href="${yeni}">Sayfa taşındı: ${yeni}</a></p></body></html>`);
   }
@@ -1515,11 +1544,13 @@ ${yazilar
     geri tusu yonlendirme sayfasina donmesin.
   */
   const KISA = {
-    basla: '/ingilizce/?basla=1&bolum=genel&utm_source=instagram&utm_medium=bio&utm_campaign=bio-genel',
+    basla: KITAP_SITE
+      ? '/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-genel'
+      : '/ingilizce/?basla=1&bolum=genel&utm_source=instagram&utm_medium=bio&utm_campaign=bio-genel',
   };
   for (const [ad, hedefAdres] of Object.entries(KISA)) {
     const js = JSON.stringify(hedefAdres);
-    yaz(hedef, `${ad}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hafızada İngilizce</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${hedefAdres.replace(/&/g, '&amp;')}"><script>location.replace(${js})</script></head><body><p><a href="${hedefAdres.replace(/&/g, '&amp;')}">Derse başla</a></p></body></html>`);
+    yaz(hedef, `${ad}/index.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hafızada İngilizce</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${hedefAdres.replace(/&/g, '&amp;')}"><script>location.replace(${js})</script></head><body><p><a href="${hedefAdres.replace(/&/g, '&amp;')}">Hafızada İngilizce</a></p></body></html>`);
   }
 
   // --- Arama motorlari ---
@@ -1530,7 +1561,7 @@ ${yazilar
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sayfalar
-  .filter((s) => !s.robots)
+  .filter((s) => !s.robots && !(KITAP_SITE && s.dil === 'en'))
   .map(
     (s) =>
       `  <url><loc>${ALAN}${s.yol}</loc><lastmod>${bugun}</lastmod>${(s.resimler ?? []).map((r) => `<image:image><image:loc>${r}</image:loc></image:image>`).join('')}</url>`,

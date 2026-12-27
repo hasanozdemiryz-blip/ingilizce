@@ -191,10 +191,10 @@ export function Bolum({ n, durum, acik, git, ustSag }: Ortak & { n: number }) {
       <Ust onGeri={() => git({ t: 'ana' })} sag={ustSag} />
       <div className="k-bolum-bas">
         <p className="k-etiket k-kirmizi">Bölüm {n}</p>
-        <h1 className="k-h1">12 kelime</h1>
+        <h1 className="k-h1">{kartlar.length} kelime</h1>
         <button className={`k-dugme ${calan === null ? 'koyu' : 'cizgi'} k-hepsi`} onClick={calan === null ? baslat : durdur}>
           <SesIkon />
-          {calan === null ? 'Bölümün seslerini dinle' : `Durdur (${calan + 1}/12)`}
+          {calan === null ? 'Bölümün seslerini dinle' : `Durdur (${calan + 1}/${kartlar.length})`}
         </button>
         {hatirlaGerekli(n) && !d?.c && (
           <button className="k-kutu sari k-once" onClick={() => git({ t: 'hatirla', n })}>

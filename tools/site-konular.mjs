@@ -89,7 +89,7 @@ export function konuSayfalari(c) {
     const sss = [
       [t.soru, `Bu sayfada ${n} kelime var. Bazıları: ${c.esc(ornek)}. Bütün liste Türkçe anlamlarıyla yukarıdaki tabloda.`],
       [`${t.ad.charAt(0).toLocaleUpperCase('tr') + t.ad.slice(1)} kelimeleri nasıl kolay ezberlenir?`, `${c.esc(t.ipucu)} Hafızada'da her kelime bir Türkçe çağrışıma ve tek bir sahneye bağlanıyor; tekrarlar da unutmadan hemen önce geliyor.`],
-      ['Bu kelimelerin okunuşunu nereden dinlerim?', 'Tablodaki her satırda <b>Dinle</b> düğmesi var; tarayıcının İngilizce sesiyle okunur. Platformda her kelimenin kayıtlı doğru okunuşu var.'],
+      ['Bu kelimelerin okunuşunu nereden dinlerim?', 'Tablodaki her satırda <b>Dinle</b> düğmesi var; tarayıcının İngilizce sesiyle okunur. ' + (process.env.SITE_KITAP === '0' ? 'Platformda her kelimenin kayıtlı doğru okunuşu var.' : 'Hafızada İngilizce kitabının online sayfalarında her kelimenin sesi var.')],
     ];
     const satir = (k) => {
       const s = c.kartlar.get(k.en);
@@ -113,7 +113,7 @@ export function konuSayfalari(c) {
         ]) +
         `<div class="kap lgs-unite konu-sayfa">
   ${vitrin.length ? `<section><h2>Örnek çağrışımlar</h2>
-  <p class="ust-not">Kelimenin sesi Türkçe bir kelimeyi çağrıştırıyor; çağrışımı ve sahneyi hatırla, anlam da gelsin. Bu konunun bütün çağrışımları ve görselleri platformda.</p>
+  <p class="ust-not">Kelimenin sesi Türkçe bir kelimeyi çağrıştırıyor; çağrışımı ve sahneyi hatırla, anlam da gelsin. ${process.env.SITE_KITAP === '0' ? 'Bu konunun bütün çağrışımları ve görselleri platformda.' : ''}</p>
   <div class="hk-izgara">${vitrin.map(kart).join('\n')}</div></section>` : ''}
   <section><div class="baslik-satir"><h2>${n} kelime: İngilizce ve Türkçe</h2><button class="btn btn-beyaz yazdir" type="button" onclick="window.print()">Yazdır / PDF</button></div>
   <div class="tablo-kap"><table class="kelime-tablo">
@@ -132,7 +132,7 @@ ${liste.map(satir).join('\n')}
 </div>
 ${c.sssHtml(sss)}
 <div class="kap lgs-unite">
-  <div class="cagri"><p>Bu kelimeler ve daha fazlası platformda: çağrışım, görsel ve doğru okunuşla. Ücretsiz.</p><a class="btn btn-lacivert" href="${c.baslaYol('genel')}" data-basla>Hemen başla</a></div>
+  <div class="cagri">${process.env.SITE_KITAP === '0' ? `<p>Bu kelimeler ve daha fazlası platformda: çağrışım, görsel ve doğru okunuşla. Ücretsiz.</p><a class="btn btn-lacivert" href="${c.baslaYol('genel')}" data-basla>Hemen başla</a>` : `<p>Hafıza teknikleri ve görsellerle 1.400 İngilizce kelime: resimli kelime kitabı. Bölüm 1'i ücretsiz dene.</p><a class="btn btn-lacivert" href="/">Kitabı incele</a>`}</div>
 </div>`,
       script: c.TEST_JS + DINLE_COK_JS,
       ld: c.jsonld(

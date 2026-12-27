@@ -4,17 +4,24 @@
  * gorunum PDF'teki gibi sade (kitap.css).
  */
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useCallback, useEffect, useState } from 'react';
-import { CikisOnayi } from '../components/Cikis';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Giris } from '../components/Giris';
 import { getAnswers, getState } from '../db';
 import { senkronla } from '../senkron';
 import type { Card, Step } from '../types';
-import { useUyelik } from '../uyelik';
+import {
+  onayBekleyen,
+  oturumVarGibi,
+  sifirlamaDonusuMu,
+  uyelikVarMi,
+  uyeOku,
+  useUyelik,
+} from '../uyelik';
 import { alistirmaYapildi, bilemediklerim } from './durum';
 import { useErisim } from './erisim';
 import { e } from './ek';
 import { Ana, Bilemediklerim, Bolum, Hatirla, KodGir } from './Ekranlar';
+import { Hesap } from './Hesap';
 import { Alistirma } from './Parcalar';
 import { ALISTIRMALAR, DENEME_BOLUMU, bolumKartlari } from './veri';
 import { adres, cozumle, type Sayfa } from './yol';
@@ -26,7 +33,24 @@ type Ozel = { baslik: string; kartlar: Card[]; step: Step; don: Sayfa };
 export default function KitapApp() {
   const [sayfa, setSayfa] = useState<Sayfa>(() => cozumle(location.search));
   const [ozel, setOzel] = useState<Ozel | null>(null);
-  const [panel, setPanel] = useState<null | 'giris' | 'hesap' | 'cikis'>(null);
+  /*
+    GIRIS PENCERESI acilista uc yoldan acilabilir (eski App.tsx ile ayni):
+      sifre sifirlama e-postasindan donus -> yeni sifre (kapatilamaz)
+      ?giris=1 (sitedeki "Giris yap")     -> giris; girmeden kapatan siteye doner
+      yarim kalan kayit kodu              -> kod adimi
+  */
+  const disaridan = useRef(false);
+  const [girisKip, setGirisKip] = useState<null | 'giris' | 'kod' | 'yeniSifre'>(() => {
+    if (!uyelikVarMi()) return null;
+    if (sifirlamaDonusuMu()) return 'yeniSifre';
+    const url = new URL(location.href);
+    if (url.searchParams.get('giris') !== '1') return onayBekleyen() && !oturumVarGibi() ? 'kod' : null;
+    url.searchParams.delete('giris');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    if (oturumVarGibi()) return null;
+    disaridan.current = true;
+    return 'giris';
+  });
 
   const state = useLiveQuery(getState);
   const cevaplar = useLiveQuery(getAnswers);
@@ -66,11 +90,11 @@ export default function KitapApp() {
   const sound = state?.sound ?? true;
 
   const ustSag = uye ? (
-    <button className="k-hesap" onClick={() => setPanel('hesap')}>
+    <button className="k-hesap" onClick={() => git({ t: 'hesap' })}>
       Hesabım
     </button>
   ) : (
-    <button className="k-hesap" onClick={() => setPanel('giris')}>
+    <button className="k-hesap" onClick={() => setGirisKip('giris')}>
       Giriş yap
     </button>
   );
@@ -139,38 +163,38 @@ export default function KitapApp() {
       case 'kod':
         ekran = <KodGir uye={uye} erisim={erisim} git={git} onAcildi={yenile} />;
         break;
+      case 'hesap':
+        ekran = (
+          <Hesap
+            key={uyeId ?? 'yok'}
+            uye={uye}
+            erisim={erisim}
+            sound={sound}
+            git={git}
+            onGiris={() => setGirisKip('giris')}
+          />
+        );
+        break;
     }
   }
 
   return (
     <div className="kitap">
       {ekran}
-      {panel === 'giris' && <Giris onKapat={() => setPanel(null)} />}
-      {panel === 'cikis' && <CikisOnayi onKapat={() => setPanel(null)} />}
-      {panel === 'hesap' && (
-        <div className="k-perde" onClick={() => setPanel(null)}>
-          <div className="k-panel" onClick={(e) => e.stopPropagation()}>
-            <p className="k-etiket">Hesabım</p>
-            <p className="k-panel-durum">{erisim ? 'Kitap hesabında açık' : 'Kitap kodu girilmedi'}</p>
-            {!erisim && (
-              <button
-                className="k-dugme sari"
-                onClick={() => {
-                  setPanel(null);
-                  git({ t: 'kod' });
-                }}
-              >
-                Kodum var
-              </button>
-            )}
-            <button className="k-dugme cizgi" onClick={() => setPanel('cikis')}>
-              Çıkış yap
-            </button>
-            <button className="k-dugme" onClick={() => setPanel(null)}>
-              Kapat
-            </button>
-          </div>
-        </div>
+      {girisKip && (
+        <Giris
+          baslangicKip={girisKip}
+          zorunlu={girisKip === 'yeniSifre'}
+          onKapat={(girdi) => {
+            const siteden = disaridan.current;
+            disaridan.current = false;
+            if (siteden && !girdi && !uyeOku()) {
+              location.replace('/');
+              return;
+            }
+            setGirisKip(null);
+          }}
+        />
       )}
     </div>
   );
