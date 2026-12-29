@@ -2542,6 +2542,12 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
+**30 ARALIK — DERS 4 AŞAMA + PDF (Hasan, CANLI):** Ana ders artık kartı gör → anlamından seç → harf diz → yaz
+(`DERS_ADIMLARI` src/exercise.ts). Eşleştirme, çoktan seçmeli, dinleme, cümle yalnız Egzersiz'de. 7 Ekim'deki "ders kısaltılmaz"
+kararının yerine geçti. Ders sonunda o dersin PDF'i, İlerleme'de "Kelime kitabım" (100'er kelimelik ciltler, hepsini bitirene tamamı);
+PDF'ler telefonda üretiliyor, sunucuda saklanmıyor (`src/kelimeKitabi.ts`, `src/pdf.ts`). Kitap satışa çıkarsa `PDF_ACIK = false`.
+Instagram'ın iç tarayıcısı dosya indirmiyor; düğme bunu söylüyor. İlerleme artık ders biter bitmez de sunucuya gidiyor.
+
 ### 14 Ara: Tanıtım ana sayfası YENİLENDİ (Hasan onayı; YAYINDA)
 - **İlk ekran:** başlık + kayan afiş (4 slayt: çağrışım/yelpaze kartlar towel·branch·crack, 8 aşama ikonu,
   "Hatalarını düzelt" dwan→dawn, "Günde 10 kelime" otobüs sahnesi) + Hemen başla (slaytların dışında).

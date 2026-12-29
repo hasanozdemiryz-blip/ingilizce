@@ -106,7 +106,8 @@ function indir(blob: Blob, dosyaAdi: string): void {
   a.href = url;
   a.download = dosyaAdi;
   a.click();
-  URL.revokeObjectURL(url);
+  // Hemen birakilirsa Safari buyuk dosyayi (kelime PDF'i) bos indiriyor
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /**
@@ -172,6 +173,21 @@ function iptal(err: unknown): boolean {
   const mesaj = err instanceof Error ? err.message.toLowerCase() : String(err).toLowerCase();
   return mesaj.includes('cancel');
 }
+
+/**
+ * Dosyayi INDIRIR; paylas menusu acmaz (kelime PDF'leri).
+ *
+ * PDF'in uretimi saniyeler surebiliyor; bu surede dokunus "izni" dusuyor ve
+ * `navigator.share` reddediliyor. Indirme boyle bir izin istemiyor.
+ */
+export async function dosyayiIndir(blob: Blob, dosyaAdi: string, baslik: string): Promise<void> {
+  if (nativeKabuk()) await nativeVer(blob, dosyaAdi, baslik).catch((e) => { if (!iptal(e)) throw e; });
+  else indir(blob, dosyaAdi);
+}
+
+/** Instagram, Facebook ve TikTok'un ic tarayicisi dosya INDIRMIYOR. */
+export const gomuluTarayici = (ajan = typeof navigator === 'undefined' ? '' : navigator.userAgent) =>
+  /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok/i.test(ajan);
 
 /** Yedegin telefonda gidecegi klasor — Belgeler altinda, uygulamanin adiyla. */
 export const TELEFON_KLASORU = 'Hafizada';

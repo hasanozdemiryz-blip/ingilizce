@@ -429,9 +429,11 @@ export default function App() {
         eslestirmesiz={flow.eslestirmesiz}
         tekrarOnce={flow.tekrarOnce}
         onExit={kapat}
-        onFinish={(ozet) =>
-          setFlow(AKTIF_BOLUM === 'lgs' ? { name: 'pekistir', ozet } : { name: 'done', ...ozet })
-        }
+        onFinish={(ozet) => {
+          setFlow(AKTIF_BOLUM === 'lgs' ? { name: 'pekistir', ozet } : { name: 'done', ...ozet });
+          // Bitis ekranindan (PDF) dogrudan ayrilan olur; ilerleme hemen gitsin.
+          void senkronla();
+        }}
       />
     );
   }
@@ -587,7 +589,7 @@ export default function App() {
 
   /*
     TEKRAR ISTEGE BAGLI (14 Ara, Hasan). Ders yalnizca YENI kelimeler:
-    tanisma + yedi asamali ogrenme testi. Vadesi gelen kelimeler derse
+    tanisma + uc soruluk ogrenme testi. Vadesi gelen kelimeler derse
     eklenmiyor, "tekrar bekliyor" sorusu da yok; isteyen Egzersiz'de
     calisiyor (Hizli pratik vadesi gelenleri zaten one aliyor).
   */

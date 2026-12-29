@@ -19,6 +19,14 @@ export type Egzersiz =
   | 'cumle';
 
 export const ADIMLAR: Step[] = [1, 2, 3, 4, 5, 6, 7];
+/**
+ * ANA DERSIN basamaklari (30 Aralik, Hasan): kart goruldukten sonra
+ * anlamindan sec -> harf diz -> yaz. Eslestirme, coktan secmeli, dinleme ve
+ * cumle derste YOK; hepsi Egzersiz'de acik (orada ADIMLAR kullaniliyor).
+ */
+export const DERS_ADIMLARI: Step[] = [3, 4, 5];
+/** Derste "tanimayi gecti" olcusu: ilk soru, yardimsiz dogru. */
+export const DERS_OLCU_ADIMI: Step = 3;
 export const ILK_ADIM: Step = 1;
 export const SON_ADIM: Step = 7;
 

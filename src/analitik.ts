@@ -82,7 +82,8 @@ export type Olay =
   | 'lgs_unite'
   | 'unite_testi'
   | 'tarama_bitti'
-  | 'pekistir';
+  | 'pekistir'
+  | 'pdf_indir';
 
 type Veri = Record<string, string | number | boolean>;
 

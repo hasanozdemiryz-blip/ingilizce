@@ -234,11 +234,11 @@ const SSS = [
   ],
   [
     'Telaffuzu da öğrenebilir miyim?',
-    'Evet. Çağrışım anlamı hatırlatır, telaffuzu değil; o yüzden her kelimenin doğru sesini dinlersin ve son basamakta kelimeyi yalnızca duyarak tanırsın.',
+    'Evet. Çağrışım anlamı hatırlatır, telaffuzu değil; o yüzden her kelimenin doğru sesini dinlersin. İstersen Egzersiz’de yalnızca duyarak yazmayı da denersin.',
   ],
   [
     'Günde ne kadar zaman ayırmalıyım?',
-    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer. Günlük hedef dolunca yeni kelimeler ertesi gün açılır; istersen Egzersiz’de dilediğin kadar çalışırsın.',
+    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer: kartı görür, anlamından seçer, harflerini dizer, baştan yazarsın. Ders bitince o kelimelerin PDF’ini de indirebilirsin. Günlük hedef dolunca yeni kelimeler ertesi gün açılır; istersen Egzersiz’de dilediğin kadar çalışırsın.',
   ],
   [
     'Hangi seviyeler var?',
@@ -848,7 +848,7 @@ async function derle(hedef) {
       <div class="cerceve">
         <div class="ray" id="ray">${[
           slayt('s-cagrisim', `<div class="yelpaze">${kartlar}</div>`, 'İngilizce kelimeyi bildiğin bir Türkçe kelimeye bağla.', 'Her kelimenin sesinden ya da yazılışından gelen bir Türkçe çağrışımı ve onu anlatan bir resmi var. Ezber yok, bağ kuruyorsun.', true),
-          slayt('s-asama', `<ol class="asamalar">${asamalar}</ol>`, 'Bir kelime, 8 farklı yoldan.', 'Tanış, eşleştir, seç, bul, diz, yaz, dinle, cümlede kullan. Çağrışım her adımda yanında; kelime aklına yerleşiyor.'),
+          slayt('s-asama', `<ol class="asamalar">${asamalar}</ol>`, 'Bir kelime, 8 farklı yoldan.', 'Derste tanış, seç, diz, yaz. İstersen Egzersiz’de eşleştir, dinle, cümlede kullan. Çağrışım her adımda yanında.'),
           slayt('s-hata', hata, 'Hata yaptığın yer, tekrar önüne gelir.', 'Hangi kelimede, hangi aşamada zorlandığını biliyoruz. Hatalarını düzeltirken kelime pekişiyor.'),
           slayt('s-kolay', kolay, 'Günde 10 kelime, birkaç dakika.', 'Ücretsiz, reklamsız. Telefondan, üye olmadan hemen başla.'),
         ].join('')}

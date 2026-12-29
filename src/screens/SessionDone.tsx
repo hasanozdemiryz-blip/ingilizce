@@ -9,6 +9,8 @@ import type { Kazanim } from '../cerceveler';
 import { t } from '../dil';
 import { kancaYazisi } from '../components/Cagrisim';
 import { kancaliMi } from '../types';
+import { PdfDugmesi } from '../components/PdfDugmesi';
+import { PDF_ACIK, dersPdf } from '../kelimeKitabi';
 
 /**
  * Ders bitisi.
@@ -103,7 +105,7 @@ export function SessionDone({
             <Ikon ad="ogren" className="pop h-11 w-11 mx-auto" />
 
             <div className="rise delay-1">
-              <h1 className="word text-3xl font-bold">{t('Ders bitti')}</h1>
+              <h1 className="word text-3xl font-bold">{yeniKelimeler.length > 0 ? t('Dersi bitirdin 🎉') : t('Ders bitti')}</h1>
               <p className="text-ink-soft mt-1.5 tabular-nums">
                 {yeniKelimeler.length > 0
                   ? t('{n} yeni kelime öğrendin', { n: yeniKelimeler.length })
@@ -130,6 +132,19 @@ export function SessionDone({
                   </li>
                 ))}
               </ul>
+            )}
+
+            {/* 30 Aralik (Hasan): dersin kelimeleri PDF olarak, telefonda uretiliyor */}
+            {PDF_ACIK && yeniKelimeler.length > 0 && (
+              <div className="rise delay-3 flex w-full max-w-sm flex-col gap-1.5">
+                <PdfDugmesi
+                  tur="ders"
+                  uret={(ilerleme) => dersPdf(yeniKelimeler, ilerleme)}
+                  className="w-full rounded-2xl bg-brand-soft px-4 py-3 text-center text-sm font-bold text-brand-deep transition active:scale-[0.98] disabled:opacity-70"
+                >
+                  {t('İstersen tekrar için PDF’ini indir')}
+                </PdfDugmesi>
+              </div>
             )}
 
             {toplam > 0 && (

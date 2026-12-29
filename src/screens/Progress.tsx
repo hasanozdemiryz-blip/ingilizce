@@ -10,10 +10,13 @@ import type { AppState, Cevap, Progress as ProgressRow, Step } from '../types';
 import { BolumRozeti } from '../components/BolumRozeti';
 import { LgsHarita } from '../components/LgsHarita';
 import { AKTIF_BOLUM } from '../bolum';
+import { DERS_ADIMLARI } from '../exercise';
+import { KelimeKitabim } from '../components/KelimeKitabim';
 import { t } from '../dil';
 
 /**
- * DERSIN YEDI ASAMASI — Ilerleme'deki satirlar (14 Ara). Adlar gecmis
+ * YEDI ASAMA — Ilerleme'deki satirlar (14 Ara). 3-4-5 derste (30 Aralik'tan
+ * beri), digerleri Egzersiz'de yapiliyor; iki baslik altinda duruyorlar. Adlar gecmis
  * zaman ve ACIK: kullanici derste tam olarak ne yaptigini okusun.
  * Renkler merdivenin uc bolgesi (tanima mavi, hatirlama sari, uretim nane).
  */
@@ -116,6 +119,8 @@ export function ProgressScreen({
           </div>
         </button>
 
+        <KelimeKitabim progress={progress} />
+
         {/* LGS: sinava kalan gun + unite haritasi (PLAN v3) */}
         {AKTIF_BOLUM === 'lgs' && onUniteAc && <LgsHarita state={state} progress={progress} onUniteAc={onUniteAc} />}
 
@@ -169,20 +174,26 @@ export function ProgressScreen({
           <Card className="rise delay-2">
             <h2 className="text-sm font-bold text-ink-soft mb-3">{t('Neler yapabildin')}</h2>
             {/*
-              Dersteki yedi asamanin hepsi, sirayla. Sayi: o asamada en az
+              Once dersteki asamalar, sonra Egzersiz'dekiler. Sayi: o asamada en az
               bir kez yardimsiz dogru yapilan kelime (bkz. score.ts asamaSayilari).
             */}
-            <div className="flex flex-col gap-3">
-              {ASAMALAR.map((a) => (
-                <Yetenek
-                  key={a.step}
-                  ad={a.ad}
-                  sayi={asama[a.step]}
-                  toplam={a.step === 7 ? cumleliToplam : ogrenilen}
-                  renk={a.renk}
-                />
-              ))}
-            </div>
+            {[
+              { baslik: t('Derste'), satirlar: ASAMALAR.filter((a) => DERS_ADIMLARI.includes(a.step)) },
+              { baslik: t('Alıştırmalarda'), satirlar: ASAMALAR.filter((a) => !DERS_ADIMLARI.includes(a.step)) },
+            ].map((g) => (
+              <div key={g.baslik} className="mt-4 flex flex-col gap-3 first-of-type:mt-0">
+                <p className="text-xs font-bold text-ink-faint">{g.baslik}</p>
+                {g.satirlar.map((a) => (
+                  <Yetenek
+                    key={a.step}
+                    ad={a.ad}
+                    sayi={asama[a.step]}
+                    toplam={a.step === 7 ? cumleliToplam : ogrenilen}
+                    renk={a.renk}
+                  />
+                ))}
+              </div>
+            ))}
           </Card>
         )}
 

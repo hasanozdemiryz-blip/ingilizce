@@ -3,7 +3,7 @@ import { olay } from '../analitik';
 import { useGeri } from '../geri';
 import { LearnFace } from '../components/CardFace';
 import { Runner } from '../components/Runner';
-import { ADIMLAR, adimVarMi, bolgelereBol, sorulacakAdim, type Gorev } from '../exercise';
+import { DERS_ADIMLARI, DERS_OLCU_ADIMI, adimVarMi, bolgelereBol, sorulacakAdim, type Gorev } from '../exercise';
 import { BackButton, Button, Progressbar, Screen, TopBar } from '../components/ui';
 import { CARD_BY_ID } from '../content';
 import { db, logAnswer, logSession } from '../db';
@@ -21,7 +21,7 @@ type Bolum = 'yeni' | 'ogrenme' | 'tekrar';
  * bolumler arka arkaya geliyor:
  *
  *   1 Yeni kelimeler — kart gosterilir, soru sorulmaz
- *   2 Ogrenme testi  — AYNI kelimeler, merdivenin ALTI basamagi sirayla
+ *   2 Ogrenme testi  — AYNI kelimeler, dersin uc sorusu sirayla (bkz. DERS_ADIMLARI)
  *   3 Tekrar         — vadesi gelen eski kartlar, kendi basamaklarinda
  *
  * Bolum 2, kartin ilk FSRS notunu veren yerdir (bkz. `learningCheck`).
@@ -128,11 +128,11 @@ export function Lesson({
   const sayac = useRef({ dogru: 0, toplam: 0, ilerleyen: 0 });
 
   /**
-   * Ogrenme testinde kelime basina "2. basamagi yardimsiz gecti mi".
+   * Ogrenme testinde kelime basina "ilk soruyu (anlamindan sec) yardimsiz gecti mi".
    *
    * Once olcut "ALTI gorevin hepsi temiz"ti ve pratikte hic tutmuyordu:
    * gercek bir derste bes kelimenin besinde de en az bir hata cikti,
-   * hicbiri ilerlemedi. Olcut artik tek ve net — cokten secmeliyi
+   * hicbiri ilerlemedi. Olcut artik tek ve net — anlamindan secmeyi
    * kancaya basmadan dogru yapmak tanimayi gectin demektir (bkz.
    * `learningDone`).
    */
@@ -185,20 +185,16 @@ export function Lesson({
   }, []);
 
   /**
-   * Ogrenme testi merdivenin TUM basamaklarini sirayla kosar:
-   * eslestirme -> coktan secmeli -> ters secmeli -> harf dizme ->
-   * yazma -> dinleme. Kelime taze oldugu icin en ust basamaklar bile
-   * yapilabilir; amac olcmek degil, yeni kurulan bagi ayni oturumda
-   * her yonden bir kez kullandirmak.
-   *
-   * Once yalnizca ilk iki basamak kosuluyordu ve ders bir anda bitiyordu.
+   * Ders DORT asama (30 Aralik, Hasan): karti gor -> anlamindan sec ->
+   * harf diz -> yaz. Yedi asama uzun geliyordu; digerleri Egzersiz'de
+   * istege bagli duruyor.
    *
    * Merdiveni yine de OYNATMAZ (bkz. scheduler.ts `learningCheck`):
    * buradaki basari kalici hafizanin degil, tazeligin sonucu.
    */
   const ogrenmeGorevleri = useMemo<Gorev[]>(
     () =>
-      ADIMLAR.flatMap((step) =>
+      DERS_ADIMLARI.flatMap((step) =>
         dersKartlari.filter((c) => adimVarMi(c, step)).map((c): Gorev => ({ card: c, step })),
       ),
     [dersKartlari],
@@ -245,7 +241,7 @@ export function Lesson({
       setCevaplanan((n) => n + 1);
       void logAnswer({ cardId, ok, step, ipucu: hookRevealed, kaynak: 'ders' });
 
-      if (step === 2) tanimaGecti.current.set(cardId, ok && !hookRevealed);
+      if (step === DERS_OLCU_ADIMI) tanimaGecti.current.set(cardId, ok && !hookRevealed);
 
       const p = yeniKayitlar.current.get(cardId);
       if (p) yeniKayitlar.current.set(cardId, learningCheck(p, ok));

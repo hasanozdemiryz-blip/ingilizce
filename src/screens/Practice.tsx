@@ -278,8 +278,9 @@ export function Practice({
     if (adim === 'kart') return [];
     if (adim === 'duzelt') return duzeltListe;
     /*
-      Ders tekrari dersin ogrenme testiyle AYNI gorev listesini kuruyor:
-      her kelime alti basamagin hepsinden bir kez geciyor (bkz. Lesson).
+      Ders tekrari:
+      her kelime basamaklarin HEPSINDEN bir kez geciyor. Ders 30 Aralik'ta
+      dort asamaya indi; burada yedisi de duruyor (Hasan).
       Merdiveni ve FSRS'i oynatmiyor — Egzersiz'in kurali burada da gecerli.
     */
     if (adim === 'ders') {

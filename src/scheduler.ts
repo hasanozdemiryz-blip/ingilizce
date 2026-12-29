@@ -88,14 +88,15 @@ export function learningCheck(prev: Progress, ok: boolean): Progress {
  * ilerledi" goruyordu — ve "Neler yapabiliyorsun" paneli ilk gunlerde
  * hic kimildamiyordu.
  *
- * Olcut: **2. basamagi (coktan secmeli) kancaya basmadan dogru yapmak.**
+ * Olcut: **dersin ilk sorusunu (anlamindan sec, 3. basamak) kancaya basmadan
+ * dogru yapmak.** 30 Aralik'a kadar 2. basamakti; ders dort asamaya inince kalkti.
  * Once "testin ALTI gorevinin hepsi temiz" isteniyordu ve pratikte hic
  * tutmadi — gercek bir derste bes kelimenin besinde de en az bir hata
  * cikti, hicbiri ilerlemedi. Alti gorev gittikce zorlasiyor; en ustteki
  * dinlemeyi ilk gun tutturamamak tanimayi bilmedigi anlamina gelmiyor.
  *
- * Verilen tek basamak ve tanima tarafinda kaliyor: 2. basamakta gorsel ve
- * kanca hala ekranda, yani bu bir uretim iddiasi degil. Uretim basamaklari
+ * Verilen tek basamak ve tanima tarafinda kaliyor: soru secmeli, yani bu bir
+ * uretim iddiasi degil. Uretim basamaklari
  * (>=3) hala yalnizca gercek tekrarla, kanca ekrandan kalktiktan sonra
  * kazanilir.
  */

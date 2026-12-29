@@ -9,6 +9,8 @@ import {
   BOLGELER,
   bolgelereBol,
   clampStep,
+  DERS_ADIMLARI,
+  DERS_OLCU_ADIMI,
   harfKarolari,
   olculebilir,
   secenekler,
@@ -51,6 +53,13 @@ describe('merdivenin uc bolgesi', () => {
     const bolgeler = bolgelereBol([{ card: kart('a'), step: 5 }]);
     expect(bolgeler).toHaveLength(1);
     expect(bolgeler[0].bolge.ad).toBe('Ürettin');
+  });
+});
+
+describe('ana ders', () => {
+  it('kart + uc soru: anlamindan sec, harf diz, yaz', () => {
+    expect(DERS_ADIMLARI.map((n) => ADIM[n].egzersiz)).toEqual(['ters-secmeli', 'harf', 'yazma']);
+    expect(DERS_ADIMLARI[0]).toBe(DERS_OLCU_ADIMI);
   });
 });
 
