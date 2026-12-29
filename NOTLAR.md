@@ -2548,7 +2548,8 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - **Kitap satışı ertelendi**, `kitap` dalı bekliyor, yayınlanmaz. Satışa geçilirse uygulamadaki PDF'ler kapanır (`PDF_ACIK = false`).
 - **Videolar:** kelime girişi 1.5x, kalıp girişi 1.4x, gövde 1.2x, kapanış 1.4x. "Bir daha asla unutmayacaksın" açılışı KARAR 21'in bilinçli istisnası.
 - **Karuseller:** 2 günde bir 16:30, 31 Ocak'a kadar hazır. Kelimeler yalnız paylaşılmış videolardan; Şubat'tan itibaren en baştan sırayla, zayıflar ve kullanılanlar atlanarak (liste instagram/NOTLAR.md'de).
-- **Sistem postu** 30 Aralık 16:30'a planlı. Instagram bio ve YouTube kanal açıklaması LGS'siz yenilendi. YouTube Gönderiler: 31 Aralık–6 Ocak arası 4 karusel denemesi planlı.
+- **Sistem postu** 30 Aralık 16:30'a planlı. Instagram bio ve YouTube kanal açıklaması LGS'siz yenilendi. YouTube'da videolar 31 Ocak'a, Gönderiler karuselleri 30 Ocak'a kadar planlı.
+  Instagram ve Story'de Meta günlük sınır koydu (429); kalanlar DURUM.md'de.
 - Planlama durumu: `instagram/varliklar/plan11/DURUM.md` (yalnız ana bilgisayarda).
 
 
