@@ -2542,7 +2542,30 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
-### BURADAN DEVAM — 28 Ara: SİSTEM YAYINA HAZIR, Shopier bağlantısı bekleniyor (dal `kitap`, CANLIYA ALINMADI)
+### 30 Aralık kararları (Hasan) ve durum
+- **Ders 4 aşama + PDF + "Kelime kitabım" CANLIDA** (main 96a2c4b, site 08ae57d). Ayrıntı main'deki NOTLAR'da; `kitap` dalına ileride `main` birleştirilecek.
+  "Ders içeriği kısaltılmaz" (7 Ekim) kararı ana ders için bununla değişti; bütün aşamalar Egzersiz'de duruyor.
+- **Kitap satışı ertelendi**, `kitap` dalı bekliyor, yayınlanmaz. Satışa geçilirse uygulamadaki PDF'ler kapanır (`PDF_ACIK = false`).
+- **Videolar:** kelime girişi 1.5x, kalıp girişi 1.4x, gövde 1.2x, kapanış 1.4x. "Bir daha asla unutmayacaksın" açılışı KARAR 21'in bilinçli istisnası.
+- **Karuseller:** 2 günde bir 16:30, 31 Ocak'a kadar hazır. Kelimeler yalnız paylaşılmış videolardan; Şubat'tan itibaren en baştan sırayla, zayıflar ve kullanılanlar atlanarak (liste instagram/NOTLAR.md'de).
+- **Sistem postu** 30 Aralık 16:30'a planlı. Instagram bio ve YouTube kanal açıklaması LGS'siz yenilendi. YouTube Gönderiler: 31 Aralık–6 Ocak arası 4 karusel denemesi planlı.
+- Planlama durumu: `instagram/varliklar/plan11/DURUM.md` (yalnız ana bilgisayarda).
+
+
+### BURADAN DEVAM — 29 Ara: SATIŞ ERTELENDİ (şirket/vergi netleşene kadar), videolar "takip et"
+**KARAR (Hasan, 29 Ara):** şirketsiz satış riskli göründüğü için Shopier satışı ertelendi; iptal değil. `kitap` dalı hazır bekliyor, yayınlanmıyor.
+**Videolar:** Ocak'ın bütün Instagram videoları "takip et", YouTube videoları "abone ol" kapanışına çevrildi (`kapanis.json` durum `once`).
+Kitap kapanışlı halleri silinmedi: `instagram/varliklar/kitap-kapanisli-yedek/` (video, icerik, takvim, plan). Satış açılırsa oradan ya da durum `satista`.
+**Videolar HAZIR ve kontrol edildi (29 Ara):** Instagram 66 video + 7 karusel, YouTube 66 video; 30 Ara – 31 Oca. HİÇBİRİ PLANLANMADI, Hasan "başla" diyecek.
+**Sıra ("başla" gelince):** Instagram 1. hafta → YouTube 1. hafta → Instagram 2. hafta … (Reels/YouTube 12:00 ve 20:00, Story 13:00 ve 21:00, karusel 16:30).
+**SONRA ders sistemi (KARAR, Hasan 29 Ara; 7 Ekim "ders içeriği kısaltılmaz" kararının yerine):** ana ders 4 aşama: kartı gör → anlamından seç (3) → harf dizme (4) → yazma (5).
+Eşleştirme, çoktan seçmeli, dinleme, cümle Alıştırmalar'da açık kalır. Ders sonunda "İstersen tekrar için PDF'ini indir" (o dersin kelimeleri);
+profilde "Kelime kitabım": öğrenilen kelimeler 100'lük ciltler, hepsini bitiren kendi bölümünün tam PDF'ini alır. PDF telefonda üretilir, sunucuda durmaz.
+Sistemin gerisi aynı kalır. Üyesiz + üye olarak uçtan uca test edilip YAYINA ALINACAK (Hasan "başla" deyince). Satışa geçilirse PDF kalkar.
+**Durum okuması (29 Ara):** Instagram 7.128 takipçi; 28 günde Instagram'dan gelen 63 cihaz ders başlattı, 18'i bitirdi, 6'sı başka gün döndü.
+Search Console 28 gün: 245 gösterim, 2 tıklama, 90 sayfa dizinde. YouTube 28 gün: 31,1 B görüntüleme, 89 abone.
+
+### 28 Ara: SİSTEM YAYINA HAZIR, Shopier bağlantısı bekleniyor (SATIŞ ERTELENDİ, yukarı bak) (dal `kitap`, CANLIYA ALINMADI)
 **"YAYINLA" DENİNCE (sırayla):** 1. Shopier bağlantısını `site/shopier.txt`'ye yaz (tek satır; yanlış adres derlemeyi durdurur).
 2. Test hesabı + HFZTEST kodlarını sil (SQL aşağıda). 3. `kitap` → `main` birleştir, push (uygulama otomatik yayın; 28 Ara'da çakışma yoktu).
 4. `npm run site -- ../hasanozdemiryz-blip.github.io`, commit + push. 5. Canlıda telefon + bilgisayar kontrolü. 6. Hasan gerçek sipariş verir, teslim denenir.
