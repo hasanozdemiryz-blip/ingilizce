@@ -238,7 +238,7 @@ const SSS = [
   ],
   [
     'Günde ne kadar zaman ayırmalıyım?',
-    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer: kartı görür, anlamından seçer, harflerini dizer, baştan yazarsın. Ders bitince o kelimelerin PDF’ini de indirebilirsin. Günlük hedef dolunca yeni kelimeler ertesi gün açılır; istersen Egzersiz’de dilediğin kadar çalışırsın.',
+    'Günde 5, 10 ya da 15 yeni kelime seçebilirsin. Bir ders birkaç dakika sürer: kartı görür, anlamını seçer, harflerini dizer, baştan yazarsın. Ders bitince o kelimelerin PDF’ini de indirebilirsin. Günlük hedef dolunca yeni kelimeler ertesi gün açılır; istersen Egzersiz’de dilediğin kadar çalışırsın.',
   ],
   [
     'Hangi seviyeler var?',

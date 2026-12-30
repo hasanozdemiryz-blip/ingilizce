@@ -56,7 +56,8 @@ export function Choice({
         </div>
       </CardShell>
 
-      <div className="grid gap-2.5">
+      {/* Resimli soruda kisa ekran (kucuk telefon, Instagram tarayicisi): siklar 2x2, hepsi gorunsun */}
+      <div className={`grid gap-2.5 ${ters ? '' : '[@media(max-height:760px)]:grid-cols-2'}`}>
         {options.map((o) => {
           const ton =
             secilen === null
@@ -71,7 +72,7 @@ export function Choice({
               key={o}
               onClick={() => onPick(o)}
               disabled={secilen !== null}
-              className={`rounded-full px-5 py-4 font-bold transition-all active:scale-[0.98] ${
+              className={`rounded-full ${ters ? 'px-5' : 'px-5 [@media(max-height:760px)]:px-3 [@media(max-height:760px)]:leading-tight'} py-4 font-bold transition-all active:scale-[0.98] ${
                 ters ? 'word' : ''
               } ${ton}`}
             >

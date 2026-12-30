@@ -58,7 +58,7 @@ describe('merdivenin uc bolgesi', () => {
 
 describe('ana ders', () => {
   it('kart + uc soru: anlamindan sec, harf diz, yaz', () => {
-    expect(DERS_ADIMLARI.map((n) => ADIM[n].egzersiz)).toEqual(['ters-secmeli', 'harf', 'yazma']);
+    expect(DERS_ADIMLARI.map((n) => ADIM[n].egzersiz)).toEqual(['secmeli', 'harf', 'yazma']);
     expect(DERS_ADIMLARI[0]).toBe(DERS_OLCU_ADIMI);
   });
 });

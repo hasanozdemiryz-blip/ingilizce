@@ -2542,7 +2542,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 
 ## Sırada
 
-**30 ARALIK — DERS 4 AŞAMA + PDF (Hasan, CANLI):** Ana ders artık kartı gör → anlamından seç → harf diz → yaz
+**30 ARALIK — DERS 4 AŞAMA + PDF (Hasan, CANLI):** Ana ders artık kartı gör → anlamını seç (dirt → kir; 30 Ara sabahı "İngilizcesini seç"in yerine geçti, çağrışım bu yönde çalışıyor) → harf diz → yaz
 (`DERS_ADIMLARI` src/exercise.ts). Eşleştirme, çoktan seçmeli, dinleme, cümle yalnız Egzersiz'de. 7 Ekim'deki "ders kısaltılmaz"
 kararının yerine geçti. Ders sonunda o dersin PDF'i, İlerleme'de "Kelime kitabım" (100'er kelimelik ciltler, hepsini bitirene tamamı);
 PDF'ler telefonda üretiliyor, sunucuda saklanmıyor (`src/kelimeKitabi.ts`, `src/pdf.ts`). Kitap satışa çıkarsa `PDF_ACIK = false`.
