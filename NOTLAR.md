@@ -2543,7 +2543,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 ## Sırada
 
 ### 30 Aralık kararları (Hasan) ve durum
-- **Ders 4 aşama + PDF + "Kelime kitabım" CANLIDA** (main 96a2c4b, site 08ae57d). Ayrıntı main'deki NOTLAR'da; `kitap` dalına ileride `main` birleştirilecek.
+- **Ders 4 aşama + PDF + "Kelime kitabım" CANLIDA** (main 5879ec3, site 1e55bbd). İlk soru "Anlamını seç" (dirt → kir); "İngilizcesini seç" yalnız Egzersiz'de. Ayrıntı main'deki NOTLAR'da; `kitap` dalına ileride `main` birleştirilecek.
   "Ders içeriği kısaltılmaz" (7 Ekim) kararı ana ders için bununla değişti; bütün aşamalar Egzersiz'de duruyor.
 - **Kitap satışı ertelendi**, `kitap` dalı bekliyor, yayınlanmaz. Satışa geçilirse uygulamadaki PDF'ler kapanır (`PDF_ACIK = false`).
 - **Videolar:** kelime girişi 1.5x, kalıp girişi 1.4x, gövde 1.2x, kapanış 1.4x. "Bir daha asla unutmayacaksın" açılışı KARAR 21'in bilinçli istisnası.
