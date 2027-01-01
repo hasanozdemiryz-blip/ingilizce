@@ -2553,6 +2553,11 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - Planlama durumu: `instagram/varliklar/plan11/DURUM.md` (yalnız ana bilgisayarda).
 
 
+### 2 Ocak 2027: durum ve sıradaki planlama
+- **Instagram 19 Ocak'a kadar planlı, Story 31 Ocak'a kadar, YouTube 31 Ocak'a kadar.** Sınır: aynı anda 45 planlı gönderi. **9 Ocak'ta 20–26 Ocak (18), 15 Ocak'ta 27–31 Ocak (12)** planlanacak; ayrıntı `instagram/varliklar/plan11/DURUM.md`.
+- **Ölçüm:** 7.933 takipçi. wish + count (31 Ara) 22,4 B izlenme, 565 takip, reklamsız. Reklamsız günlük takip: 14–30 Kas 18, 1–9 Ara 54, 20–31 Ara 82, 28–31 Ara 170. Kısa videolar (16–17 sn) daha çok izletiyor. YouTube 100 abone, videolar 1.000–1.300'de duruyor; ay sonuna kadar dokunulmayacak (Hasan).
+- **Konuşuluyor, karar YOK:** yayın kanalı + ücretsiz 50 kelimelik PDF (kelimeler paylaşılan ve iyi tutanlardan; haftalık 3 paylaşım önerisi Hasan'a yetersiz geldi). Kitlenin %56'sı 45+. Şirket/satış da konuşuluyor.
+
 ### BURADAN DEVAM — 29 Ara: SATIŞ ERTELENDİ (şirket/vergi netleşene kadar), videolar "takip et"
 **KARAR (Hasan, 29 Ara):** şirketsiz satış riskli göründüğü için Shopier satışı ertelendi; iptal değil. `kitap` dalı hazır bekliyor, yayınlanmıyor.
 **Videolar:** Ocak'ın bütün Instagram videoları "takip et", YouTube videoları "abone ol" kapanışına çevrildi (`kapanis.json` durum `once`).
