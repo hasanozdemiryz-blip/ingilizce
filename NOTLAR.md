@@ -2550,7 +2550,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - Araçlar: `tools/kitap-pdf/hediye.mjs [hafta başı Cmt]` (kitapçık + sayfa), `ders.py` (sesli ders), `kanal.mjs [site klasörü]` (toplar).
 - **Kanal açılınca:** katılım bağlantısı `tools/kitap-pdf/kanal.json`a yazılır → `hediye.mjs`, `hediye.mjs 2026-12-26`, `kanal.mjs <site>` → push; "Kanala katılın" düğmesi çıkar.
 - **Ölçüm:** kanal sayfaları `olaylar` tablosuna isimsiz olay yazar (platform `kanal`), Clarity de var; "Reddet" ikisini de durdurur. Rapor: `tools/kitap-pdf/olcum.sql`.
-- **Tanışma anketi 6 Ocak Çarşamba** (5 seçenek, "Günlük konuşma" dahil), "nerede zorlanıyorsunuz" 13 Ocak. 3 Ocak: 11.00 kitapçık, 13.00 ses, 20.30 sınav.
+- **Takvim (Hasan, 2 Ocak):** 2–3 Ocak açılışa özel. 3 Ocak: 11.00 kitapçık, 13.00 ses, 16.00 tanışma anketi (5 seçenek, "Günlük konuşma" dahil), 20.30 sınav. 4 Ocak'tan itibaren normal düzen: 4 tavsiye, 6 anket ("nerede zorlanıyorsunuz"), 9 kitapçık (2–8 Ocak), 10 ses + sınav.
 - **Yapılacak (satıştan önce):** `1400-ingilizce-kelime-hasan-ozdemir.pdf` içinde de ~2.100 yerel bağlantı var; `uret.mjs`te hediye.mjs'deki gibi `<base>` kaldırılacak. Yayında değil.
 - Sonraki hafta 9 Ocak: kitapçık (2–8 Ocak kelimeleri), 10 Ocak ses + sınav. Yatay YouTube videosu (`ders-youtube.mp3`) ileride.
 - **Karusel çakışması (2 Ocak 16:30):** Business Suite'teki eski 20 Aralık planı unutulmuştu; kalan tek eski gönderi (5 Ocak) silindi. Planlamadan önce HEM Instagram takvimine HEM Business Suite'e bak. 2 Ocak akşamı hepsi kontrol edildi, çakışma yok.
