@@ -2546,7 +2546,7 @@ ortak kaldığı için bakım iki katına çıkmaz. Karar kullanıcıda.
 - **KARAR (Hasan):** esas olan `Hafizada-Ingilizce-Uygulama-Plani-2027-01.pdf`; ondan sapılmaz. Kanal adı "Hafızada İngilizce | Ücretsiz Dersler", hitap **"siz"**, haftada **5 mesaj**: Pzt tavsiye, Çar anket, Cmt 14 kelimelik kitapçık, Paz sabah sesli tekrar, Paz akşam 14 soruluk mini sınav. Yorumları Hasan yanıtlar.
 - Ses: bütün sesler Serkan, Hasan'ın verdiği metin aynen, başta "aklıma geldi" ses logosu.
 - Site: `/kanal/` bölümü diğer sistemden bağımsız (`/kanal/50-kelime/`, `/kanal/2026-12-26/`, `#dinle`, `#sinav`). Site üretimi bu klasörü silmez.
-- **Durum:** her şey hazır. Site deposunda yalnız bu bilgisayarda kayıtlı, GÖNDERİLMEDİ. Hasan "açalım" deyince: site deposunda `git push` → bağlantıları dene → Hasan telefondan kanalı açar, mesajları atar → bio. Mesajlar masaüstünde `Yayin Kanali - 50 Kelime/KANAL-MESAJLARI.txt`.
+- **Durum:** her şey hazır. Site bölümü YAYINDA (2 Ocak, bağlantılar denendi). Hasan "açalım" deyince: telefondan kanalı açar, mesajları atar → bio. Mesajlar masaüstünde `Yayin Kanali - 50 Kelime/KANAL-MESAJLARI.txt`.
 - Araçlar: `tools/kitap-pdf/hediye.mjs [hafta başı Cmt]` (kitapçık + sayfa), `ders.py` (sesli ders), `kanal.mjs [site klasörü]` (toplar).
 - Sonraki hafta 9 Ocak: kitapçık (2–8 Ocak kelimeleri), 10 Ocak ses + sınav. Yatay YouTube videosu (`ders-youtube.mp3`) ileride.
 - **Karusel çakışması (2 Ocak 16:30):** Business Suite'teki eski 20 Aralık planı unutulmuştu; kalan tek eski gönderi (5 Ocak) silindi. Planlamadan önce HEM Instagram takvimine HEM Business Suite'e bak. 2 Ocak akşamı hepsi kontrol edildi, çakışma yok.
